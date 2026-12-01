@@ -5,6 +5,9 @@ description: This script calculates the Protected Connected Index (ProtConn) fro
   protected area polygons and calculates ProtConn using dispersal probabilities between protected
   areas.
 author:
+  - name: Samara Manzin
+    email: samara.manzin@mcgill.ca
+    identifier: https://orcid.org/0009-0005-9134-9981
   - name: Jory Griffith
     email: jory.griffith@mcgill.ca
     identifier: https://orcid.org/0000-0001-6020-6690
