@@ -17,11 +17,11 @@
       "description": "pays d'intérêt, sera utilisé pour rechercher des observations GBIF."
     },
     "GenesFromSpace>ToolComponents>GetPopulationPolygons>GFS_Population_polygons_from_GBIF_occurences_country.json@122|pipeline@14": {
-      "label": "Observations année de début - GBIF",
+      "label": "Observations année initiale - GBIF",
       "description": "Integer, 4 chiffres année, date de début pour récupérer occurrences."
     },
     "GenesFromSpace>ToolComponents>GetPopulationPolygons>GFS_Population_polygons_from_GBIF_occurences_country.json@122|pipeline@15": {
-      "label": "Observations année de fin - GBIF",
+      "label": "Observations année finale - GBIF",
       "description": "Entier, 4 chiffres année, date de fin pour récupérer occurrences."
     },
     "GenesFromSpace>ToolComponents>GetPopulationPolygons>GFS_Population_polygons_from_GBIF_occurences_country.json@122|GFS_IndicatorsTool>get_pop_poly.yml@5|buffer_size": {

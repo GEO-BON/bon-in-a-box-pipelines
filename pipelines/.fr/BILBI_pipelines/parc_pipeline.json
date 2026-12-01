@@ -17,12 +17,12 @@
       }
     },
     "data>loadFromStac.yml@1|t0": {
-      "label": "Année de début (facultatif)",
-      "description": "Année de début pour les séries chronologiques couches. Laisser vide si vous utilisez toutes les dates disponibles.\n\nDoit être l'un des: 1970, 1980, 1990, 2000, 2005, 2015, 2010, 2020, 2024"
+      "label": "Année initiale (facultatif)",
+      "description": "Année initiale pour les séries chronologiques couches. Laisser vide si vous utilisez toutes les dates disponibles.\n\nDoit être l'un des: 1970, 1980, 1990, 2000, 2005, 2015, 2010, 2020, 2024"
     },
     "data>loadFromStac.yml@1|t1": {
-      "label": "Année de fin (facultatif)",
-      "description": "Année de fin pour les séries chronologiques couches. Laisser vide si vous utilisez toutes les dates disponibles.\n\nDoit être l'un des: 1970, 1980, 1990, 2000, 2005, 2015, 2010, 2020, 2024"
+      "label": "Année finale (facultatif)",
+      "description": "Année finale pour les séries chronologiques couches. Laisser vide si vous utilisez toutes les dates disponibles.\n\nDoit être l'un des: 1970, 1980, 1990, 2000, 2005, 2015, 2010, 2020, 2024"
     },
     "data>loadFromStac.yml@1|temporal_res": {
       "label": "Résolution temporelle (facultatif)",

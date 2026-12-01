@@ -59,7 +59,7 @@ BON in a Box contient un pipeline pour calculer ProtConn pour un pays ou une ré
 
 - **Séries horaires :** l'utilisateur peut spécifier s'il souhaite calculer une série chronologique graphique de valeurs ProtConn en fonction de la date de l'établissement AP. L'émission des séries chronologiques réduit les coûts de mémoire et de calcul.
 
-- **Année de début:** le année de début de la série chronologique des valeurs ProtConn. Les séries chronologiques calculeront ProtConn pour le aires protégées établi au plus tard l'année choisie, et compteront jusqu'à l'année limite par l'intervalle spécifié. Toute date manquante dans le fichier aire protégée sera automatiquement attribuée à cette année. Cela peut être laissé vide ou sera ignoré si l'option série chronologique n'a pas été sélectionnée.
+- **Année initiale:** le année initiale de la série chronologique des valeurs ProtConn. Les séries chronologiques calculeront ProtConn pour le aires protégées établi au plus tard l'année choisie, et compteront jusqu'à l'année limite par l'intervalle spécifié. Toute date manquante dans le fichier aire protégée sera automatiquement attribuée à cette année. Cela peut être laissé vide ou sera ignoré si l'option série chronologique n'a pas été sélectionnée.
 
 - **Année limite :** l'utilisateur peut spécifier une année pour l'analyse. L'analyse ne calculera que les valeurs de aires protégées établies avant cette année limite. Par exemple, une entrée de 2000 calculera ProtConn seulement pour AP qui ont été désignés avant l'an 2000.
 
@@ -82,7 +82,7 @@ BON in a Box contient un pipeline pour calculer ProtConn pour un pays ou une ré
 
 - **Inclure le aires protégées marin et côtier :** l'utilisateur peut spécifier s'il veut inclure le aires protégées marin dans l'analyse ou non. Notez que l'analyse est encore limitée aux limites du polygone zone d'étude. Cette entrée n'est pertinente que si l'on utilise des données WDPA.
 
-- **Inclure les valeurs manquantes pour la date :** l'utilisateur peut spécifier comment les valeurs manquantes pour la date doivent être traitées dans l'analyse des séries chronologiques. Si la case est cochée, aires protégées avec des valeurs manquantes pour la date d'établissement sera inclus dans l'analyse des séries chronologiques et assigné à la valeur choisie pour année de début. Si elles ne sont pas cochées, ces aires protégées seront omis de l'analyse des séries chronologiques (à noter qu'elles seront toujours incluses dans l'analyse principale).
+- **Inclure les valeurs manquantes pour la date :** l'utilisateur peut spécifier comment les valeurs manquantes pour la date doivent être traitées dans l'analyse des séries chronologiques. Si la case est cochée, aires protégées avec des valeurs manquantes pour la date d'établissement sera inclus dans l'analyse des séries chronologiques et assigné à la valeur choisie pour année initiale. Si elles ne sont pas cochées, ces aires protégées seront omis de l'analyse des séries chronologiques (à noter qu'elles seront toujours incluses dans l'analyse principale).
 
 ### Étapes du pipeline
 

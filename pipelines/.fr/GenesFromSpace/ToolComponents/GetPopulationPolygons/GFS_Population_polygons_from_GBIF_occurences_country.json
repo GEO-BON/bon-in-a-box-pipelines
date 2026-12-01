@@ -9,11 +9,11 @@
       "description": "Nom scientifique de l'espèce, utilisé pour chercher occurrences dans GBIF. "
     },
     "pipeline@14": {
-      "label": "Année de début",
+      "label": "Année initiale",
       "description": "Integer, 4 chiffres année, date de début pour récupérer occurrences"
     },
     "pipeline@15": {
-      "label": "Année de fin",
+      "label": "Année finale",
       "description": "Entier, 4 chiffres année, date de fin pour récupérer occurrences"
     },
     "GFS_IndicatorsTool>get_pop_poly.yml@5|buffer_size": {

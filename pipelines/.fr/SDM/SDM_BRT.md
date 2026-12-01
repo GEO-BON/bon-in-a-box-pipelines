@@ -21,8 +21,8 @@ En particulier, ce pipeline utilise un modèle spécifique appelé arbre de rég
 - **Système de coordonnées de référence**: Le système de coordonnées de référence à utiliser pour l'analyse
 - **Emprise**: Le emprise pour l'analyse, donné dans le même système de coordonnées de référence que celui mentionné ci-dessus
 - **GBIF Source de données**: source de données GBIF à utiliser
-- **Année de début** : la première année pour sélectionner occurrences
-- **Année de fin** : la dernière année pour sélectionner occurrences
+- **Année initiale** : la première année pour sélectionner occurrences
+- **Année finale** : la dernière année pour sélectionner occurrences
 - **Résolution spatiale**: la résolution spatiale de l'analyse en mètres
 - **Masque** : masque de régions à ignorer
 - **STAC URL** : l'URL du catalogue STAC où les prédicteurs environnementaux sont hébergés

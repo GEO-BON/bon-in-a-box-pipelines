@@ -34,7 +34,7 @@
     },
     "pipeline@145": {
       "label": "Date de début - GBIF",
-      "description": "L'année la plus tôt pour GBIF records YYYY.\n\nIl est recommandé d'utiliser une date de début précoce (p. ex., 1980) pour maximiser le nombre d'enregistrements occurrence pour une espèce donnée.\n\nNotez que les données indice de surface foliaire (LAI) ne sont disponibles qu'à partir de 2015. Si une année antérieure est sélectionnée, les données LAI ne seront tirées que de 2015 vers le haut."
+      "description": "L'année la plus tôt pour GBIF records YYYY.\n\nIl est recommandé d'utiliser une date de début précoce (p. ex., 1980) pour maximiser le nombre d'enregistrements occurrence pour une espèce donnée.\n\nNotez qu'indice de surface foliaire (LAI) n'est disponible qu'à partir de 2015. Si une année antérieure est sélectionnée, les données LAI ne seront tirées que de 2015 vers le haut."
     },
     "pipeline@165": {
       "label": "Date de début - LAI",

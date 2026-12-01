@@ -28,9 +28,9 @@ Le pipeline nécessite une clé API pour l'écosystème Copernicus. Pour acquér
 
 - **Résolution spatiale :** l'utilisateur peut sélectionner la résolution spatiale du rasters. Cela doit être dans les mêmes unités que le système de coordonnées de référence (mètres pour les systèmes de référence projetés et degrés pour les systèmes de référence en longueur lat). Pour utiliser la résolution spatiale originale de couches (10m x 10m), l'utilisateur doit laisser cette entrée vide. Dans ce cas, le SCR sélectionné doit être EPSG:4326.
 
-- **Année de début:** cette entrée est facultative. L'utilisateur peut sélectionner une date de début pour la série chronologique phénologique, au format YYY ou YYYY-MM-DD. Pour effectuer l'analyse à toutes les dates disponibles, l'utilisateur doit laisser cette entrée vide. Année de début pour les séries chronologiques phénologiques.
+- **Année initiale:** cette entrée est facultative. L'utilisateur peut sélectionner une date de début pour la série chronologique phénologique, au format YYY ou YYYY-MM-DD. Pour effectuer l'analyse à toutes les dates disponibles, l'utilisateur doit laisser cette entrée vide. Année initiale pour les séries chronologiques phénologiques.
 
-- **Année de fin:** cette entrée est facultative. L'utilisateur peut sélectionner une date de fin pour les séries temporelles phénologiques, au format YYY ou YYYY-MM-DD. Pour effectuer l'analyse à toutes les dates disponibles, l'utilisateur doit laisser cette entrée vide.
+- **Année finale:** cette entrée est facultative. L'utilisateur peut sélectionner une date de fin pour les séries temporelles phénologiques, au format YYY ou YYYY-MM-DD. Pour effectuer l'analyse à toutes les dates disponibles, l'utilisateur doit laisser cette entrée vide.
 
 - **Fonction d'agrégation:** l'utilisateur peut choisir quelle fonction utiliser pour agréger spatialement les données phénologiques. Peut être moyen, maximum ou minimum (min). Le pipeline retournera une couche avec les valeurs résumées sur la période d'intérêt de chaque pixel. Cette entrée sera ignorée s'il n'y a pas besoin d'agrégation.
 
@@ -43,7 +43,7 @@ Cette étape renvoie le polygone pour le pays, la région ou la zone d'intérêt
 Cette étape résume les données phénologiques annuelles du pays d'intérêt en utilisant la couche phénologique de l'écosystème spatial de données Copernicus. Le client Python openEO est utilisé pour envoyer un travail à openEO. Le raster a des valeurs pour l'indice de phénologie végétale (IPP), qui est un indice de végétation qui aide à estimer la santé de la végétation et l'activité photosyntehtique tout au long de la saison de croissance. Il est plus directement lié à la phénologie végétale que d'autres indices de végétation comme NDVI, et ne sature pas dans des conditions de biomasse élevée. Elle est calculée avec une réflectance proche de l'infrarouge, qui est fortement reflétée par une végétation saine.
 
 #### **3. Calcul du changement phénologique**
-Cette étape calcule la différence dans le couches de la phénologie raster couches du année de début au année de fin, ou pour tous les couches disponibles si aucune date n'est sélectionnée, pour montrer la distribution spatiale des changements de phénologie.
+Cette étape calcule la différence dans le couches de la phénologie raster couches du année initiale au année finale, ou pour tous les couches disponibles si aucune date n'est sélectionnée, pour montrer la distribution spatiale des changements de phénologie.
 
 ### Sorties du pipeline
 
@@ -53,7 +53,7 @@ Cette étape calcule la différence dans le couches de la phénologie raster cou
 
 - **Phénologie rasters:** rasters de phénologie couches, avec un raster par an dans la plage de temps d'entrée. Sera soit le raster couches brut ou rééchantillonné à l'entrée de résolution spatiale par l'utilisateur.
 
-- **Modification des paramètres phénologiques :** carte raster du changement phénologique du année de début au année de fin. Le année de fin est soustrait du année de début, de sorte que les valeurs plus grandes indiquent une plus grande diminution de la valeur donnée au fil du temps.
+- **Modification des paramètres phénologiques :** carte raster du changement phénologique du année initiale au année finale. Le année finale est soustrait du année initiale, de sorte que les valeurs plus grandes indiquent une plus grande diminution de la valeur donnée au fil du temps.
 
 - **Graphique de changement phénologique:** graphique des valeurs phénologiques résumées dans le temps pour les bandes d'intérêt.
 

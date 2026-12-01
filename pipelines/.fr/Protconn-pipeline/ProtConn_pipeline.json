@@ -33,7 +33,7 @@
       "description": "Calculer les valeurs de la série chronologique ProtConn en fonction de la date de l'établissement AP"
     },
     "protconn_analysis>protconn_analysis.yml@42|start_year": {
-      "label": "Année de début (facultatif)",
+      "label": "Année initiale (facultatif)",
       "description": "Année pour commencer les séries chronologiques. Cette entrée ne sera utilisée que si l'entrée de la série chronologique est sélectionnée."
     },
     "protconn_analysis>protconn_analysis.yml@42|years": {
@@ -77,7 +77,7 @@
     },
     "protconn_analysis>protconn_analysis.yml@42|include_na_dates": {
       "label": "Inclure les valeurs manquantes pour la date",
-      "description": "Comment les valeurs manquantes pour la date devraient être traitées dans l'analyse des séries chronologiques. Si la valeur aires protégées est mise en jeu, les valeurs manquantes pour la date d'établissement seront incluses dans l'analyse des séries chronologiques et affectées à la valeur choisie pour année de début. Sinon, ces aires protégées seront omis de l'analyse des séries chronologiques (notez qu'ils seront toujours inclus dans l'analyse principale)."
+      "description": "Comment les valeurs manquantes pour la date devraient être traitées dans l'analyse des séries chronologiques. Si la valeur aires protégées est mise en jeu, les valeurs manquantes pour la date d'établissement seront incluses dans l'analyse des séries chronologiques et affectées à la valeur choisie pour année initiale. Sinon, ces aires protégées seront omis de l'analyse des séries chronologiques (notez qu'ils seront toujours inclus dans l'analyse principale)."
     }
   },
   "outputs": {

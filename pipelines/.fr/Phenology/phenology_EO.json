@@ -29,12 +29,12 @@
       "description": "Entier, résolution spatiale du rasters dans les mêmes unités que le système de coordonnées de référence (mètres pour les systèmes de référence projetés et degrés pour les systèmes de référence en lat long). Laisser vide pour utiliser la résolution spatiale originale du couches. Si laissé vide, SCR doit être EPSG:4326."
     },
     "pipeline@44": {
-      "label": "Année de début",
+      "label": "Année initiale",
       "description": "Année de début pour les séries chronologiques couches. Laisser vide si vous utilisez toutes les dates disponibles."
     },
     "pipeline@45": {
-      "label": "Année de fin",
-      "description": "Année de fin pour les séries chronologiques couches. Laisser vide si vous utilisez toutes les dates disponibles."
+      "label": "Année finale",
+      "description": "Année finale pour les séries chronologiques couches. Laisser vide si vous utilisez toutes les dates disponibles."
     },
     "phenology>summarise_phenology.yml@37|aggregate_function": {
       "label": "Fonction d'agrégation",
@@ -48,7 +48,7 @@
     },
     "phenology>phenology_difference.yml@48|phenology_change": {
       "label": "Évolution des paramètres phénologiques",
-      "description": "Carte raster du changement de phénologie du année de début au année de fin. Le année de fin est soustrait du année de début, de sorte que les valeurs plus grandes indiquent une plus grande diminution de la valeur donnée au fil du temps.\n"
+      "description": "Carte raster du changement de phénologie du année initiale au année finale. Le année finale est soustrait du année initiale, de sorte que les valeurs plus grandes indiquent une plus grande diminution de la valeur donnée au fil du temps.\n"
     },
     "phenology>summarise_phenology.yml@37|rasters": {
       "label": "Phénologie rasters",

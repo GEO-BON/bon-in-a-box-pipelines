@@ -5,9 +5,9 @@
 #### Révisé par: En révision
 
 ## Présentation
-Le [Indice d'habitat des espèces](https://geobon.org/ebvs/indicators/species-habitat-index-shi/) (SHI) est un indicateur de composants pour le Cadre mondial de la biodiversité (GBF). SHI suit les changements dans l'intégrité écologique en mesurant les changements dans la qualité et la connectivité des habitats des espèces. Il s'agit d'un ensemble de valeurs de l'habitat des espèces (SHS), qui mesurent la superficie appropriée pour une seule espèce d'intérêt, par rapport à la taille totale de son aire de répartition.  
+Les [Indice d'habitat des espèces](https://geobon.org/ebvs/indicators/species-habitat-index-shi/) (SHI) est un indicateur de composante pour le Cadre mondial de la biodiversité (GBF). SHI suit les changements dans l'intégrité écologique en mesurant les changements dans la qualité et la connectivité des habitats des espèces. Il s'agit d'un ensemble de valeurs de l'habitat des espèces (SHS), qui mesurent la superficie appropriée pour une seule espèce d'intérêt, par rapport à sa taille totale.  
 
-L'indice comporte deux composantes : 1) un score de surface et 2) un score de connectivité qui sont mesurés pour l'habitat de l'espèce requise (Score d'habitat des espèces). Le Indice d'habitat des espèces est la moyenne entre ces scores pour l'indice zone d'étude. Il peut aussi avoir des valeurs de poids attribuées en fonction de la proportion de la superficie de l'habitat de l'espèce située dans le zone d'étude.
+L'indice comporte deux composantes : 1) un score de surface et 2) un score de connectivité qui sont mesurés pour l'habitat de l'espèce requise (Score d'habitat des espèces). L'Indice d'habitat des espèces est la moyenne entre ces scores pour l'indice zone d'étude. Il peut aussi avoir des valeurs de poids attribuées en fonction de la proportion de la superficie de l'habitat de l'espèce située dans le zone d'étude.
 
 Les pipelines BON in a Box calculent SHS et SHI. Le pipeline utilise cartes de répartition des espèces, le plages d'altitude et les catégories d'habitat disponibles de l'Union internationale pour la conservation de la nature (UICN). Pour le cas particulier du Québec, il a cartes de répartition disponible auprès du ministère de l'Environnement. Zone d'habitat convenable et de connectivité mesurée à l'aide du Global Forest Watch couches, et bientôt d'autres couverture du sol couches seront ajoutés. Plus d'informations sur la méthodologie du pipeline peuvent être lues [ici](https://cdn.mol.org/static/files/indicators/habitat/WCMC-species_habitat_index-15Feb2022.pdf).
 
@@ -49,11 +49,11 @@ BON in a Box a un pipeline pour calculer SHS et SHI pour les espèces, les pays 
 
 - **Forêt maximale:** Pourcentage maximal de couvert arboré requis pour chaque espèce, selon l'habitat convenable de l'espèce. agit comme un filtre pour les données Global Forest Watch. Si elle n'est pas disponible, utiliser les valeurs de Map of Life (p. ex. [https://mol.org/species/range/Myrmecophaga-tridactyla]). Pour plusieurs espèces, entrer dans le même ordre que l'entrée dans les espèces et séparer avec une virgule.
 
-- **Année de début :** L'année à laquelle l'analyse devrait commencer doit être 2000 ou plus tard. Vérifiez l'intervalle de temps disponible pour les données Global Forecst Watch [ici](https://stac.geobon.org/collections/gfw-lossyear).
+- **Année initiale :** L'année à laquelle l'analyse devrait commencer doit être 2000 ou plus tard. Vérifiez l'intervalle de temps disponible pour les données Global Forecst Watch [ici](https://stac.geobon.org/collections/gfw-lossyear).
 
-- **Année de fin:** L'année à laquelle l'analyse doit se terminer doit être postérieure à l'entrée `Temps initial`. Il devrait être dans l'intervalle de temps pour les données Global Forest Watch (GFW) qui peuvent être trouvées [ici](https://stac.geobon.org/collections/gfw-lossyear).
+- **Année finale:** L'année à laquelle l'analyse doit se terminer doit être postérieure à l'entrée `Début`. Il devrait être dans l'intervalle de temps pour les données Global Forest Watch (GFW) qui peuvent être trouvées [ici](https://stac.geobon.org/collections/gfw-lossyear).
 
-- **Pas de temps:** Résolution temporelle pour analyse, en nombre d'années. Pour obtenir des valeurs pour le année de fin, le pas de temps devrait s'intégrer uniformément dans la plage d'analyse donnée.
+- **Pas temporel:** Résolution temporelle pour analyse, en nombre d'années. Pour obtenir des valeurs pour le année finale, le pas temporel devrait s'intégrer uniformément dans la plage d'analyse donnée.
 
 - **Résolution spatiale des sorties:** L'utilisateur peut spécifier la résolution spatiale à laquelle il veut mesurer le changement d'habitat.
 
@@ -77,7 +77,7 @@ Cette étape permet de calculer la superficie d'habitat des espèces d'intérêt
 Cette étape utilise la zone d'habitat de l'espèce avec GFW couches pour mesurer les changements dans l'habitat de l'espèce. Il utilise la couche forestière 2000 comme référence et enlève les pixels de la couche de perte des données GFW.
 
 #### **4. Calcul de l'indice SHI**
-Ces étapes calculent le Indice d'habitat des espèces (SHI) pour les espèces d'intérêt. Le SHI est la mesure du changement dans la zone et de la connectivité des zones appropriées par rapport à une base de référence. Il s'agit d'un ensemble de valeurs de l'habitat des espèces (SHS), qui mesurent le changement dans la zone appropriée pour une seule espèce d'intérêt. Il est calculé dans le pipeline BON in a Box en prenant cartes de répartition des espèces, des informations sur les gammes d'altitude et les catégories d'habitat de l'UICN pour déterminer la zone appropriée pour l'espèce. Ensuite, le pipeline utilise les données Global Forest Watch (GFW) (d'autres couverture du sol couches et des options pour saisir les données utilisateur seront bientôt ajoutées) pour calculer la zone et les scores de connectivité par espèce. Pour le score de la superficie à l'aide des données GFW, il est recommandé d'utiliser uniquement des espèces forestières et de commencer l'année au plus tôt 2000. La perte de forêt est détectée par année et soustraite de la couche forestière initiale de 2000 répartie dans le carte de répartition de l'espèce et filtrée par plages d'altitude. Cette couche est ensuite utilisée pour créer un raster avec les distances aux bords de l'habitat et la valeur moyenne pour la zone est utilisée comme score de connectivité. Le score de l'habitat et de la connectivité est combiné pour former le SHS. Pour calculer le SHI, le SHS pour chaque espèce est moyen et pour calculer le Steward’s SHI, il est également pondéré par la proportion de l'aire de répartition de l'espèce qui se trouve dans le zone d'étude.
+Ces étapes calculent l'Indice d'habitat des espèces (SHI) pour les espèces d'intérêt. Le SHI est la mesure du changement dans la zone et de la connectivité des zones appropriées par rapport à une base de référence. Il s'agit d'un ensemble de valeurs de l'habitat des espèces (SHS), qui mesurent le changement dans la zone appropriée pour une seule espèce d'intérêt. Il est calculé dans le pipeline BON in a Box en prenant cartes de répartition des espèces, des informations sur les gammes d'altitude et les catégories d'habitat de l'UICN pour déterminer la zone appropriée pour l'espèce. Ensuite, le pipeline utilise les données Global Forest Watch (GFW) (d'autres couverture du sol couches et des options pour saisir les données utilisateur seront bientôt ajoutées) pour calculer la zone et les scores de connectivité par espèce. Pour le score de la superficie à l'aide des données GFW, il est recommandé d'utiliser uniquement des espèces forestières et de commencer l'année au plus tôt 2000. La perte de forêt est détectée par année et soustraite de la couche forestière initiale de 2000 répartie dans le carte de répartition de l'espèce et filtrée par plages d'altitude. Cette couche est ensuite utilisée pour créer un raster avec les distances aux bords de l'habitat et la valeur moyenne pour la zone est utilisée comme score de connectivité. Le score de l'habitat et de la connectivité est combiné pour former le SHS. Pour calculer le SHI, le SHS pour chaque espèce est moyen et pour calculer le Steward’s SHI, il est également pondéré par la proportion de l'aire de répartition de l'espèce qui se trouve dans le zone d'étude.
 
 ### Sorties du pipeline
 
@@ -85,11 +85,11 @@ Ces étapes calculent le Indice d'habitat des espèces (SHI) pour les espèces d
 
 - **Carte de répartition d'experts:** Polygone de la zone prévue pour les espèces d'intérêt.
 
-- **Habitat par pas de temps :** Cartes raster de l'habitat pour chaque point de temps.
+- **Habitat par pas temporel :** Cartes raster de l'habitat pour chaque point de temps.
 
 - **Carte raster du changement forestier :** Cartes des zones qui ont perdu leur habitat, ont gagné leur habitat et n'ont connu aucun changement au cours de la période spécifiée.
 
-- **Tableau SHS :** Un fichier TSV contenant le score de surface, le score de connectivité et SHS par pas de temps pour chaque espèce. Pourcentage de variation, 100 % étant égal à l'année de référence.
+- **Tableau SHS :** Un fichier TSV contenant le score de surface, le score de connectivité et SHS par pas temporel pour chaque espèce. Pourcentage de variation, 100 % étant égal à l'année de référence.
 
 - **SHS carte:** Figure montrant une carte indiquant les changements dans l'habitat au fil du temps, pour chaque espèce.
 

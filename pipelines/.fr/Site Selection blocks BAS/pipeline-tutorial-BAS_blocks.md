@@ -23,7 +23,7 @@ Examiner les emplacements proposés en même temps que les renseignements sur l'
 
   * Les blocs environnementaux reflètent la variation des variables environnementales choisies. Ils ne doivent pas être interprétés comme des biomes validés ou des régions écologiques.
 
-  * Les blocs utilisent seulement les deux premiers composants principaux. Vérifiez le résumé ACP pour évaluer la variation environnementale que ces composantes expliquent.
+  * Les blocs utilisent seulement les deux premiers composants principaux. Vérifiez le résumé d'ACP pour évaluer la quantité de variation environnementale que ces composantes expliquent.
 
   * Un échantillonnage inégal ne garantit pas une représentation égale des blocs environnementaux ou un échantillonnage préférentiel de conditions environnementales rares. Examiner les sites sélectionnés et leur couverture environnementale avant d'utiliser les résultats.
 
@@ -63,7 +63,7 @@ Les chercheurs devraient tenir compte de leurs objectifs d'échantillonnage et d
 #### 1. Récupérer des données environnementales 
 Chargez le rasters environnemental sélectionné et le polygone de la zone d'étude.
 #### 2. Créer des blocs environnementaux 
-Agrégez et masquez le rasters, effectuez ACP et divisez les deux premiers composants principaux dans la grille demandée.
+Agrégats et masques rasters, effectuer ACP, et diviser les deux premiers composants principaux en la grille demandée.
 #### 3. Sélectionner des sites d'échantillonnage 
 Appliquer le BAS égal ou la procédure d'échantillonnage inégal pondérée par blocs.
 #### 4. Examen et résultats d'exportation
@@ -73,7 +73,7 @@ Inspectez les cartes et téléchargez les blocs environnementaux, le résumé AC
 
 - **Les blocs environnementaux raster:** Un GeoTIFF catégorique identifiant le bloc environnemental attribué à chaque cellule raster classée.
 
-- **Résumé de ACP:** Un CSV indiquant l'écart type, le pourcentage de variance expliqué et le pourcentage cumulatif de variance expliqué pour les composantes principales. Utilisez-le pour évaluer la variation environnementale que représentent les deux premières composantes.
+- **Résumé de ACP :** Un CSV montrant l'écart type, le pourcentage de variance expliqué et le pourcentage cumulatif de variance expliqué pour les composantes principales. Utilisez-le pour évaluer la variation environnementale que représentent les deux premières composantes.
 
 - **Bloques et carte graphiques:** Figure montrant les blocs environnementaux dans l'espace principal à côté de leur répartition géographique.
 

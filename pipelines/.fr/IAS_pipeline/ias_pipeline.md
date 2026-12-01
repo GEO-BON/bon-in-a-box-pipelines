@@ -57,9 +57,9 @@ BON in a Box contient un pipeline pour analyser les profils temporels des espèc
 
 - **Pays :** l'utilisateur doit choisir un pays pour l'analyse des espèces exotiques envahissantes. Cela peut être fait en sélectionnant un pays dans le menu déroulant.   
 
-- **Année de début:** l'utilisateur doit sélectionner le année de début pour lequel obtenir des observations GBIF. Les enregistrements GBIF serviront de substitut à l'effort d'échantillonnage dans un pays donné. 
+- **Année initiale:** l'utilisateur doit sélectionner le année initiale pour lequel obtenir des observations GBIF. Les enregistrements GBIF serviront de substitut à l'effort d'échantillonnage dans un pays donné. 
 
-- **Année de fin:** l'utilisateur doit sélectionner le année de fin pour lequel obtenir des observations GBIF. Ceux-ci serviront de substitut à l'effort d'échantillonnage dans un pays donné
+- **Année finale:** l'utilisateur doit sélectionner le année finale pour lequel obtenir des observations GBIF. Ceux-ci serviront de substitut à l'effort d'échantillonnage dans un pays donné
 
 - **Règnes:** l'utilisateur doit sélectionner le règnes à conserver dans les deux datsets GRIIS et premiers signalements. Cela peut être fait en sélectionnant à partir du règnes disponible dans le menu déroulant. 
 

@@ -4,13 +4,13 @@ Statut de révision: En révision
 
 ## Présentation
 
-Le Indice de la Liste rouge (RLI) montre l'évolution du risque global d'extinction pour les espèces et est utilisé pour suivre les progrès vers la réduction des extinctions et de la perte de biodiversité. De nombreuses espèces qui déplacent des catégories dans le Liste rouge le font en raison de la taxonomie révisée ou de l'amélioration des connaissances. Par conséquent, l'examen des tendances brutes du statut Liste rouge peut être trompeur. RLI modèles ces tendances pour montrer des changements globaux de la situation des groupes d'espèces qui sont basés uniquement sur une amélioration ou une dissuasion réelle.
+L'Indice de la Liste rouge (RLI) montre les tendances du risque global d'extinction pour les espèces et est utilisé pour suivre les progrès vers la réduction des extinctions et de la perte de biodiversité. Beaucoup d'espèces qui déplacent des catégories dans la Liste rouge le font en raison de la taxonomie révisée ou de l'amélioration des connaissances. L'examen des tendances brutes du statut de Liste rouge peut donc être trompeur. RLI modèles ces tendances pour montrer des changements globaux de la situation des groupes d'espèces qui sont basés uniquement sur une amélioration ou une dissuasion réelle.
 
 RLI a été largement intégré dans divers cadres politiques. Initialement utilisée pour évaluer les progrès accomplis dans la réalisation de l'objectif de 2010 de la Convention sur la diversité biologique (Rodrigues, 2006), elle a depuis été utilisée dans les évaluations régionales, thématiques et mondiales par des organismes tels que la Plateforme intergouvernementale scientifique et politique sur la biodiversité et les services écosystémiques (IPBES), l'Avenir de l'environnement mondial et d'autres (Global Biodiversity Outlook, 2010).
 
 ### Utilisations
 
-Le RLI est un indicateur clé des objectifs de développement durable de l'ONU, en particulier l'objectif 15, et il est adopté par la Convention sur les espèces migratrices et ses accords. Il sert également d'indicateur principal pour les objectifs A et 4 de la CDB, Cadre mondial de la biodiversité de Kunming-Montréal (CDB, 2022). De plus, en suivant la proportion d'espèces menacées qui montrent une amélioration du statut, le RLI joue un rôle central dans l'évaluation des progrès réalisés vers le but A. Au-delà des tendances mondiales, le RLI peut être utilisé pour suivre les changements dans le risque d'extinction dans les domaines biogéographiques, les unités politiques, les écosystèmes, les habitats, les groupes taxonomiques, les types de menaces, l'utilisation ou les métiers, ainsi que ceux pertinents aux divers accords et traités internationaux (Butchart et al., 2004; Butchart et al., 2005). Le RLI appuie les progrès accomplis vers la réalisation de plusieurs autres buts et cibles dans le cadre, comme le but B, la cible 2 et la cible 5, soulignant les changements dans le risque d'extinction, y compris pour les espèces utilisées. En calculant le RLI dans des contextes plus spécifiques, comme pour les espèces touchées par la pollution (cible 7), les espèces touchées par les espèces exotiques envahissantes (cible 6b) ou celles utilisées pour l'alimentation et la médecine (cible 9b), l'indicateur fournit des renseignements ciblés qui éclairent directement les efforts déployés pour atteindre ces objectifs. Pour en savoir plus sur l'indicateur RLI du Cadre mondial de la biodiversité, voir les métadonnées [ici](https://www.gbf-indicators.org/metadata/headline/A-3).
+Le RLI est un indicateur clé des objectifs de développement durable de l'ONU, en particulier l'objectif 15, et il est adopté par la Convention sur les espèces migratrices et ses accords. Il sert également d'indicateur principal pour les objectifs A et 4 de la CDB, Cadre mondial de la biodiversité de Kunming-Montréal (CDB, 2022). De plus, en suivant la proportion d'espèces menacées qui montrent une amélioration du statut, le RLI joue un rôle central dans l'évaluation des progrès réalisés vers le but A. Au-delà des tendances mondiales, le RLI peut être utilisé pour suivre les changements dans le risque d'extinction dans les domaines biogéographiques, les unités politiques, les écosystèmes, les habitats, les groupes taxonomiques, les types de menaces, l'utilisation ou les métiers, ainsi que ceux pertinents aux divers accords et traités internationaux (Butchart et al., 2004; Butchart et al., 2005). Le RLI appuie les progrès accomplis vers la réalisation de plusieurs autres buts et cibles dans le cadre, comme le but B, la cible 2 et la cible 5, soulignant les changements dans le risque d'extinction, y compris pour les espèces utilisées. En calculant le RLI dans des contextes plus spécifiques, comme pour les espèces touchées par la pollution (cible 7), les espèces touchées par les espèces exotiques envahissantes (cible 6b) ou celles utilisées pour l'alimentation et la médecine (cible 9b), l'indicateur fournit des renseignements ciblés qui éclairent directement les efforts déployés pour atteindre ces objectifs. Pour en savoir plus sur l'indicateur RLI dans le Cadre mondial de la biodiversité, consultez les métadonnées [ici](https://www.gbf-indicators.org/metadata/headline/A-3).
 
 Les éléments suivants sont suggérés qui sont propres à chaque objectif :
 
@@ -58,9 +58,9 @@ RLI pour les espèces menacées par la pêche (cible 9)**
 
 ## Avant de commencer
 
-Pour utiliser ce pipeline, vous aurez besoin d'un [Jeton UICN](https://api.iucnredlist.org/users/sign_up) pour accéder aux données sur l'Union internationale pour la conservation de la nature (UICN) Liste rouge des espèces menacées.
+Pour utiliser ce pipeline, vous aurez besoin d'un [Jeton UICN](https://api.iucnredlist.org/users/sign_up) pour accéder aux données sur la Liste rouge des espèces menacées de l'Union internationale pour la conservation de la nature (UICN).
 
-Pour interpréter les résultats de ce pipeline, il est important de comprendre les catégorisations de menaces de l'UICN, qui sont présentes tout au long du sorties. Certains résultats présentent ces catégorisations directement, tandis que d'autres, comme les calculs Indice de la Liste rouge (RLI), les utilisent pour modéliser les changements dans le risque d'extinction au fil du temps. Le Liste rouge de l'UICN des espèces menacées définit les catégories de menaces suivantes :
+Pour interpréter les résultats de ce pipeline, il est important de comprendre les catégorisations de menaces de l'UICN, qui sont présentes tout au long du sorties. Certains résultats présentent ces catégories directement, tandis que d'autres, comme les calculs d'Indice de la Liste rouge (RLI), les utilisent pour modéliser les changements dans le risque d'extinction au fil du temps. La Liste rouge de l'UICN des espèces menacées définit les catégories de menaces suivantes :
 
 - EX: Exinct
 - EW: Éteint à l'état sauvage
@@ -94,19 +94,19 @@ Le pipeline BON in a Box RLI vous permet de calculer RLI pour les espèces d'un 
 
 #### **1. Obtenir une liste des espèces pour le pays d'intérêt**
 
-Cette étape permet de récupérer la liste complète des espèces évaluées par le Liste rouge de l'UICN des espèces menacées pour le pays d'intérêt, y compris leur catégorisation la plus récente.
+Cette étape permet de retrouver la liste complète des espèces évaluées par la Liste rouge de l'UICN des espèces menacées pour le pays d'intérêt, y compris leur catégorisation la plus récente.
 
 #### **2. Obtenir une liste des espèces pour le ou les groupes de taxons sélectionnés**
 
-Cette étape permet de récupérer la liste complète des espèces évaluées par le Liste rouge de l'UICN des espèces menacées pour le groupe taxonomique sélectionné. Si 'All' est sélectionné pour le groupe taxonomique, cette étape retournera une liste vide afin qu'il n'y ait pas de filtre basé sur le groupe taxonomique.
+Cette étape permet de récupérer la liste complète des espèces évaluées par la Liste rouge de l'UICN des espèces menacées pour le groupe taxonomique sélectionné. Si 'All' est sélectionné pour le groupe taxonomique, cette étape retournera une liste vide afin qu'il n'y ait pas de filtre basé sur le groupe taxonomique.
 
 #### **3. Obtenir une liste des espèces menacées par les types de menaces sélectionnés**
 
-Cette étape permet de retrouver la liste complète des espèces évaluées par le Liste rouge de l'UICN des espèces menacées qui sont menacées par le type de menace sélectionné. Si 'Ne pas filtrer par catégorie de menace' est sélectionné pour la catégorie de menace, cette étape retournera une liste vide afin qu'il n'y ait pas de filtre basé sur le type de menace.
+Cette étape permet de retrouver la liste complète des espèces évaluées par la Liste rouge de l'UICN des espèces menacées qui sont menacées par le type de menace sélectionné. Si 'Ne pas filtrer par catégorie de menace' est sélectionné pour la catégorie de menace, cette étape retournera une liste vide afin qu'il n'y ait pas de filtre basé sur le type de menace.
 
 #### **4. Obtenir une liste des espèces pour l'utilisation ou les échanges sélectionnés**
 
-Cette étape permet de récupérer la liste complète des espèces évaluées par le Liste rouge de l'UICN des espèces menacées qui sont impliquées dans l'utilisation ou les échanges sélectionnés. Si 'Ne pas filtrer par l'utilisation ou le commerce d'espèces' est choisi pour l'utilisation d'espèces, cette étape retournera une liste vide afin qu'il n'y ait pas de filtre basé sur l'utilisation ou le commerce. Si 'All' est choisi pour l'utilisation d'espèces, cette étape permettra de retourner toutes les espèces impliquées dans une utilisation ou un commerce, également appelées espèces *utilisées*.
+Cette étape permet de récupérer la liste complète des espèces évaluées par la Liste rouge de l'UICN des espèces menacées qui sont impliquées dans l'utilisation ou les échanges sélectionnés. Si 'Ne pas filtrer par l'utilisation ou le commerce d'espèces' est choisi pour l'utilisation d'espèces, cette étape retournera une liste vide afin qu'il n'y ait pas de filtre basé sur l'utilisation ou le commerce. Si 'All' est choisi pour l'utilisation d'espèces, cette étape permettra de retourner toutes les espèces impliquées dans une utilisation ou un commerce, également appelées espèces *utilisées*.
 
 #### **5. Combiner les listes des étapes précédentes en une seule liste**
 
@@ -116,17 +116,17 @@ Cette étape prend la liste des espèces pour le pays d'intérêt et filtre les 
 
 Cette étape renvoie l'historique des évaluations (année et statut d'évaluation) pour chaque espèce de la liste à partir de l'étape 5.
 
-#### **7. Calcul du Indice de la Liste rouge**
+#### **7. Calcul de l'Indice de la Liste rouge**
 
-Cette étape calcule le Indice de la Liste rouge pour l'espèce en utilisant son historique d'évaluations. La plupart des espèces se déplacent d'une catégorie à l'autre du Liste rouge de l'UICN en raison de l'amélioration des connaissances ou de la nouvelle taxonomie, de sorte qu'examiner le nombre d'espèces dans chaque catégorie au fil du temps n'est pas une mesure significative des changements globaux dans le risque d'extinction. Le RLI a été conçu pour refléter une amélioration ou une détérioration réelle de la situation des espèces individuelles (Butchart et al., 2004; Butchart et al., 2005), et il est calculé en fonction de la proportion d'espèces dans chaque catégorie sur le Liste rouge (Préoccupation mineure, Vulnérable, En danger, etc.) et pondéré par la proportion de la zone qui se trouve dans le pays ou la région d'intérêt. RLI peut être calculé pour toutes les espèces d'une région donnée, ou séparément pour des taxons spécifiques (p. ex. oiseaux) ou d'autres groupes spécifiés (p. ex. espèces endémiques). Les valeurs de RLI varient entre 0 (indiquer que toutes les espèces sont éteintes) et 1 (indiquer que toutes les espèces sont Préoccupation mineure). Pour plus d'informations sur le RLI, visitez le [Site de l'UICN](https://www.iucnredlist.org/).
+Cette étape calcule l'Indice de la Liste rouge pour l'espèce en utilisant son historique des évaluations. La plupart des espèces se déplacent d'une catégorie à l'autre sur la Liste rouge de l'UICN en raison de l'amélioration des connaissances ou de la révision de la taxonomie, de sorte qu'examiner le nombre d'espèces dans chaque catégorie au fil du temps n'est pas une mesure significative des changements globaux dans le risque d'extinction. Le RLI a été conçu pour refléter une amélioration ou une détérioration réelle de la situation des espèces individuelles (Butchart et al., 2004; Butchart et al., 2005) et est calculé en fonction de la proportion d'espèces dans chaque catégorie sur la Liste rouge (Préoccupation mineure, Vulnérable, En danger, etc.) et pondéré par la proportion de la zone qui se trouve dans le pays ou la région d'intérêt. RLI peut être calculé pour toutes les espèces d'une région donnée, ou séparément pour des taxons spécifiques (p. ex. oiseaux) ou d'autres groupes spécifiés (p. ex. espèces endémiques). Les valeurs de RLI varient entre 0 (indiquer que toutes les espèces sont éteintes) et 1 (indiquer que toutes les espèces sont Préoccupation mineure). Pour plus d'informations sur le RLI, visitez le [Site de l'UICN](https://www.iucnredlist.org/).
 
 ### Sorties du pipeline
 
-- **Liste rouge données:** Un ensemble de données décrivant les résultats du calcul RLI.
+- **Liste rouge données** Un ensemble de données décrivant les résultats RLI calcul.
 
-- **Liste rouge tendance graphique :** Le Indice de la Liste rouge des espèces pour le groupe taxonomique choisi au fil du temps. Un RLI de 1 indique que toutes les espèces ont un statut de moins concerné, alors que 0 indique qu'elles ont disparu. Si la valeur RLI est constante au fil du temps, le risque global d'extinction demeure inchangé. Une tendance à la hausse montre une réduction du taux de perte de biodiversité.
+- **Liste rouge trend graphique:** The Indice de la Liste rouge of species for the chosen taxonomy group over time. Un RLI de 1 indique que toutes les espèces ont un statut de moins concerné, alors que 0 indique qu'elles ont disparu. Si la valeur RLI est constante au fil du temps, le risque global d'extinction demeure inchangé. Une tendance à la hausse montre une réduction du taux de perte de biodiversité.
 
-- **Matrice Liste rouge:** Une matrice des catégories de menaces de toutes les espèces d'intérêt au fil du temps.
+- **Liste rouge matrice:** Une matrice des catégories de menaces de toutes les espèces d'intérêt au fil du temps.
 
 - **Nombre d'espèces:** Le nombre d'espèces pour le pays d'intérêt, filtré par le taxon, la menace et les catégories d'utilisation.
 
@@ -138,7 +138,7 @@ Cette étape calcule le Indice de la Liste rouge pour l'espèce en utilisant son
 
 - **Utilisation(s) des espèces:** L'utilisation ou le commerce des espèces évaluées.
 
-- **Citation de l'API de l'IUCN :** Citation pour les données acquises à l'aide de l'API Liste rouge de l'UICN.
+- **Citation de l'API de l'UICN :** Citation pour les données acquises à l'aide de l'API Liste rouge de l'UICN.
 
 ## Exemple
 
