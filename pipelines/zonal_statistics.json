@@ -158,6 +158,18 @@
           "mode"
         ]
       }
+    },
+    {
+      "id": "31",
+      "type": "userInput",
+      "position": {
+        "x": 12,
+        "y": 216
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "boolean"
+      }
     }
   ],
   "edges": [
