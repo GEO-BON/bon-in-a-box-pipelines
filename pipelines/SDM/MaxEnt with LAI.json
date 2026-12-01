@@ -4,8 +4,8 @@
       "id": "34",
       "type": "io",
       "position": {
-        "x": 3124,
-        "y": 54.5
+        "x": 3128,
+        "y": 99.5
       },
       "data": {
         "descriptionFile": "filtering>cleanCoordinates.yml"
@@ -15,8 +15,8 @@
       "id": "35",
       "type": "constant",
       "position": {
-        "x": 2707,
-        "y": 84.5
+        "x": 2711,
+        "y": 129.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -37,8 +37,8 @@
       "id": "40",
       "type": "io",
       "position": {
-        "x": 4096,
-        "y": 138.5
+        "x": 4100,
+        "y": 183.5
       },
       "data": {
         "descriptionFile": "SDM>selectBackground.yml"
@@ -48,8 +48,8 @@
       "id": "44",
       "type": "io",
       "position": {
-        "x": 4689,
-        "y": 44.5
+        "x": 4693,
+        "y": 89.5
       },
       "data": {
         "descriptionFile": "SDM>setupDataSdm.yml"
@@ -59,8 +59,8 @@
       "id": "45",
       "type": "constant",
       "position": {
-        "x": 4216,
-        "y": 759.5
+        "x": 4220,
+        "y": 790
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -77,8 +77,8 @@
       "id": "46",
       "type": "userInput",
       "position": {
-        "x": 4349,
-        "y": 806.5
+        "x": 4353,
+        "y": 837
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -90,8 +90,8 @@
       "id": "47",
       "type": "constant",
       "position": {
-        "x": 4258,
-        "y": 841.5
+        "x": 4262,
+        "y": 872
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -103,8 +103,8 @@
       "id": "48",
       "type": "constant",
       "position": {
-        "x": 4272,
-        "y": 883.5
+        "x": 4276,
+        "y": 914
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -116,8 +116,8 @@
       "id": "64",
       "type": "constant",
       "position": {
-        "x": 2713,
-        "y": 218.5
+        "x": 2717,
+        "y": 263.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -129,8 +129,8 @@
       "id": "68",
       "type": "io",
       "position": {
-        "x": 5771,
-        "y": 184.5
+        "x": 5775,
+        "y": 229.5
       },
       "data": {
         "descriptionFile": "SDM>rangePredictions.yml"
@@ -140,8 +140,8 @@
       "id": "69",
       "type": "output",
       "position": {
-        "x": 6178,
-        "y": 244
+        "x": 6182,
+        "y": 289
       },
       "data": {
         "label": "Output"
@@ -151,8 +151,8 @@
       "id": "97",
       "type": "io",
       "position": {
-        "x": 2486,
-        "y": 507.5
+        "x": 2490,
+        "y": 538
       },
       "data": {
         "descriptionFile": "SDM>removeCollinearity.yml"
@@ -162,8 +162,8 @@
       "id": "98",
       "type": "constant",
       "position": {
-        "x": 2003,
-        "y": 517.5
+        "x": 2007,
+        "y": 548
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -182,8 +182,8 @@
       "id": "99",
       "type": "constant",
       "position": {
-        "x": 2003,
-        "y": 564.5
+        "x": 2007,
+        "y": 595
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -200,8 +200,8 @@
       "id": "100",
       "type": "constant",
       "position": {
-        "x": 2059,
-        "y": 611.5
+        "x": 2063,
+        "y": 642
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -213,8 +213,8 @@
       "id": "101",
       "type": "constant",
       "position": {
-        "x": 2045,
-        "y": 653.5
+        "x": 2049,
+        "y": 684
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -226,8 +226,8 @@
       "id": "102",
       "type": "constant",
       "position": {
-        "x": 2059,
-        "y": 695.5
+        "x": 2063,
+        "y": 726
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -239,8 +239,8 @@
       "id": "104",
       "type": "io",
       "position": {
-        "x": 3605,
-        "y": 240.5
+        "x": 3609,
+        "y": 285.5
       },
       "data": {
         "descriptionFile": "SDM>studyExtent.yml"
@@ -250,8 +250,8 @@
       "id": "105",
       "type": "constant",
       "position": {
-        "x": 3152,
-        "y": 271.5
+        "x": 3156,
+        "y": 316.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -269,8 +269,8 @@
       "id": "107",
       "type": "constant",
       "position": {
-        "x": 3208,
-        "y": 318.5
+        "x": 3212,
+        "y": 363.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -282,8 +282,8 @@
       "id": "108",
       "type": "io",
       "position": {
-        "x": 5337,
-        "y": 34.5
+        "x": 5341,
+        "y": 79.5
       },
       "data": {
         "descriptionFile": "SDM>runMaxent.yml"
@@ -293,8 +293,8 @@
       "id": "109",
       "type": "output",
       "position": {
-        "x": 5771,
-        "y": 12
+        "x": 5775,
+        "y": 57
       },
       "data": {
         "label": "Output"
@@ -304,8 +304,8 @@
       "id": "115",
       "type": "constant",
       "position": {
-        "x": 4854,
-        "y": 1029.5
+        "x": 4858,
+        "y": 1060
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -322,8 +322,8 @@
       "id": "116",
       "type": "constant",
       "position": {
-        "x": 4854,
-        "y": 936.5
+        "x": 4858,
+        "y": 967
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -342,7 +342,7 @@
       "type": "userInput",
       "position": {
         "x": 190,
-        "y": 738.8333333333334
+        "y": 770.3333333333334
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -357,7 +357,7 @@
       "type": "output",
       "position": {
         "x": 565,
-        "y": 743
+        "y": 774.5
       },
       "data": {
         "label": "Output"
@@ -367,8 +367,8 @@
       "id": "123",
       "type": "output",
       "position": {
-        "x": 3605,
-        "y": 55.5
+        "x": 3609,
+        "y": 100.5
       },
       "data": {
         "label": "Output"
@@ -378,8 +378,8 @@
       "id": "124",
       "type": "output",
       "position": {
-        "x": 3124,
-        "y": 759.5
+        "x": 3128,
+        "y": 790
       },
       "data": {
         "label": "Output"
@@ -390,7 +390,7 @@
       "type": "userInput",
       "position": {
         "x": 1013,
-        "y": 659
+        "y": 679.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -399,60 +399,11 @@
       }
     },
     {
-      "id": "137",
-      "type": "constant",
-      "position": {
-        "x": 906,
-        "y": 437
-      },
-      "dragHandle": ".dragHandle",
-      "data": {
-        "type": "options",
-        "value": "first",
-        "options": [
-          "first",
-          "min",
-          "max",
-          "mean",
-          "median"
-        ]
-      }
-    },
-    {
-      "id": "138",
-      "type": "constant",
-      "position": {
-        "x": 906,
-        "y": 390
-      },
-      "dragHandle": ".dragHandle",
-      "data": {
-        "type": "options",
-        "value": "near",
-        "options": [
-          "near",
-          "bilinear",
-          "average",
-          "mode",
-          "cubic",
-          "cubicspline",
-          "lanczos",
-          "rms",
-          "min",
-          "max",
-          "sum",
-          "med",
-          "q1",
-          "q3"
-        ]
-      }
-    },
-    {
       "id": "139",
       "type": "io",
       "position": {
-        "x": 1538,
-        "y": 901
+        "x": 1542,
+        "y": 932.5
       },
       "data": {
         "descriptionFile": "data>GBIFHeatmapFromSTAC.yml"
@@ -463,7 +414,7 @@
       "type": "userInput",
       "position": {
         "x": 35,
-        "y": 773.8333333333334
+        "y": 805.3333333333334
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -475,7 +426,7 @@
       "type": "io",
       "position": {
         "x": 565,
-        "y": 64.5
+        "y": 109.5
       },
       "data": {
         "descriptionFile": "data>getGBIFObservations>getGBIFObservations.yml"
@@ -486,21 +437,10 @@
       "type": "output",
       "position": {
         "x": 1429,
-        "y": 136
+        "y": 181
       },
       "data": {
         "label": "Output"
-      }
-    },
-    {
-      "id": "144",
-      "type": "io",
-      "position": {
-        "x": 1563,
-        "y": 271.5
-      },
-      "data": {
-        "descriptionFile": "data>loadFromStac.yml"
       }
     },
     {
@@ -508,7 +448,7 @@
       "type": "userInput",
       "position": {
         "x": 131,
-        "y": 92
+        "y": 137
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -521,7 +461,7 @@
       "type": "userInput",
       "position": {
         "x": 137,
-        "y": 127
+        "y": 172
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -533,8 +473,8 @@
       "id": "147",
       "type": "userInput",
       "position": {
-        "x": 4985,
-        "y": 994.5
+        "x": 4989,
+        "y": 1025
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -546,8 +486,8 @@
       "id": "151",
       "type": "userInput",
       "position": {
-        "x": 848,
-        "y": 484
+        "x": 12,
+        "y": 12
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -559,7 +499,7 @@
       "type": "constant",
       "position": {
         "x": 1005,
-        "y": 872
+        "y": 903.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -572,7 +512,7 @@
       "type": "constant",
       "position": {
         "x": 906,
-        "y": 825
+        "y": 856.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -594,7 +534,7 @@
       "type": "constant",
       "position": {
         "x": 906,
-        "y": 778
+        "y": 809.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -612,36 +552,11 @@
       }
     },
     {
-      "id": "159",
-      "type": "constant",
-      "position": {
-        "x": 1005,
-        "y": 292
-      },
-      "dragHandle": ".dragHandle",
-      "data": {
-        "type": "text"
-      }
-    },
-    {
-      "id": "160",
-      "type": "constant",
-      "position": {
-        "x": 1005,
-        "y": 341
-      },
-      "dragHandle": ".dragHandle",
-      "data": {
-        "type": "text",
-        "value": null
-      }
-    },
-    {
       "id": "161",
       "type": "io",
       "position": {
         "x": 898,
-        "y": 529
+        "y": 560.5
       },
       "data": {
         "descriptionFile": "LAI.udp"
@@ -652,7 +567,7 @@
       "type": "constant",
       "position": {
         "x": 12,
-        "y": 890.8333333333334
+        "y": 922.3333333333334
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -671,7 +586,7 @@
       "type": "constant",
       "position": {
         "x": 12,
-        "y": 808.8333333333334
+        "y": 840.3333333333334
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -692,7 +607,7 @@
       "type": "userInput",
       "position": {
         "x": 144,
-        "y": 855.8333333333334
+        "y": 887.3333333333334
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -705,7 +620,7 @@
       "type": "userInput",
       "position": {
         "x": 150,
-        "y": 937.8333333333334
+        "y": 969.3333333333334
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -716,8 +631,8 @@
       "id": "169",
       "type": "io",
       "position": {
-        "x": 1429,
-        "y": 519
+        "x": 1433,
+        "y": 550.5
       },
       "data": {
         "descriptionFile": "summarise_layers>summarise_layers.yml"
@@ -728,7 +643,7 @@
       "type": "constant",
       "position": {
         "x": 1005,
-        "y": 694
+        "y": 725.5
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -740,11 +655,113 @@
       "id": "171",
       "type": "io",
       "position": {
-        "x": 2022,
-        "y": 435.5
+        "x": 2026,
+        "y": 466
       },
       "data": {
         "descriptionFile": "summarise_layers>combine_rasters.yml"
+      }
+    },
+    {
+      "id": "172",
+      "type": "io",
+      "position": {
+        "x": 1429,
+        "y": 329
+      },
+      "data": {
+        "descriptionFile": "data>loadStacAssets.yml"
+      }
+    },
+    {
+      "id": "173",
+      "type": "userInput",
+      "position": {
+        "x": 1002,
+        "y": 316.5
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "stac_asset[]"
+      }
+    },
+    {
+      "id": "174",
+      "type": "constant",
+      "position": {
+        "x": 906,
+        "y": 362.5
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "options",
+        "value": "bilinear",
+        "options": [
+          "near",
+          "bilinear",
+          "cubic",
+          "cubicspline",
+          "lanczos",
+          "average",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "175",
+      "type": "constant",
+      "position": {
+        "x": 906,
+        "y": 409.5
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "options",
+        "value": "near",
+        "options": [
+          "near",
+          "mode"
+        ]
+      }
+    },
+    {
+      "id": "176",
+      "type": "constant",
+      "position": {
+        "x": 906,
+        "y": 456.5
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "options",
+        "value": "first",
+        "options": [
+          "first",
+          "last",
+          "mean",
+          "median",
+          "min",
+          "max",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "177",
+      "type": "constant",
+      "position": {
+        "x": 906,
+        "y": 503.5
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "options",
+        "value": "first",
+        "options": [
+          "first",
+          "last",
+          "modal"
+        ]
       }
     }
   ],
@@ -1030,34 +1047,6 @@
       "id": "reactflow__edge-142observations_file-34presence"
     },
     {
-      "source": "137",
-      "sourceHandle": null,
-      "target": "144",
-      "targetHandle": "aggregation",
-      "id": "reactflow__edge-137-144aggregation"
-    },
-    {
-      "source": "138",
-      "sourceHandle": null,
-      "target": "144",
-      "targetHandle": "resampling",
-      "id": "reactflow__edge-138-144resampling"
-    },
-    {
-      "source": "128",
-      "sourceHandle": null,
-      "target": "144",
-      "targetHandle": "spatial_res",
-      "id": "reactflow__edge-128-144spatial_res"
-    },
-    {
-      "source": "140",
-      "sourceHandle": null,
-      "target": "144",
-      "targetHandle": "bbox_crs",
-      "id": "reactflow__edge-140-144bbox_crs"
-    },
-    {
       "source": "145",
       "target": "142",
       "targetHandle": "min_year",
@@ -1074,24 +1063,6 @@
       "target": "108",
       "targetHandle": "n_folds",
       "id": "xy-edge__147-108n_folds"
-    },
-    {
-      "source": "151",
-      "target": "144",
-      "targetHandle": "study_area",
-      "id": "xy-edge__151-144study_area"
-    },
-    {
-      "source": "159",
-      "target": "144",
-      "targetHandle": "t0",
-      "id": "xy-edge__159-144t0"
-    },
-    {
-      "source": "160",
-      "target": "144",
-      "targetHandle": "t1",
-      "id": "xy-edge__160-144t1"
     },
     {
       "source": "140",
@@ -1179,13 +1150,6 @@
       "id": "xy-edge__156-169bands"
     },
     {
-      "source": "144",
-      "sourceHandle": "rasters",
-      "target": "171",
-      "targetHandle": "rasters1",
-      "id": "xy-edge__144rasters-171rasters1"
-    },
-    {
       "source": "169",
       "sourceHandle": "rasters",
       "target": "171",
@@ -1198,6 +1162,55 @@
       "target": "97",
       "targetHandle": "rasters",
       "id": "xy-edge__171combined_rasters-97rasters"
+    },
+    {
+      "source": "172",
+      "sourceHandle": "rasters",
+      "target": "171",
+      "targetHandle": "rasters1",
+      "id": "xy-edge__172rasters-171rasters1"
+    },
+    {
+      "source": "173",
+      "target": "172",
+      "targetHandle": "stac",
+      "id": "xy-edge__173-172stac"
+    },
+    {
+      "source": "140",
+      "target": "172",
+      "targetHandle": "bbox_crs",
+      "id": "xy-edge__140-172bbox_crs"
+    },
+    {
+      "source": "128",
+      "target": "172",
+      "targetHandle": "spatial_res",
+      "id": "xy-edge__128-172spatial_res"
+    },
+    {
+      "source": "174",
+      "target": "172",
+      "targetHandle": "resampling",
+      "id": "xy-edge__174-172resampling"
+    },
+    {
+      "source": "175",
+      "target": "172",
+      "targetHandle": "categorical_resampling",
+      "id": "xy-edge__175-172categorical_resampling"
+    },
+    {
+      "source": "176",
+      "target": "172",
+      "targetHandle": "continuous_aggregation",
+      "id": "xy-edge__176-172continuous_aggregation"
+    },
+    {
+      "source": "177",
+      "target": "172",
+      "targetHandle": "categorical_aggregation",
+      "id": "xy-edge__177-172categorical_aggregation"
     }
   ],
   "inputs": {
@@ -1247,84 +1260,61 @@
       "example": 1000,
       "weight": 4
     },
+    "pipeline@173": {
+      "label": "Environmental predictor layers",
+      "description": "Choose the environmental map layers to use as predictors in the species distribution model, such as climate measurements, elevation, or land-cover classes.\n\nOpen the chooser and browse a catalog (an online data directory). Select a collection (a group of related data), an item (a particular observation or geographic piece), and an asset (the map file to load). Click Add to selection for each layer you want. STAC is the standard these catalogs use to organize geographic data.\n\nIf a layer is split into geographic pieces called tiles, select the mosaic option to join them into one map. Choose a date when available. Mark layers containing classes (e.g. landcover contains classes such as forest, water, etc.) as Categorical layer; leave this unchecked for continuous layers (e.g. temperature, elevation). This lets the loader use separate resampling and tile aggregation settings for each kind of data.\n\nHere, continuous layers are aggregated with `mean` and categorical layers are aggregated with `first`. Categorical variables are resampled with `near`.\n\nThe selected layers will be cropped and prepared using the study area, coordinate system, and spatial resolution specified in this pipeline.",
+      "type": "stac_asset[]",
+      "example": null,
+      "weight": 5
+    },
     "filtering>cleanCoordinates.yml@34|custom_occurrences": {
       "description": "Optional CSV or TSV file with species occurence records. \n\nThe file must include scientific_name, decimal_longitude, and decimal_latitude columns. An id column is optional. \n\nRecords are appended to GBIF occurrences before cleaning.",
       "label": "Upload occurrences (optional)",
       "type": "text/csv",
       "example": null,
-      "weight": 5
+      "weight": 6
     },
     "filtering>cleanCoordinates.yml@34|custom_occurrences_crs": {
       "description": "Required with upload occurrences. CRS of uploaded occurrence coordinates. If omitted, EPSG:4326 is assumed.",
       "label": "Custom occurrence CRS (optional)",
       "type": "CRS",
       "example": null,
-      "weight": 6
-    },
-    "data>loadFromStac.yml@144|stac_url": {
-      "description": "URL of the STAC catalog used to retrieve environmental predictor layers.",
-      "label": "STAC URL",
-      "type": "text",
-      "example": "https://stac.geobon.org/",
       "weight": 7
-    },
-    "data>loadFromStac.yml@144|collections_items": {
-      "description": "To pull a specific collection item, input the collection name followed by | followed by the item ID (e.g. \"chelsa-clim|bio1\").\n\nTo extract a whole collection, type the collection name only (e.g. \"chelsa-clim\").\n\nIf pulling a layer that is tiled (e.g. https://stac.geobon.org/viewer/gfw-lossyear/_80N_180W), enter the collection name (e.g. gfw-lossyear) and a bounding box, and the script will assemble the tiles into a continuous layer automatically.",
-      "label": "STAC collection items",
-      "type": "text[]",
-      "example": [
-        "chelsa-clim|bio1",
-        "chelsa-clim|bio12",
-        "esacci-lc",
-        "earthenv_topography|slope",
-        "earthenv_topography|elevation",
-        "earthenv_topography|tpi",
-        "soilgrids|phh2o_0-5cm",
-        "soilgrids|soc_0-5cm"
-      ],
-      "weight": 8
     },
     "pipeline@145": {
       "label": "Start date - GBIF",
       "description": "Earliest year for GBIF records YYYY.\n\nIt is recommended to use an early start date (e.g. 1980) to maximize the number of occurrence records for a given species.\n\nNote that Leaf Area Index (LAI) data is only available from 2015 onward. If an earlier year is selected the LAI data will only be pulled from 2015 onward.",
       "type": "text",
       "example": "1980",
-      "weight": 9
+      "weight": 8
     },
     "pipeline@165": {
       "label": "Start date - LAI",
       "description": "Start date for the LAI layers YYYY-MM-DD.\n\nMust be 2015 onwards",
       "type": "text",
       "example": "2015-01-01",
-      "weight": 10
+      "weight": 9
     },
     "pipeline@146": {
       "label": "End date - GBIF",
       "description": "Latest year for GBIF records YYYY.",
       "type": "text",
       "example": "2026",
-      "weight": 11
+      "weight": 10
     },
     "pipeline@167": {
       "label": "End date - LAI",
       "description": "End date of the observation period in format YYYY-MM-DD.",
       "type": "text",
       "example": "2026-06-01",
-      "weight": 12
-    },
-    "data>loadFromStac.yml@144|temporal_res": {
-      "description": "Temporal resolution to use when querying STAC items by date, in the format (\"P\", time interval, and time unit, e.g. \"P1Y\" is yearly, \"P1M\" is monthly, and \"P1D\" is daily). \n\nIf there is no temporal option all items will be extracted. If the temporal resolution is coarser than the temporal resolution of the time series, the layers will be aggregated using the 'first' method.",
-      "label": "Temporal resolution",
-      "type": "text",
-      "example": "P1Y",
-      "weight": 13
+      "weight": 11
     },
     "SDM>selectBackground.yml@40|n_background": {
       "description": "Target number of background points to generate within the study extent. These points are used to represent the available environment.\n\nTypically it is recommended to start with 10000 points. If you have a very large study area you can increase this amount to fully capture the available environmental space. If you have a very small study area (i.e. fewer than 10000 pixels) you can reduce the number of background points.",
       "label": "Number of background points",
       "type": "int",
       "example": 10000,
-      "weight": 14
+      "weight": 12
     },
     "SDM>selectBackground.yml@40|method_background": {
       "description": "Background points are generated using one of the five available methods. Choosing the right method can help correct for sampling bias in the GBIF data.\n- `random`: background points are randomly sampled throughout the whole study extent. Good choice if your occurrence data has little spatial bias toward human activity/accessibility (e.g., roads, cities, well-surveyed areas).\n- `weighted_raster`: background points are sampled in proportion to the number of observations in the observation-density heatmap of the selected taxonomic group. Recommended for heavily biased data, or when occurrences are missing due to gaps in survey/study coverage. This is the more extreme correction of the two raster-based methods (weighted and unweighted).\n- `unweighted_raster`: background points are sampled only in cells where there are observations from a target group. Also addresses sampling bias and survey gaps, but more conservatively than weighted_raster. Recommended as the default of the two (weighted and unweighted).\n- `inclusion_buffer`: background points are sampled within a buffer around observations. Useful if you don't think your species is well represented by the target taxonomic group. \n- `thickening`: background points are sampled in proportion to the local density of observations, within a buffer around each observation. Also useful when the target taxon group doesn't represent your species well, as an alternative to inclusion_buffer.",
@@ -1338,14 +1328,14 @@
         "thickening"
       ],
       "example": "random",
-      "weight": 15
+      "weight": 13
     },
     "pipeline@46": {
       "label": "Number of runs",
       "description": "Number of bootstrap or cross-validation runs used when preparing SDM training and testing data. The number of runs correspond to the number of times the occurrence and background data are partitioned into training/testing subsets during model tuning (cross-validation) or resampled to estimate prediction uncertainty (bootstrap). Higher values can provide smoother confidence intervals but will increase run time proportionately. ",
       "type": "int",
       "example": 2,
-      "weight": 16
+      "weight": 14
     },
     "SDM>runMaxent.yml@108|fc": {
       "description": "MaxEnt feature classes control the shapes of relationships the model can learn between species occurrence and environmental predictors. Simpler classes, such as L or LQ, fit smoother, more constrained responses and are often safer for small datasets. More complex combinations, such as LQH or LQHP, can capture more flexible ecological responses but may overfit when occurrence records are limited. This pipeline tests all values provided here and selects the best-performing combination using the parameter selection method configured in the MaxEnt step. Accepted values are combinations of L (linear), Q (quadratic), P (product), H (hinge) or T (threshold, deprecated).",
@@ -1356,7 +1346,7 @@
         "LQ",
         "LQH"
       ],
-      "weight": 17
+      "weight": 15
     },
     "SDM>runMaxent.yml@108|rm": {
       "description": "Regularization multiplier values to evaluate for MaxEnt model tuning. The regularization multiplier controls how strongly MaxEnt penalizes model complexity. Lower values allow a more flexible model that may fit local patterns closely. Higher values produce smoother, more generalized predictions and reduce overfitting risk. ",
@@ -1367,7 +1357,7 @@
         1,
         2
       ],
-      "weight": 18
+      "weight": 16
     },
     "SDM>runMaxent.yml@108|partition_type": {
       "description": "This option controls how ENMeval partitions presence and background data while tuning MaxEnt parameters.\n\nIt is recommended to start with random k-fold. If you suspect overfitting or spatial autocorrelation, switch to block or checkerboard because these partition data geographically rather than randomly, which makes evaluation more robust to spatial autocorrelation between nearby points. If you don't have enough occurrence points for spatial partitioning, use jackknife.\n\n   - Random k-fold \\- partitions groups randomly into a user-specified (K) number of bins, and runs the model k times, with each bin used once as testing. Recommended to start with 10 folds.\n  - Block \\- partitions the bounding box into four equally sized quadrants and assigns groups by quadrant. Because each fold is a large, contiguous geographic region, this tests how well the model transfers to broad, spatially distinct areas. This is a stricter test of spatial autocorrelation than checkerboard.\n  - Checkerboard 1 \\- generates a checkerboard grid from the study area and assigns groups based on which square the points fall in. Folds are smaller and spatially interspersed (alternating across the study area) rather than large contiguous blocks, so it tests spatial independence at a finer scale than block.\n  - Checkerboard 2 \\- Similar to checkerboard 1 but performs this separately for occurrence and background points\n  - Jackknife \\- Does not partition the background points into testing and training (uses them all), performs leave one out cross validation. Recommended for small datasets only.",
@@ -1381,28 +1371,44 @@
         "checkerboard2"
       ],
       "example": "randomkfold",
-      "weight": 19
+      "weight": 17
     },
     "pipeline@147": {
       "label": "Number of folds",
       "description": "Number of folds for random k-fold MaxEnt partitioning when partition type = random k-fold. Can be left blank when another method is chosen.",
       "type": "int",
       "example": 10,
-      "weight": 20
+      "weight": 18
+    },
+    "data>loadStacAssets.yml@172|study_area": {
+      "description": "Optional study-area polygon in GeoPackage format used to mask the output rasters.",
+      "label": "Study area",
+      "type": "application/geopackage+sqlite3",
+      "weight": 19,
+      "example": null
     }
   },
   "outputs": {
+    "pipeline@121|default_output": {
+      "label": "Taxa",
+      "description": "Taxa supplied to the pipeline and used for GBIF occurrence retrieval and model fitting.",
+      "example": [
+        "Acer saccharum"
+      ],
+      "type": "text[]",
+      "weight": 0
+    },
     "filtering>cleanCoordinates.yml@34|clean_presence": {
       "description": "GBIF and optional uploaded occurrence records that passed coordinate cleaning. These records are used as presence points in the SDM workflow.",
       "label": "Presences",
       "type": "text/tab-separated-values",
-      "weight": 0
+      "weight": 1
     },
     "SDM>removeCollinearity.yml@97|rasters_selected": {
       "description": "GeoTIFF predictor rasters retained after collinearity filtering. These are the environmental variables used to fit and project the MaxEnt model.",
       "label": "Environmental predictors",
       "type": "image/tiff;application=geotiff[]",
-      "weight": 1
+      "weight": 2
     },
     "SDM>runMaxent.yml@108|sdm_pred": {
       "description": "MaxEnt habitat suitability prediction raster fitted using the selected model settings.",
@@ -1412,21 +1418,12 @@
         0,
         1
       ],
-      "weight": 2
+      "weight": 3
     },
     "SDM>rangePredictions.yml@68|range_predictions": {
       "description": "The variability of the 95% confidence of each prediction can be viewed on a map to show uncertainty.",
       "label": "Variability of predictions",
       "type": "image/tiff;application=geotiff",
-      "weight": 3
-    },
-    "pipeline@121|default_output": {
-      "label": "Taxa list",
-      "description": "Taxa supplied to the pipeline and used for GBIF occurrence retrieval and model fitting.",
-      "example": [
-        "Acer saccharum"
-      ],
-      "type": "text[]",
       "weight": 4
     },
     "data>getGBIFObservations>getGBIFObservations.yml@142|gbif_doi": {
@@ -1440,6 +1437,9 @@
   "metadata": {
     "name": "Species distribution modeling with MaxEnt using Leaf Area Index",
     "description": "## Introduction \nSpecies distributions are an important Essential Biodiversity Variable (EBV) in the species populations class. Knowing where species are likely to occur is essential for understanding biodiversity patterns, identifying conservation priorities, assessing potential impacts of environmental change, and supporting biodiversity indicators. However, species occurrence data are often sparse, unevenly distributed, and affected by spatial and taxonomic sampling bias. Species distribution models (SDMs) help fill these gaps by estimating where suitable environmental conditions occur for a species based on known observations and environmental predictors.  \n\nThe MaxEnt pipeline builds a species distribution model using occurrence records from the [Global Biodiversity Information Facility (GBIF)](https://www.gbif.org/) and environmental raster layers. The pipeline retrieves GBIF observations for the selected taxon or taxa, cleans occurrence coordinates, removes highly collinear environmental predictors, generates background points, and fits a MaxEnt model using the ENMeval R package. MaxEnt is a presence-background modeling approach, meaning it compares known species presences with background environmental conditions across the [study area](https://github.com/user-attachments/assets/a9150fcb-22ca-4a90-bbf2-74fe8f9d840b). \n\nThis use case demonstrates how [Leaf Area Index (LAI)](https://algorithm-catalogue.apex.esa.int/apps/udp_obsgession_w23_lai) can be incorporated as an environmental predictor in the BON in a Box MaxEnt species distribution modeling pipeline. LAI is a measure of vegetation canopy density and structure that influences habitat quality, microclimate, and resource availability for many species (Boegh et al., 2002). Including LAI alongside other environmental variables allows users to investigate whether vegetation structure improves predictions of habitat suitability. \n\nThe pipeline evaluates different MaxEnt settings, including feature classes and regularization multipliers, and selects a tuned model based on model performance. It produces a habitat suitability prediction raster, cleaned occurrence records, selected environmental predictors, a GBIF download DOI, and a raster summarizing variability among model runs.  \n## Uses\nThe MaxEnt pipeline can be used to estimate the potential distribution or relative habitat suitability of one or more species within a selected study area. Outputs can support conservation planning, sampling prioritization, identification of biodiversity hotspots, protected area planning, risk assessment for species of conservation concern, and environmental impact assessments.\n\nThis use case is particularly relevant for species whose distributions are influenced by vegetation structure or forest condition. LAI provides information on canopy density and productivity that complements traditional predictors such as climate, elevation, or land cover. The workflow can be used to assess the contribution of vegetation structure to habitat suitability and compare models with and without LAI predictors. Note that for this pipeline LAI data is only available for the temperate forest in Europe. See map [here](https://github.com/user-attachments/assets/a9150fcb-22ca-4a90-bbf2-74fe8f9d840b) for the area that this pipeline can be run.\n\nThe results can also be used as inputs to other biodiversity analyses and indicators, such as identifying areas where species are likely to occur, comparing predicted habitat suitability across regions, or highlighting areas where additional occurrence sampling may be needed. Because the pipeline retrieves both GBIF observations and environmental predictor layers, it provides a reproducible workflow for generating species distribution maps from public biodiversity and environmental data. \n\nSDMs predict where species are likely to occur based on a suite of environmental variables that are associated with known occurrences (Peterson, 2001; Elith and Leathwick, 2009). The MaxEnt pipeline pulls occurrences of the species of interest from GBIF and environmental raster layers from the GEO BON STAC catalog. Then, the pipeline cleans the GBIF data by only including one occurrence per pixel and removes collinearity between the environmental layers. Third, the pipeline creates a set of pseudo-absences (background points) and combines this with presences and the environmental predictors to create a dataset that is ready to be input into the SDM model. The pipeline runs the SDM on this data using the MaxEnt algorithm using the ENMeval R package (Kass et al. 2021). The MaxEnt SDM is run by 1\\) partitioning occurrence and background points into subsets for training and evaluation, 2\\) building the model with different algorithmic settings (model tuning), and 3\\) evaluating their performance ([see package vignette](https://jamiemkass.github.io/ENMeval/articles/ENMeval-2.0-vignette.html#partition)). Lastly, the pipeline computes the 95% confidence interval using bootstrapping and cross validation techniques.\n## Pipeline limitations\n* The [LAI layers](https://algorithm-catalogue.apex.esa.int/apps/udp_obsgession_w23_lai) are optimized for temperate forests from 2015 onwards. See map [here](https://github.com/user-attachments/assets/a9150fcb-22ca-4a90-bbf2-74fe8f9d840b) for the area that this pipeline can be run.\n* MaxEnt uses presence-background data, not confirmed absence data. Predictions should be interpreted as relative habitat suitability or relative occurrence potential, not confirmed species presence or absence.\n* GBIF records may contain spatial, taxonomic, and temporal biases. The pipeline applies coordinate-cleaning steps, but users should still inspect the cleaned presences and interpret results cautiously, especially for poorly sampled taxa or regions.\n* Model quality depends strongly on the number and quality of occurrence records. Very small numbers of cleaned presences may produce unreliable predictions.\n* The choice of environmental predictors, background sampling method, feature classes, regularization multipliers, and partitioning method can affect model outputs. Users should treat the model as sensitive to these settings, especially for final analyses.\n* Environmental predictors must be ecologically relevant to the species being modeled. Including many correlated or irrelevant predictors can reduce interpretability and increase overfitting risk.\n* The pipeline estimates suitability based on the predictor layers supplied by the user. It does not directly account for dispersal limits, biotic interactions, land-use barriers, species detectability, or future environmental change unless those factors are represented in the input data.\n* Larger study areas, finer spatial resolutions, more environmental predictors, and more model runs increase computation time and memory use.\n## Before you start\nA GBIF API key and Copernicus Data Space Ecosystem client ID and client secret are  required to run this pipeline and can be added into the runner.env file.  \n\nBefore running the pipeline, choose the taxon or taxa you want to model and make sure the names match the GBIF taxonomic backbone. Species names can be checked on the [GBIF website](https://www.gbif.org/).  \n\nSelect a study area using the bounding box and CRS input. The CRS and spatial resolution determine the scale of the analysis, so choose a CRS appropriate for the region and make sure the spatial resolution is in the units of that CRS.  \n\nChoose environmental predictor layers from the STAC catalog that are ecologically relevant to the species being modeled. For example, climate, vegetation, elevation, land cover, or habitat-related predictors may be appropriate depending on the species. Avoid including many predictors that represent the same underlying environmental gradient.",
+    "lifecycle": {
+      "status": "in_review"
+    },
     "author": [
       {
         "name": "Sarah Valentin",
