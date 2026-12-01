@@ -282,22 +282,8 @@
     }
   ],
   "inputs": {
-    "pipeline@6": {
-      "label": "Country, region, bounding box, and output CRS",
-      "description": "Select a country or region, or draw a bounding box, and select the CRS used for the downloaded Global Forest Watch data and associated analysis.\n\nThis must be in a **projected CRS (i.e. units: metres)** to be compatible with the resolution in metres.",
-      "type": "bboxCRS",
-      "example": null,
-      "weight": 0
-    },
-    "pipeline@8": {
-      "label": "Polygon or raster area file (optional)",
-      "description": "Select one polygon or raster file if you wish to crop the analysis to a specific area.\n\nA polygon defines both the download extent and the exact analysis mask; a raster defines the extent.\n\nPaste the path to the shapefile into the box.",
-      "type": "application/octet-stream",
-      "example": null,
-      "weight": 1
-    },
     "pipeline@9": {
-      "description": "Select the analysis area you are using: the country/region chooser, a polygon file, or a raster file.",
+      "description": "To analyze a country or region, choose **Country or region**, select the country and optionally a region in the area chooser, and leave the area file blank. For a custom area, draw a bounding box or choose **Polygon** or **Raster** and provide a matching area file.",
       "label": "Area type",
       "type": "options",
       "options": [
@@ -306,61 +292,75 @@
         "Raster"
       ],
       "example": "Country or region",
+      "weight": 0
+    },
+    "pipeline@6": {
+      "label": "Country, region, bounding box, and output coordinate reference system (CRS)",
+      "description": "For any area type, select a **projected coordinate reference system (CRS) that uses metres**. If **Area type** is **Country or region**, select a country or region or draw a bounding box over the part of country you want to analyze.",
+      "type": "bboxCRS",
+      "example": null,
+      "weight": 1
+    },
+    "pipeline@8": {
+      "label": "Area file (required for Polygon or Raster area type)",
+      "description": "Leave this blank for **Country or region**. For **Polygon**, select a polygon file to clip the analysis to its boundary. For **Raster**, select a georeferenced raster file to use its rectangular extent.",
+      "type": "application/octet-stream",
+      "example": null,
       "weight": 2
     },
     "pipeline@10": {
-      "label": "Output spatial resolution",
-      "description": "Spatial resolution in **metres** for the downloaded GFW layers.",
+      "label": "Output cell size (metres)",
+      "description": "Set the size of each square cell in the output map. For example, enter **50** for cells that are 50 metres on each side.",
       "type": "float",
       "example": 50,
       "weight": 3
     },
     "pipeline@4": {
-      "label": "Initial time",
-      "description": "Initial year for the forest-loss period.",
+      "label": "Start year",
+      "description": "Enter the year used to establish baseline forest. Use **2000** or later.",
       "type": "int",
       "example": 2000,
       "weight": 4
     },
     "pipeline@5": {
-      "label": "Final time",
-      "description": "Final year for the forest-loss period.",
+      "label": "End year",
+      "description": "Enter a year between the start year and 2020.",
       "type": "int",
       "example": 2020,
       "weight": 5
     },
-    "Forest_loss>forest_loss_GFW.yml@1|min_forest_Forest_Guinea": {
-      "description": "Minimum tree cover percentage for the Forest Guinea region. Acts as a filter for the Global Forest Watch Data.\n\nThis will only be used if the area selected includes the Forest Guinea region.",
-      "label": "min forest (Forest Guinea)",
-      "type": "int",
-      "example": 30,
+    "Forest_loss>forest_loss_GFW.yml@1|region_boundaries": {
+      "description": "Optional GeoPackage with one polygon layer defining subregions for the selected area. Leave blank to analyze the selected area as a whole. [See what the subregions look like in the Guinea example](https://github.com/user-attachments/assets/e6ccac41-c645-4de0-88a1-ef24a94a6c8a).",
+      "label": "Subregion boundaries (optional)",
+      "type": "application/geopackage+sqlite3",
+      "example": "/scripts/Forest_loss/gin_admbnda_adm1_ocha.gpkg",
       "weight": 6
     },
-    "Forest_loss>forest_loss_GFW.yml@1|min_forest_Maritime_Guinea": {
-      "description": "Minimum tree cover percentage for the Maritime Guinea region. Acts as a filter for the Global Forest Watch Data.\n\nThis will only be used if the area selected includes the Maritime Guinea region.",
-      "label": "min forest (Maritime Guinea)",
-      "type": "int",
-      "example": 25,
+    "Forest_loss>forest_loss_GFW.yml@1|region_field": {
+      "description": "Required with subregion boundaries. Enter the exact attribute field name in the GeoPackage. Features with the same name are combined.",
+      "label": "Subregion name field",
+      "type": "text",
+      "example": "group",
       "weight": 7
     },
-    "Forest_loss>forest_loss_GFW.yml@1|min_forest_Middle_Guinea": {
-      "description": "Minimum tree cover percentage for the Middle Guinea region. Acts as a filter for the Global Forest Watch Data.\n\nThis will only be used if the area selected includes the Middle Guinea region.",
-      "label": "min forest (Middle Guinea)",
-      "type": "int",
-      "example": 20,
+    "Forest_loss>forest_loss_GFW.yml@1|region_thresholds": {
+      "description": "Required with subregion boundaries. Paste the header `region, threshold` and one name and percentage (0 to 100) per row. ",
+      "label": "Minimum tree-cover thresholds",
+      "type": "text",
+      "example": "region, threshold\nForest Guinea, 25\nMaritime Guinea, 15\nMiddle Guinea, 15\nUpper Guinea, 15",
       "weight": 8
     },
-    "Forest_loss>forest_loss_GFW.yml@1|min_forest_Upper_Guinea": {
-      "description": "Minimum tree cover percentage for the Upper Guinea region. Acts as a filter for the Global Forest Watch Data.\n\nThis will only be used if the area selected includes the Upper Guinea region.",
-      "label": "min forest (Upper Guinea)",
-      "type": "int",
-      "example": 35,
+    "Forest_loss>forest_loss_GFW.yml@1|whole_area_threshold": {
+      "description": "Used when subregion boundaries are blank. Enter a percentage from 0 to 100. Defaults to 15 if blank.\n\nThis value is ignored if subregional boundaries are input.",
+      "label": "Whole-area minimum tree cover (%) (optional)",
+      "type": "float",
+      "example": 15,
       "weight": 9
     }
   },
   "outputs": {
     "Forest_loss>forest_loss_GFW.yml@1|habitat_change_map": {
-      "description": "Raster map showing forest loss and gain for the given time range. Values 1 = no change, 2 = loss, 3 = gain.",
+      "description": "Each mapped cell is coded as 1 = no detected change, 2 = forest loss, or 3 = forest gain. Loss is measured for the selected years. Gain comes from the Global Forest Watch gain layer’s source period.",
       "label": "Forest change map (raster)",
       "type": "image/tiff;application=geotiff[]",
       "range": [
@@ -370,14 +370,14 @@
       "weight": 0
     },
     "Forest_loss>forest_loss_GFW.yml@1|forest_area_barplot": {
-      "description": "Grouped barplot of area (ha) per change category (no change, loss, gain) for each Guinea region.",
-      "label": "Forest area barplot",
+      "description": "Hectares of no detected change, forest loss, and forest gain for each region and for the combined analysis area.",
+      "label": "Forest change area (ha)",
       "type": "image/png",
       "weight": 1
     },
     "Forest_loss>forest_loss_GFW.yml@1|forest_change_barplot": {
-      "description": "Barplot of forest loss as a percentage of baseline forest (no change + loss, gain excluded) for each Guinea region.",
-      "label": "Forest loss barplot",
+      "description": "Forest area lost divided by baseline forest area, shown as a percentage for each region and for the combined analysis area. Baseline forest includes the forest that remained and the forest that was lost.",
+      "label": "Forest loss (% of baseline forest)",
       "type": "image/png",
       "weight": 2
     },
@@ -388,7 +388,7 @@
       "weight": 3
     },
     "data>getGFW.yml@0|forest_gain": {
-      "description": "Global Forest Watch forest-gain between the initial and final year.",
+      "description": "Source raster showing where Global Forest Watch detected forest gain during the source dataset’s period.",
       "label": "GFW forest gain",
       "type": "image/tiff;application=geotiff[]",
       "weight": 4
@@ -402,7 +402,7 @@
   },
   "metadata": {
     "name": "Measure Forest Change",
-    "description": "\n## Introduction\nThe Measure Forest Change pipeline maps forest loss, forest gain, and areas with no detected change using Global Forest Watch (GFW) data. It uses tree-cover percentage in 2000 as the forest baseline, applies a user-defined minimum tree-cover threshold for each of Guinea's four natural regions, and removes forest loss recorded before the selected initial year to create a baseline for the analysis period. The pipeline then combines this baseline with forest-loss and forest-gain layers to classify each mapped pixel as no change, loss, or gain.\n\nThe analysis is run separately for Forest Guinea, Maritime Guinea, Middle Guinea, and Upper Guinea. Users can analyze the full regions or clip them to a selected area of interest. Results include a forest-change raster, a chart of forest loss as a percentage of baseline forest, and a chart of the area in each change category by region.\n## Uses\nThe pipeline can be used to describe and compare forest-cover change among Guinea's natural regions. It can support forest monitoring, conservation planning, restoration assessment, and reporting by showing where forest loss or gain has been detected and summarizing the magnitude of change within each region. Region-specific tree-cover thresholds allow users to adapt the definition of forest to differences in vegetation among the four regions.\n## Pipeline limitations\n* The pipeline is currently specific to Guinea because it uses a bundled boundary layer for Forest Guinea, Maritime Guinea, Middle Guinea, and Upper Guinea. An uploaded polygon or selected bounding box clips these regions but does not replace them.\n* Results depend on the selected minimum tree-cover thresholds. Different thresholds can substantially change the mapped baseline forest area and the resulting loss percentages.\n* GFW tree-cover loss identifies complete removal of tree-cover canopy at the pixel scale and does not by itself distinguish permanent deforestation from temporary loss, harvesting, fire, or other disturbances.\n* The forest-gain layer represents gain over its source data period rather than annual gain for the user-selected interval. Gain should therefore not be interpreted as occurring specifically between the selected initial and final years.\n* Forest loss is calculated as a percentage of baseline forest (no change plus loss); forest gain is excluded from the denominator.\n* Output accuracy is constrained by the spatial resolution and classification accuracy of the source data. Coarser user-selected resolutions may obscure small or fragmented changes.\n## Before you start\nNo API key is required. Select an initial and final year supported by the GFW loss-year collection, choose an output coordinate reference system appropriate for area calculations, and specify the output spatial resolution in metres.\n\nChoose whether the download area is defined by the country/region selector, a polygon, or a raster. When using a polygon or raster, provide the corresponding file. The same polygon clips the four Guinea regions when Polygon is selected. Otherwise, analysis is restricted to the downloaded raster coverage. Set a minimum tree-cover percentage for each region; pixels below that threshold are not treated as baseline forest.\n\nThe forest-change raster uses the values 1 for no change, 2 for loss, and 3 for gain. The forest-loss chart reports loss relative to baseline forest, while the area chart reports hectares of no change, loss, and gain for each included region.\n\nView the [GEO BON STAC catalog](https://stac.geobon.org/) to inspect the GFW tree-cover and loss-year collections used by the pipeline.\n\nTo reproduce the combined forest-change script exactly, select Polygon as the area type and supply the reference analysis polygon, with identical CRS, resolution, years, and thresholds. For a full-Guinea comparison, use the bundled Guinea region boundaries as the download polygon. Different download extents can shift the pixel grid.",
+    "description": "\n## Introduction\nThe Measure Forest Change pipeline maps forest loss, forest gain, and areas with no detected change using [Global Forest Watch (GFW)](https://globalnaturewatch.org/) data. It applies a minimum tree-cover threshold to the full selected area or separate thresholds to supplied subregions, and adjusts the 2000 baseline using loss recorded through the selected start year.\n## Uses\nUse the pipeline to see where forest change was detected, compare forest loss across regions, and summarize the area affected in hectares. These results can support forest monitoring, conservation planning, and reporting.\n## Before you start\nLeave Subregion boundaries blank to analyze the whole selected area with one threshold (15% if blank). For subregion reporting, supply a GeoPackage with one polygon layer and specify the field containing the subregion names. Use non-overlapping subregions. Features with the same name are combined. Paste the header `region, threshold` followed by one row per subregion with a value from 0 to 100. Separate rows with a backslash if the form uses a single-line field. Names must match the polygon attributes, including capitalization.\n\nChoose Country or region to download by the selected area or bounding box. Choose Polygon and upload an area file to clip to a custom boundary, or choose Raster to use a raster extent. The analysis covers the selected area within available GFW coverage. Supplying subregions limits the analysis to their polygons within that coverage. Select a projected CRS that uses metres.\n\n## Pipeline limitations\n* **Geographic coverage.** The pipeline uses fixed boundaries for Guinea’s four natural regions. A custom analysis area limits which parts of those regions are included.\n* **What tree-cover loss measures**. GFW detects canopy removal. The loss layer alone cannot distinguish permanent deforestation from harvesting, fire, or other disturbances.\n* **Timing of forest gain.** The selected years define the forest-loss analysis. Forest gain comes from the GFW gain layer’s fixed source period (2000 - 2012).\n* **Source data detail.** The resolution and classification accuracy of the source data limit how reliably small or fragmented changes can be detected.\n\nView the [GEO BON STAC catalog](https://stac.geobon.org/) for the source collections.",
     "author": [
       {
         "name": "Maria Isabel Arce-Plata",
