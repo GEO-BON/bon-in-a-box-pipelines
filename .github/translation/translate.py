@@ -3,7 +3,10 @@
 
 Text is split into segments (one markdown line, table cell or JSON label).
 Things that must not be translated (glossary terms, code, URLs, links) are
-replaced by tokens like X0, so each sentence is sent whole as plain text.
+replaced by tokens like X0, so each sentence is sent whole as plain text. A
+glossary term can instead be masked with a custom placeholder word (a real
+word of the target language), so the model agrees gender/elision around it
+correctly instead of around an arbitrary token.
 Each segment is cached by the hash of the masked text, so only new or
 changed segments are translated. Output goes to <source_dir>/.<lang>/, e.g.
 pipelines/.fr/. Pipeline JSON translations are sparse: only the translated
@@ -64,31 +67,45 @@ class Glossary:
         self.rules = []
         for e in sorted(entries, key=lambda e: -len(e["term"])):
             translations = e.get("translations")
+            placeholder = None
             if translations is None:
                 fixed = e["term"]  # keep the term as written in the glossary
             elif lang in translations:
-                fixed = str(translations[lang])
+                value = translations[lang]
+                if isinstance(value, dict):
+                    # A custom placeholder (a real word) masks the term during translation
+                    # instead of X0, so the model can agree gender/elision around it correctly.
+                    fixed, placeholder = str(value["str"]), value.get("placeholder")
+                else:
+                    fixed = str(value)
             else:
                 continue  # let LibreTranslate translate it
             term = re.escape(e["term"])
-            self.rules.append((re.compile(rf"(?<!\w){term}(?!\w)", re.I), fixed))
+            self.rules.append((re.compile(rf"(?<!\w){term}(?!\w)", re.I), fixed, placeholder))
+        words = {placeholder for _, _, placeholder in self.rules if placeholder}
+        self.placeholder_re = re.compile(
+            rf"(?<![A-Za-z0-9])(?:{'|'.join(re.escape(w) for w in words)})(?![A-Za-z0-9])", re.I
+        ) if words else None
 
     def apply(self, text, token):
-        for pattern, fixed in self.rules:
-            text = pattern.sub(lambda m, fixed=fixed: token(fixed, glossary=True), text)
+        for pattern, fixed, placeholder in self.rules:
+            text = pattern.sub(
+                lambda m, fixed=fixed, placeholder=placeholder: token(fixed, glossary=True, placeholder=placeholder),
+                text)
         return text
 
 
 def mask(text, glossary, translate_link_text):
-    """Replace protected parts with tokens X0, X1, ...
+    """Replace protected parts with tokens X0, X1, ..., or with a glossary term's custom
+    placeholder word (a real word the model can agree gender/elision around) when it has one.
 
-    Returns (masked, values); each value is (text, is_glossary_term).
+    Returns (masked, values); each value is (text, is_glossary_term, placeholder).
     """
     values = []
 
-    def token(value, glossary=False):
-        values.append((value, glossary))
-        return f"X{len(values) - 1}"
+    def token(value, glossary=False, placeholder=None):
+        values.append((value, glossary, placeholder))
+        return placeholder if placeholder else f"X{len(values) - 1}"
 
     def code(span):
         inner = span[1:-1]
@@ -116,8 +133,12 @@ SENTENCE_START_RE = re.compile(r"(?:^|[.!?][\"')\]]?\s+)[*_]*$")
 
 
 def unmask(text, values):
+    # Custom placeholders (real words) are restored by literal match, not by X-index.
+    by_placeholder = {placeholder.lower(): i for i, (_, _, placeholder) in enumerate(values) if placeholder}
+
     def restore(m):
-        value, is_term = values[int(m.group(1))]
+        i = int(m.group(1)) if m.group(1) is not None else by_placeholder[m.group(0).lower()]
+        value, is_term = values[i][0], values[i][1]
         # Glossary terms use the glossary's spelling, capitalised at sentence start.
         # Mixed-case names (openEO, habitatChange) are never changed.
         if is_term and value == value.lower() and SENTENCE_START_RE.search(text, 0, m.start()):
@@ -125,7 +146,12 @@ def unmask(text, values):
         return value
 
     text = clean_output(text)
-    text = TOKEN_RE.sub(restore, text)
+    if by_placeholder:
+        alt = "|".join(re.escape(p) for p in by_placeholder)
+        restore_re = re.compile(rf"(?<![A-Za-z0-9])(?:X(\d+)|(?i:{alt}))(?![A-Za-z0-9])")
+    else:
+        restore_re = TOKEN_RE
+    text = restore_re.sub(restore, text)
     # The model sometimes adds spaces inside **bold**, which breaks it.
     return re.sub(r"\*\*[ \t]*([^*\n]+?)[ \t]*\*\*", r"**\1**", text)
 
@@ -138,13 +164,23 @@ def clean_output(text):
     return re.sub(r"\b([cdjlmnst]|qu) ' ?(?=\w)", r"\1'", text, flags=re.I)  # l ' examen
 
 
-def tokens_match(source, translated):
-    return Counter(TOKEN_RE.findall(source)) == Counter(TOKEN_RE.findall(translated))
+def tokens_match(source, translated, glossary):
+    if Counter(TOKEN_RE.findall(source)) != Counter(TOKEN_RE.findall(translated)):
+        return False
+    if glossary.placeholder_re is None:
+        return True
+    count = lambda s: Counter(w.lower() for w in glossary.placeholder_re.findall(s))
+    return count(source) == count(translated)
 
 
-def has_text(masked):
-    """True if anything translatable is left besides tokens."""
-    return re.search(r"[^\W\d_]", TOKEN_RE.sub("", masked)) is not None
+def has_text(masked, values=()):
+    """True if anything translatable is left besides tokens and glossary placeholders."""
+    stripped = TOKEN_RE.sub("", masked)
+    placeholders = {p for _, _, p in values if p}
+    if placeholders:
+        alt = "|".join(re.escape(p) for p in placeholders)
+        stripped = re.sub(rf"(?<![A-Za-z0-9])(?:{alt})(?![A-Za-z0-9])", "", stripped, flags=re.I)
+    return re.search(r"[^\W\d_]", stripped) is not None
 
 
 def split_long(masked, max_len=MAX_CHARS):
@@ -185,7 +221,7 @@ class Translator:
         lead = text[: len(text) - len(text.lstrip())]
         trail = text[len(text.rstrip()):]
         masked, values = mask(core, self.glossary, self)
-        if not has_text(masked):
+        if not has_text(masked, values):
             return lead + unmask(masked, values) + trail
         chunks = split_long(masked)
         out = []
@@ -238,7 +274,7 @@ class Translator:
             self._fetch_batch(batch[mid:])
             return
         for (key, masked), translated in zip(batch, out):
-            if not tokens_match(masked, translated):
+            if not tokens_match(masked, translated, self.glossary):
                 translated = self._fallback(masked)
             self.cache[key] = translated
         self._progress(len(batch))
@@ -246,12 +282,15 @@ class Translator:
     def _fallback(self, masked):
         """Tokens got lost: retry with each token in a no-translate span."""
         self.fallbacks += 1
-        protected = TOKEN_RE.sub(lambda m: f'<span translate="no">{m.group(0)}</span>',
-                                 html.escape(masked, quote=False))
+        protected = html.escape(masked, quote=False)
+        protected = TOKEN_RE.sub(lambda m: f'<span translate="no">{m.group(0)}</span>', protected)
+        if self.glossary.placeholder_re:
+            protected = self.glossary.placeholder_re.sub(
+                lambda m: f'<span translate="no">{m.group(0)}</span>', protected)
         out = self._call_api([protected], "html", attempts=5)
         if out is not None:
             translated = html.unescape(re.sub(r'<span translate="no">(.*?)</span>', r"\1", out[0]))
-            if tokens_match(masked, translated):
+            if tokens_match(masked, translated, self.glossary):
                 return translated
         # Last resort: one sentence at a time; only failing sentences stay English.
         sentences = re.split(r"(?<=[.!?])\s+(?=\S)", masked)
@@ -259,7 +298,7 @@ class Translator:
             out = self._call_api(sentences, "text", attempts=3) or sentences
             parts = []
             for src, tgt in zip(sentences, out):
-                if not tokens_match(src, tgt):
+                if not tokens_match(src, tgt, self.glossary):
                     print(f"  WARNING: kept English, tokens lost: {src[:100]}", file=sys.stderr)
                     tgt = src
                 parts.append(tgt)

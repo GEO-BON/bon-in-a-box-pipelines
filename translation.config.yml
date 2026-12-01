@@ -19,6 +19,17 @@ translate_code:
 #   - no `translations` key       -> term is never translated
 #   - language listed             -> term is replaced with that exact text
 #   - `translations` without lang -> term is translated by LibreTranslate
+#
+# A language entry can also be a mapping with `str` and `placeholder`:
+#   fr:
+#     str: Indice d'intégrité de la biodiversité
+#     placeholder: Ignace
+# `str` is the replacement text, as with the plain string form above. `placeholder` is
+# optional: it masks the term with that word instead of a X0-style token while the text is
+# sent for translation, so the model agrees gender/elision around it correctly (e.g. "l'Indice"
+# instead of "le Indice"). Pick a placeholder of the same gender/number, and ideally the same
+# starting letter, as the replacement text; it must not otherwise appear in the translated
+# text, and must be unique among the language's glossary terms.
 # Matching is case-insensitive, on whole words. Longer terms win.
 glossary:
   - term: BON in a Box
@@ -29,7 +40,9 @@ glossary:
   - term: SHI
   - term: Biodiversity Intactness Index
     translations:
-      fr: Indice d'intégrité de la biodiversité
+      fr:
+        str: Indice d'intégrité de la biodiversité
+        placeholder: Ignace
   - term: Kunming-Montreal Global Biodiversity Framework
     translations:
       fr: Cadre mondial de la biodiversité de Kunming-Montréal
@@ -169,52 +182,80 @@ glossary:
   # Official French names
   - term: Global Biodiversity Information Facility
     translations:
-      fr: Système mondial d'information sur la biodiversité
+      fr:
+        str: Système mondial d'information sur la biodiversité
+        placeholder: Sylvain
   - term: Global Biodiversity Framework
     translations:
-      fr: Cadre mondial de la biodiversité
+      fr:
+        str: Cadre mondial de la biodiversité
+        placeholder: Christian
   - term: Red List Index
     translations:
-      fr: Indice de la Liste rouge
+      fr:
+        str: Indice de la Liste rouge
+        placeholder: Igor
   - term: IUCN Red List
     translations:
-      fr: Liste rouge de l'UICN
+      fr:
+        str: Liste rouge de l'UICN
+        placeholder: Louise
   - term: Red List
     translations:
-      fr: Liste rouge
+      fr:
+        str: Liste rouge
+        placeholder: Laure
   - term: Leaf Area Index
     translations:
-      fr: indice de surface foliaire
+      fr:
+        str: indice de surface foliaire
+        placeholder: Isaac
   - term: Normalized Difference Vegetation Index
     translations:
-      fr: indice de végétation par différence normalisée
+      fr:
+        str: indice de végétation par différence normalisée
+        placeholder: Ivan
   - term: Species Habitat Index
     translations:
-      fr: Indice d'habitat des espèces
+      fr:
+        str: Indice d'habitat des espèces
+        placeholder: Irénée
   - term: Species Habitat Score
     translations:
-      fr: Score d'habitat des espèces
+      fr:
+        str: Score d'habitat des espèces
+        placeholder: Serge
   - term: Biodiversity Habitat Index
     translations:
-      fr: Indice d'habitat de la biodiversité
+      fr:
+        str: Indice d'habitat de la biodiversité
+        placeholder: Ismaël
   - term: Principal Component Analysis
     translations:
-      fr: analyse en composantes principales
+      fr:
+        str: analyse en composantes principales
+        placeholder: Anne
   - term: PCA
     translations:
-      fr: ACP
+      fr:
+        str: ACP
+        placeholder: Agathe
   - term: Boosted Regression Trees
     translations:
       fr: arbres de régression boostés
   - term: Boosted Regression Tree
     translations:
-      fr: arbre de régression boosté
+      fr:
+        str: arbre de régression boosté
+        placeholder: Arthur
   - term: OECMs
     translations:
       fr: AMCE
   - term: OECM
     translations:
-      fr: AMCE
+      fr:
+        str: AMCE
+        placeholder: Adèle
 
   # IUCN Red List categories (official French)
   - term: Extinct in the wild
