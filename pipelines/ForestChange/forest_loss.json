@@ -1,0 +1,437 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "io",
+      "position": {
+        "x": 694,
+        "y": 67
+      },
+      "data": {
+        "descriptionFile": "data>getGFW.yml"
+      }
+    },
+    {
+      "id": "1",
+      "type": "io",
+      "position": {
+        "x": 1616,
+        "y": 127
+      },
+      "data": {
+        "descriptionFile": "Forest_loss>forest_loss_GFW.yml"
+      }
+    },
+    {
+      "id": "4",
+      "type": "userInput",
+      "position": {
+        "x": 355,
+        "y": 260.33333333333337
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "int",
+        "value": 2000
+      }
+    },
+    {
+      "id": "5",
+      "type": "userInput",
+      "position": {
+        "x": 361,
+        "y": 295.33333333333337
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "int",
+        "value": 2020
+      }
+    },
+    {
+      "id": "6",
+      "type": "userInput",
+      "position": {
+        "x": 12,
+        "y": 118.66666666666666
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "bboxCRS"
+      }
+    },
+    {
+      "id": "8",
+      "type": "userInput",
+      "position": {
+        "x": 63,
+        "y": 213.33333333333334
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "application/octet-stream"
+      }
+    },
+    {
+      "id": "9",
+      "type": "userInput",
+      "position": {
+        "x": 327,
+        "y": 83.66666666666666
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "options",
+        "value": "Country or region"
+      }
+    },
+    {
+      "id": "10",
+      "type": "userInput",
+      "position": {
+        "x": 227,
+        "y": 48.66666666666666
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "float",
+        "value": 50
+      }
+    },
+    {
+      "id": "11",
+      "type": "output",
+      "position": {
+        "x": 2167,
+        "y": 69.5
+      },
+      "data": {
+        "label": "Output"
+      }
+    },
+    {
+      "id": "12",
+      "type": "output",
+      "position": {
+        "x": 2167,
+        "y": 104.5
+      },
+      "data": {
+        "label": "Output"
+      }
+    },
+    {
+      "id": "13",
+      "type": "output",
+      "position": {
+        "x": 2167,
+        "y": 34.5
+      },
+      "data": {
+        "label": "Output"
+      }
+    },
+    {
+      "id": "14",
+      "type": "output",
+      "position": {
+        "x": 1616,
+        "y": 12
+      },
+      "data": {
+        "label": "Output"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "9",
+      "target": "0",
+      "targetHandle": "area_type",
+      "id": "xy-edge__9-0area_type"
+    },
+    {
+      "source": "8",
+      "target": "1",
+      "targetHandle": "area_file",
+      "id": "xy-edge__8-1area_file"
+    },
+    {
+      "source": "0",
+      "sourceHandle": "tree_cover",
+      "target": "1",
+      "targetHandle": "tree_cover",
+      "id": "xy-edge__0tree_cover-1tree_cover"
+    },
+    {
+      "source": "0",
+      "sourceHandle": "loss_before_t0",
+      "target": "1",
+      "targetHandle": "loss_before_t0",
+      "id": "xy-edge__0loss_before_t0-1loss_before_t0"
+    },
+    {
+      "source": "0",
+      "sourceHandle": "loss_period",
+      "target": "1",
+      "targetHandle": "loss_period",
+      "id": "xy-edge__0loss_period-1loss_period"
+    },
+    {
+      "source": "0",
+      "sourceHandle": "forest_gain",
+      "target": "1",
+      "targetHandle": "forest_gain",
+      "id": "xy-edge__0forest_gain-1forest_gain"
+    },
+    {
+      "source": "4",
+      "target": "0",
+      "targetHandle": "t_0",
+      "id": "xy-edge__4-0t_0"
+    },
+    {
+      "source": "4",
+      "target": "1",
+      "targetHandle": "t_0",
+      "id": "xy-edge__4-1t_0"
+    },
+    {
+      "source": "5",
+      "target": "0",
+      "targetHandle": "t_n",
+      "id": "xy-edge__5-0t_n"
+    },
+    {
+      "source": "5",
+      "target": "1",
+      "targetHandle": "t_n",
+      "id": "xy-edge__5-1t_n"
+    },
+    {
+      "source": "6",
+      "target": "0",
+      "targetHandle": "crs",
+      "id": "xy-edge__6-0crs"
+    },
+    {
+      "source": "6",
+      "target": "1",
+      "targetHandle": "crs",
+      "id": "xy-edge__6-1crs"
+    },
+    {
+      "source": "8",
+      "target": "0",
+      "targetHandle": "area_file",
+      "id": "xy-edge__8-0area_file"
+    },
+    {
+      "source": "9",
+      "target": "1",
+      "targetHandle": "area_type",
+      "id": "xy-edge__9-1area_type"
+    },
+    {
+      "source": "10",
+      "target": "0",
+      "targetHandle": "spat_res",
+      "id": "xy-edge__10-0spat_res"
+    },
+    {
+      "source": "10",
+      "target": "1",
+      "targetHandle": "spat_res",
+      "id": "xy-edge__10-1spat_res"
+    },
+    {
+      "source": "1",
+      "sourceHandle": "habitat_change_map",
+      "target": "11",
+      "id": "xy-edge__1habitat_change_map-11"
+    },
+    {
+      "source": "1",
+      "sourceHandle": "forest_area_barplot",
+      "target": "12",
+      "id": "xy-edge__1forest_area_barplot-12"
+    },
+    {
+      "source": "1",
+      "sourceHandle": "forest_change_barplot",
+      "target": "13",
+      "id": "xy-edge__1forest_change_barplot-13"
+    },
+    {
+      "source": "0",
+      "sourceHandle": "tree_cover",
+      "target": "14",
+      "id": "xy-edge__0tree_cover-14"
+    },
+    {
+      "source": "0",
+      "sourceHandle": "forest_gain",
+      "target": "14",
+      "id": "xy-edge__0forest_gain-14"
+    },
+    {
+      "source": "0",
+      "sourceHandle": "loss_period",
+      "target": "14",
+      "id": "xy-edge__0loss_period-14"
+    }
+  ],
+  "inputs": {
+    "pipeline@9": {
+      "description": "To analyze a country or region, choose **Country or region**, select the country and optionally a region in the area chooser, and leave the area file blank. For a custom area, draw a bounding box or choose **Polygon** or **Raster** and provide a matching area file.",
+      "label": "Area type",
+      "type": "options",
+      "options": [
+        "Country or region",
+        "Polygon",
+        "Raster"
+      ],
+      "example": "Country or region",
+      "weight": 0
+    },
+    "pipeline@6": {
+      "label": "Country, region, bounding box, and output coordinate reference system (CRS)",
+      "description": "For any area type, select a **projected coordinate reference system (CRS) that uses metres**. If **Area type** is **Country or region**, select a country or region or draw a bounding box over the part of country you want to analyze.",
+      "type": "bboxCRS",
+      "example": null,
+      "weight": 1
+    },
+    "pipeline@8": {
+      "label": "Area file (required for Polygon or Raster area type)",
+      "description": "Leave this blank for **Country or region**. For **Polygon**, select a polygon file to clip the analysis to its boundary. For **Raster**, select a georeferenced raster file to use its rectangular extent.",
+      "type": "application/octet-stream",
+      "example": null,
+      "weight": 2
+    },
+    "pipeline@10": {
+      "label": "Output cell size (metres)",
+      "description": "Set the size of each square cell in the output map. For example, enter **50** for cells that are 50 metres on each side.",
+      "type": "float",
+      "example": 50,
+      "weight": 3
+    },
+    "pipeline@4": {
+      "label": "Start year",
+      "description": "Enter the year used to establish baseline forest. Use **2000** or later.",
+      "type": "int",
+      "example": 2000,
+      "weight": 4
+    },
+    "pipeline@5": {
+      "label": "End year",
+      "description": "Enter a year between the start year and 2020.",
+      "type": "int",
+      "example": 2020,
+      "weight": 5
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|region_boundaries": {
+      "description": "Optional GeoPackage with one polygon layer defining subregions for the selected area. Leave blank to analyze the selected area as a whole. [See what the subregions look like in the Guinea example](https://github.com/user-attachments/assets/e6ccac41-c645-4de0-88a1-ef24a94a6c8a).",
+      "label": "Subregion boundaries (optional)",
+      "type": "application/geopackage+sqlite3",
+      "example": "/scripts/Forest_loss/gin_admbnda_adm1_ocha.gpkg",
+      "weight": 6
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|region_field": {
+      "description": "Required with subregion boundaries. Enter the exact attribute field name in the GeoPackage. Features with the same name are combined.",
+      "label": "Subregion name field",
+      "type": "text",
+      "example": "group",
+      "weight": 7
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|region_thresholds": {
+      "description": "Required with subregion boundaries. Paste the header `region, threshold` and one name and percentage (0 to 100) per row. ",
+      "label": "Minimum tree-cover thresholds",
+      "type": "text",
+      "example": "region, threshold\nForest Guinea, 25\nMaritime Guinea, 15\nMiddle Guinea, 15\nUpper Guinea, 15",
+      "weight": 8
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|whole_area_threshold": {
+      "description": "Used when subregion boundaries are blank. Enter a percentage from 0 to 100. Defaults to 15 if blank.\n\nThis value is ignored if subregional boundaries are input.",
+      "label": "Whole-area minimum tree cover (%) (optional)",
+      "type": "float",
+      "example": 15,
+      "weight": 9
+    }
+  },
+  "outputs": {
+    "Forest_loss>forest_loss_GFW.yml@1|habitat_change_map": {
+      "description": "Each mapped cell is coded as 1 = no detected change, 2 = forest loss, or 3 = forest gain. Loss is measured for the selected years. Gain comes from the Global Forest Watch gain layer’s source period.",
+      "label": "Forest change map (raster)",
+      "type": "image/tiff;application=geotiff[]",
+      "range": [
+        1,
+        3
+      ],
+      "weight": 0
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|forest_area_barplot": {
+      "description": "Hectares of no detected change, forest loss, and forest gain for each region and for the combined analysis area.",
+      "label": "Forest change area (ha)",
+      "type": "image/png",
+      "weight": 1
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|forest_change_barplot": {
+      "description": "Forest area lost divided by baseline forest area, shown as a percentage for each region and for the combined analysis area. Baseline forest includes the forest that remained and the forest that was lost.",
+      "label": "Forest loss (% of baseline forest)",
+      "type": "image/png",
+      "weight": 2
+    },
+    "data>getGFW.yml@0|tree_cover": {
+      "description": "Tree-cover percentage raster for 2000.",
+      "label": "GFW tree cover in 2000",
+      "type": "image/tiff;application=geotiff[]",
+      "weight": 3
+    },
+    "data>getGFW.yml@0|forest_gain": {
+      "description": "Source raster showing where Global Forest Watch detected forest gain during the source dataset’s period.",
+      "label": "GFW forest gain",
+      "type": "image/tiff;application=geotiff[]",
+      "weight": 4
+    },
+    "data>getGFW.yml@0|loss_period": {
+      "description": "Global Forest Watch forest loss after the initial year through the final year.",
+      "label": "GFW loss during analysis period",
+      "type": "image/tiff;application=geotiff[]",
+      "weight": 5
+    }
+  },
+  "metadata": {
+    "name": "Measure Forest Change",
+    "description": "\n## Introduction\nThe Measure Forest Change pipeline maps forest loss, forest gain, and areas with no detected change using [Global Forest Watch (GFW)](https://globalnaturewatch.org/) data. It applies a minimum tree-cover threshold to the full selected area or separate thresholds to supplied subregions, and adjusts the 2000 baseline using loss recorded through the selected start year.\n## Uses\nUse the pipeline to see where forest change was detected, compare forest loss across regions, and summarize the area affected in hectares. These results can support forest monitoring, conservation planning, and reporting.\n## Before you start\nLeave Subregion boundaries blank to analyze the whole selected area with one threshold (15% if blank). For subregion reporting, supply a GeoPackage with one polygon layer and specify the field containing the subregion names. Use non-overlapping subregions. Features with the same name are combined. Paste the header `region, threshold` followed by one row per subregion with a value from 0 to 100. Separate rows with a backslash if the form uses a single-line field. Names must match the polygon attributes, including capitalization.\n\nChoose Country or region to download by the selected area or bounding box. Choose Polygon and upload an area file to clip to a custom boundary, or choose Raster to use a raster extent. The analysis covers the selected area within available GFW coverage. Supplying subregions limits the analysis to their polygons within that coverage. Select a projected CRS that uses metres.\n\n## Pipeline limitations\n* **Geographic coverage.** The pipeline uses fixed boundaries for Guinea’s four natural regions. A custom analysis area limits which parts of those regions are included.\n* **What tree-cover loss measures**. GFW detects canopy removal. The loss layer alone cannot distinguish permanent deforestation from harvesting, fire, or other disturbances.\n* **Timing of forest gain.** The selected years define the forest-loss analysis. Forest gain comes from the GFW gain layer’s fixed source period (2000 - 2012).\n* **Source data detail.** The resolution and classification accuracy of the source data limit how reliably small or fragmented changes can be detected.\n\nView the [GEO BON STAC catalog](https://stac.geobon.org/) for the source collections.",
+    "author": [
+      {
+        "name": "Maria Isabel Arce-Plata",
+        "identifier": "https://orcid.org/0000-0003-4024-9268"
+      },
+      {
+        "name": "Guillaume Larocque",
+        "identifier": "https://orcid.org/0000-0002-5967-9156"
+      },
+      {
+        "name": "Jurie Theron",
+        "identifier": "https://orcid.org/0000-0003-0739-8720"
+      },
+      {
+        "name": "Samara Manzin",
+        "identifier": "https://orcid.org/0009-0005-9134-9981"
+      }
+    ],
+    "license": "CC BY",
+    "external_link": "https://stac.geobon.org/",
+    "references": [
+      {
+        "text": "Hansen, M. C., Potapov, P. V., Moore, R., Hancher, M., Turubanova, S. A., Tyukavina, A., Thau, D., Stehman, S. V., Goetz, S. J., Loveland, T. R., Kommareddy, A., Egorov, A., Chini, L., Justice, C. O., and Townshend, J. R. G. 2013. High-Resolution Global Maps of 21st-Century Forest Cover Change. Science 342 (6160): 850-853.",
+        "doi": "https://doi.org/10.1126/science.1244693"
+      },
+      {
+        "text": "Hansen/UMD/Google/USGS/NASA. Global Forest Change data. Global Forest Watch.",
+        "link": "https://www.globalforestwatch.org/map/"
+      }
+    ]
+  }
+}
