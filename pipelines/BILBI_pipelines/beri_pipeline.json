@@ -573,6 +573,10 @@
     "license": "CC-BY-NC",
     "references": [
       {
+        "text": "Ferrier et al. 2020",
+        "doi": "https://doi.org/10.1016/j.ecolind.2020.106554"
+      },
+      {
         "text": "Harwood et al. 2022",
         "doi": "https://doi.org/10.25919/4vvz-4j96"
       }

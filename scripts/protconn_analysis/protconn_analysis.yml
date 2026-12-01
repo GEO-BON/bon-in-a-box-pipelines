@@ -23,11 +23,6 @@ inputs:
     description: The protected areas (PAs) of interest.
     type: application/geopackage+sqlite3[]
     example: null
-  resistance_layer:
-    label: Resistance layer
-    description: Optional resistance layer for least-cost distance calculations. If not provided, edge distance will be used.
-    type: application/geopackage+sqlite3
-    example: null
   buffer:
     label: Transboundary buffer
     description: Buffer for pulling transboundary protected areas (WDPA data only).
@@ -114,10 +109,6 @@ outputs:
     label: Area of study area
     description: Area of the study area in square kilometers
     type: text
-  resistance_layer:
-    label: Resistance layer
-    description: Raster layer representing the resistance of the landscape for species movement. Higher values indicate higher resistance.
-    type: application/raster+geotiff
   protected_area_km2:
     label: Area of protected areas
     description: Total area of the protected areas in square kilometers

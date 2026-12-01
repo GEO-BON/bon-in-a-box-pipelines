@@ -593,6 +593,11 @@
         "name": "Jory Griffith",
         "email": "jory.griffith@mcgill.ca",
         "identifier": "https://orcid.org/0000-0001-6020-6690"
+      },
+      {
+        "name": "Nina Obiar",
+        "email": "nina.obiar@mcgill.ca",
+        "identifier": "https://orcid.org/0009-0002-6555-9908"
       }
     ],
     "license": "CC-BY-NC",
@@ -600,6 +605,10 @@
       {
         "text": "Harwood et al. 2022",
         "doi": "https://doi.org/10.25919/edwj-4b67"
+      },
+      {
+        "text": "Hoskins et al.,2020",
+        "doi": "https://doi.org/10.1016/j.envsoft.2020.104806"
       }
     ]
   }
