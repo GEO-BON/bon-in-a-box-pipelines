@@ -31,7 +31,7 @@ jobs:
         run: echo "::notice::PR from a fork, translations not generated. A maintainer can run translate.py and push."
 
   translate:
-    if: github.event.pull_request.head.repo.full_name != github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
