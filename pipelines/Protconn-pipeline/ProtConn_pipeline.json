@@ -4,8 +4,8 @@
       "id": "29",
       "type": "userInput",
       "position": {
-        "x": 1526,
-        "y": 280.3333333333333
+        "x": 1540,
+        "y": 218.16666666666669
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -19,8 +19,8 @@
       "id": "41",
       "type": "userInput",
       "position": {
-        "x": 1568,
-        "y": 23.333333333333332
+        "x": 1582,
+        "y": 46.16666666666667
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -31,8 +31,8 @@
       "id": "42",
       "type": "io",
       "position": {
-        "x": 2318,
-        "y": 36.33333333333333
+        "x": 2311,
+        "y": 36.16666666666667
       },
       "data": {
         "descriptionFile": "protconn_analysis>protconn_analysis.yml"
@@ -42,7 +42,7 @@
       "id": "43",
       "type": "output",
       "position": {
-        "x": 2970,
+        "x": 2959,
         "y": 12
       },
       "data": {
@@ -53,8 +53,8 @@
       "id": "48",
       "type": "io",
       "position": {
-        "x": 1383,
-        "y": 136.33333333333331
+        "x": 1401,
+        "y": 81.16666666666667
       },
       "data": {
         "descriptionFile": "data>cleanWDPA.yml"
@@ -64,8 +64,8 @@
       "id": "60",
       "type": "userInput",
       "position": {
-        "x": 34,
-        "y": 231.73333333333332
+        "x": 35,
+        "y": 234.66666666666669
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -76,8 +76,8 @@
       "id": "61",
       "type": "io",
       "position": {
-        "x": 475,
-        "y": 82.33333333333333
+        "x": 485,
+        "y": 206.16666666666669
       },
       "data": {
         "descriptionFile": "data>load_polygons.yml"
@@ -87,8 +87,8 @@
       "id": "62",
       "type": "output",
       "position": {
-        "x": 1383,
-        "y": 59.33333333333333
+        "x": 1401,
+        "y": 312.6666666666667
       },
       "data": {
         "label": "Output"
@@ -98,8 +98,8 @@
       "id": "64",
       "type": "io",
       "position": {
-        "x": 475,
-        "y": 173.33333333333331
+        "x": 485,
+        "y": 111.16666666666667
       },
       "data": {
         "descriptionFile": "data>load_polygons.yml"
@@ -110,7 +110,7 @@
       "type": "constant",
       "position": {
         "x": 12,
-        "y": 154.33333333333331
+        "y": 92.66666666666667
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -128,7 +128,7 @@
       "type": "constant",
       "position": {
         "x": 12,
-        "y": 63.33333333333333
+        "y": 187.66666666666669
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -145,8 +145,8 @@
       "id": "67",
       "type": "constant",
       "position": {
-        "x": 68,
-        "y": 111.33333333333333
+        "x": 54,
+        "y": 366
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -158,8 +158,8 @@
       "id": "68",
       "type": "userInput",
       "position": {
-        "x": 892,
-        "y": 258.3333333333333
+        "x": 910,
+        "y": 290.1666666666667
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -184,8 +184,8 @@
       "id": "69",
       "type": "userInput",
       "position": {
-        "x": 84,
-        "y": 352
+        "x": 85,
+        "y": 331
       },
       "dragHandle": ".dragHandle",
       "data": {
@@ -195,14 +195,15 @@
     },
     {
       "id": "70",
-      "type": "userInput",
+      "type": "constant",
       "position": {
-        "x": 1633,
-        "y": 326.3333333333333
+        "x": 188,
+        "y": 139.66666666666669
       },
       "dragHandle": ".dragHandle",
       "data": {
-        "type": "application/geopackage+sqlite3"
+        "type": "boolean",
+        "value": true
       }
     }
   ],
@@ -363,15 +364,9 @@
     },
     {
       "source": "70",
-      "target": "42",
-      "targetHandle": "resistance_layer",
-      "id": "xy-edge__70-42resistance_layer"
-    },
-    {
-      "source": "42",
-      "sourceHandle": "resistance_layer",
-      "target": "43",
-      "id": "xy-edge__42resistance_layer-43"
+      "target": "64",
+      "targetHandle": "clip_to_location",
+      "id": "xy-edge__70-64clip_to_location"
     }
   ],
   "inputs": {
@@ -382,19 +377,26 @@
       "example": null,
       "weight": 0
     },
+    "data>load_polygons.yml@61|clip_to_location": {
+      "description": "For WDPCA, clip protected areas within the bounding box to the perimeter of the country or region selected. Note that a country or region must be selected for this option to work.",
+      "label": "Clip to country or region",
+      "type": "boolean",
+      "weight": 1,
+      "example": null
+    },
     "pipeline@41": {
       "label": "Polygon of study area (optional)",
       "description": "Polygon of the study area, in geopackage format. To use a custom study area, input the path to the file in userdata (e.g. /userdata/study_area_polygon.gpkg) and it will override the country polygon from the \"Get country polygon\" script. Leave blank to use country or region polygons pulled from the \"Get country polygon\" script. Protected areas outside of the country polygon will be cropped out.",
       "type": "application/geopackage+sqlite3[]",
       "example": [],
-      "weight": 1
+      "weight": 2
     },
     "pipeline@29": {
       "label": "Polygon of protected areas (optional)",
       "description": "The protected areas (PAs) of interest. To combine WDPA data and custom data, add the path to the custom geopackage here \"e.g. /userdata/my_protected_areas.gpkg). They will be combined within the script. If you want to use only custom polygons, please use the \"ProtConn analysis with custom PAs\" pipeline. Leave blank to use only WDPA data.",
       "type": "application/geopackage+sqlite3[]",
       "example": [],
-      "weight": 2
+      "weight": 3
     },
     "pipeline@70": {
       "label": "Resistance layer (optional)",
