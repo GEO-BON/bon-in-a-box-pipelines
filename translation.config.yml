@@ -39,10 +39,10 @@ glossary:
   - term: raster
   - term: rasters
   - term: pipeline output
-    translations: 
+    translations:
       fr: sortie du pipeline
   - term: pipeline outputs
-    translations: 
+    translations:
       fr: sorties du pipeline
 
   # Names kept in English
@@ -390,22 +390,22 @@ glossary:
       fr: fonction d'agrégation
   - term: time step
     translations:
-      fr: pas de temps
+      fr: pas temporel
   - term: initial time
     translations:
-      fr: temps initial
+      fr: début
   - term: final time
     translations:
-      fr: temps final
+      fr: fin
   - term: time points
     translations:
       fr: points temporels
   - term: start year
     translations:
-      fr: année de début
+      fr: année initiale
   - term: end year
     translations:
-      fr: année de fin
+      fr: année finale
   - term: buffer
     translations:
       fr: tampon
