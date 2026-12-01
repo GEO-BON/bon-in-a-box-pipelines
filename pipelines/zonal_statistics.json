@@ -81,6 +81,12 @@
       }
     },
     {
+      "id": "43",
+      "type": "constant",
+      "position": { "x": 12, "y": 350 },
+      "data": { "type": "boolean", "value": false }
+    },
+    {
       "id": "39",
       "type": "constant",
       "position": {
@@ -158,18 +164,6 @@
           "mode"
         ]
       }
-    },
-    {
-      "id": "31",
-      "type": "userInput",
-      "position": {
-        "x": 12,
-        "y": 216
-      },
-      "dragHandle": ".dragHandle",
-      "data": {
-        "type": "boolean"
-      }
     }
   ],
   "edges": [
@@ -186,6 +180,12 @@
       "target": "4",
       "targetHandle": "bbox_crs",
       "id": "reactflow__edge-27-4bbox_crs"
+    },
+    {
+      "source": "43",
+      "target": "28",
+      "targetHandle": "clip_to_location",
+      "id": "xy-edge__43-28clip_to_location"
     },
     {
       "source": "27",
