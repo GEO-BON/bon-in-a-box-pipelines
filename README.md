@@ -1,4 +1,4 @@
-# BON in a Box Pipelines | Habitat version
+# BON in a Box Pipelines
 
 **Open-source workflows for biodiversity monitoring, analysis, and indicator calculation.**
 
