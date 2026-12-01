@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Ligne Hello World",
-    "description": "Ce pipeline d'exemple très simple montre comment connecter un script à une sortie unique. L'entrée du script est laissé vide, devenant ainsi une entrée de pipeline."
+    "description": "Ce pipeline d’exemple très simple montre comment connecter un script à une sortie unique. L’entrée du script est laissé vide, devenant ainsi une entrée de pipeline."
   },
   "inputs": {
     "helloWorld>helloPython.yml@0|some_int": {
@@ -10,7 +10,7 @@
     },
     "helloWorld>helloPython.yml@0|study_area_bbox": {
       "label": "Emprise",
-      "description": "Emprise et SCR de zone d'étude"
+      "description": "Emprise et SCR de zone d’étude"
     }
   },
   "outputs": {

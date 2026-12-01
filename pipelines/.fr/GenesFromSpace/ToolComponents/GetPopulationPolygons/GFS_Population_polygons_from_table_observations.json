@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "name": "Obtenez des polygones de population de l'observation des espèces",
-    "description": "Composante de l'outil Genes from Space. Compte tenu d'un tableau de l'espèce occurrences, l'outil calcule les polygones de population en fonction de la proximité géographique. "
+    "name": "Obtenez des polygones de population de l’observation des espèces",
+    "description": "Composante de l’outil Genes from Space. Compte tenu d’un tableau de l’espèce occurrences, l’outil calcule les polygones de population en fonction de la proximité géographique. "
   },
   "inputs": {
     "GFS_IndicatorsTool>get_pop_poly.yml@5|species_obs": {
       "label": "Coordonnées des espèces occurrence",
-      "description": "Chemin vers la table pour stocker les coordonnées d'observation de l'espèce. Le tableau doit inclure l'en-tête avec les colonnes \"decimal_longitude\" et \"decimal_latitude\", indiquant les coordonnées de chaque observation."
+      "description": "Chemin vers la table pour stocker les coordonnées d’observation de l’espèce. Le tableau doit inclure l’en-tête avec les colonnes \"decimal_longitude\" et \"decimal_latitude\", indiquant les coordonnées de chaque observation."
     },
     "GFS_IndicatorsTool>get_pop_poly.yml@5|buffer_size": {
       "label": "Taille de tampon",
@@ -14,7 +14,7 @@
     },
     "GFS_IndicatorsTool>get_pop_poly.yml@5|pop_distance": {
       "label": "Distance entre les populations",
-      "description": "Distance [en km] pour séparer les observations d'espèces dans différentes populations."
+      "description": "Distance [en km] pour séparer les observations d’espèces dans différentes populations."
     }
   },
   "outputs": {

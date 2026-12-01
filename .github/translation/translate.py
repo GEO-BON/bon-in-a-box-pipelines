@@ -11,6 +11,8 @@ Each segment is cached by the hash of the masked text, so only new or
 changed segments are translated. Output goes to <source_dir>/.<lang>/, e.g.
 pipelines/.fr/. Pipeline JSON translations are sparse: only the translated
 text fields, which the server overlays on the English pipeline.
+French translated prose receives OQLF punctuation fixes after cache lookup;
+the cache itself and untranslated content are left unchanged.
 
 Env: LIBRETRANSLATE_API_KEY (required unless --dry-run), LIBRETRANSLATE_URL.
 """
@@ -28,6 +30,8 @@ from pathlib import Path
 
 import requests
 import yaml
+
+from french_typography import fix_text
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "translation.config.yml"
@@ -234,7 +238,10 @@ class Translator:
                 self.missing[key] = chunk
         if len(out) < len(chunks):
             return text  # not all chunks cached yet (first pass)
-        return lead + unmask(" ".join(out), values) + trail
+        translated = unmask(" ".join(out), values)
+        if self.lang == "fr":
+            translated = fix_text(translated)
+        return lead + translated + trail
 
     def fetch(self):
         """Send missing segments in small batches (large requests time out)."""

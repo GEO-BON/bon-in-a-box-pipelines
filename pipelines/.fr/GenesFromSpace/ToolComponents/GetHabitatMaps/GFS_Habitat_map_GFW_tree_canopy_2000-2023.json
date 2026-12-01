@@ -1,7 +1,7 @@
 {
   "metadata": {
     "name": "Obtenir GFW couvert forestier changement 2000-2023",
-    "description": "Composante de l'outil Genes from Space. Compte tenu d'une zone d'intérêt, l'outil crée une cheminée raster décrivant la présence d'habitats forestiers pour les années d'intérêt (intervalle maximal : de 2000 à 2023). Présence d'habitat forestier disponible par le Global Forest Watch (https://www.globalforestwatch.org/)"
+    "description": "Composante de l’outil Genes from Space. Compte tenu d’une zone d’intérêt, l’outil crée une cheminée raster décrivant la présence d’habitats forestiers pour les années d’intérêt (intervalle maximal : de 2000 à 2023). Présence d’habitat forestier disponible par le Global Forest Watch (https://www.globalforestwatch.org/)"
   },
   "inputs": {
     "GFS_IndicatorsTool>get_TCY.yml@23|population_polygons": {
@@ -13,7 +13,7 @@
       "description": "La résolution souhaitée pour la carte couvert arboré sera obtenue par rééchantillonnage. À préciser en degrés décimaux (0,01 ~ 1 km). Valeur minimale 0,001 (~100 m)."
     },
     "GFS_IndicatorsTool>get_TCY.yml@23|yoi": {
-      "label": "Années d'intérêt",
+      "label": "Années d’intérêt",
       "description": "Liste des années pour lesquelles couvert arboré doit être extrait (intervalle maximal 2000-2023)."
     }
   },
