@@ -267,6 +267,20 @@
       "example": null,
       "weight": 1
     },
+    "data>loadStacAssets.yml@37|stac": {
+      "description": "Choose the environmental map layers to summarize zonal statistics.\n\nOpen the chooser and browse a catalog (an online data directory). Select a collection (a group of related data), an item (a particular observation or geographic piece), and an asset (the map file to load). Click Add to selection for each layer you want. STAC is the standard these catalogs use to organize geographic data.\n\nIf a layer is split into geographic pieces called tiles, select the mosaic option to join them into one map. Choose a date when available. Mark layers containing classes (e.g. landcover contains classes such as forest, water, etc.) as Categorical layer; leave this unchecked for continuous layers (e.g. temperature, elevation). This lets the loader use separate resampling and tile aggregation settings for each kind of data.\n\nThe selected layers will be cropped and prepared using the study area, coordinate system, and spatial resolution specified in this pipeline.",
+      "label": "STAC assets",
+      "type": "stac_asset[]",
+      "example": null,
+      "weight": 2
+    },
+    "data>loadStacAssets.yml@37|spatial_res": {
+      "description": "Positive output pixel size in the target CRS units (degrees for geographic coordinates, metres for a CRS measured in metres). Leave blank to retain native resolution when keeping the asset CRS; required when changing CRS. Resampling and pixel size can change the summary values.",
+      "label": "Spatial resolution",
+      "type": "float",
+      "example": null,
+      "weight": 3
+    },
     "zonal_statistics>zonal_stats.yml@4|summary_statistic": {
       "description": "Choose one or more statistics to calculate separately for each raster layer: mean, median, sum, minimum, maximum, standard deviation (stdev), variance, or mode. \n\nNote: Indicator-specific denominator weights are not included here; sum does not convert an index into habitat area or species counts.",
       "label": "Summary statistic",
@@ -285,20 +299,6 @@
         "mean",
         "variance"
       ],
-      "weight": 2
-    },
-    "data>loadStacAssets.yml@37|stac": {
-      "description": "Choose the environmental map layers to summarize zonal statistics.\n\nOpen the chooser and browse a catalog (an online data directory). Select a collection (a group of related data), an item (a particular observation or geographic piece), and an asset (the map file to load). Click Add to selection for each layer you want. STAC is the standard these catalogs use to organize geographic data.\n\nIf a layer is split into geographic pieces called tiles, select the mosaic option to join them into one map. Choose a date when available. Mark layers containing classes (e.g. landcover contains classes such as forest, water, etc.) as Categorical layer; leave this unchecked for continuous layers (e.g. temperature, elevation). This lets the loader use separate resampling and tile aggregation settings for each kind of data.\n\nThe selected layers will be cropped and prepared using the study area, coordinate system, and spatial resolution specified in this pipeline.",
-      "label": "STAC assets",
-      "type": "stac_asset[]",
-      "example": null,
-      "weight": 3
-    },
-    "data>loadStacAssets.yml@37|spatial_res": {
-      "description": "Positive output pixel size in the target CRS units (degrees for geographic coordinates, metres for a CRS measured in metres). Leave blank to retain native resolution when keeping the asset CRS; required when changing CRS. Resampling and pixel size can change the summary values.",
-      "label": "Spatial resolution",
-      "type": "float",
-      "example": null,
       "weight": 4
     }
   },
