@@ -1,0 +1,62 @@
+{
+  "inputs": {
+    "data>loadFromStac.yml@155|bbox_crs": {
+      "label": "Emprise et SCR",
+      "description": "Objet contenant les emprise et SCR choisis."
+    },
+    "data>loadFromStac.yml@155|stac_url": {
+      "label": "URL STAC",
+      "description": "URL du catalogue STAC."
+    },
+    "data>loadFromStac.yml@155|collections_items": {
+      "label": "items de collection STAC",
+      "description": "Vecteur de chaînes de caractères. Pour tirer le items de collection spécifique, entrez le nom de la collection suivi de ’|’ suivi de l’élément id (par exemple \"chelsa-clim|bio1\"). Pour extraire une collection entière, tapez uniquement le nom de la collection (par exemple \"chelsa-clim\"). Pour tirer items de collection par date, écrivez le nom de la collection et fournissez une date de début, une date de fin et une résolution temporelle. Si vous tirez un calque carrelé (par exemple https://stac.geobon.org/viewer/gfw-lossyear/_80N_180W), entrez le nom de la collection (par exemple GFW-lossyear), le emprise et la plage de temps si le calque est une série chronologique, et le script assemble automatiquement les carreaux en un calque continu.)"
+    },
+    "data>loadFromStac.yml@155|t0": {
+      "label": "Date de début",
+      "description": "Date de début des séries chronologiques couches. Peut être dans le format AAAA ou YYYY-MM-DD. Laisser vide si vous extrayez des articles par nom ou pour extraire couches de toutes les dates disponibles."
+    },
+    "data>loadFromStac.yml@155|t1": {
+      "label": "Date de fin",
+      "description": "Date de fin des séries chronologiques couches. Peut être dans le format AAAA ou YYYY-MM-DD. Laisser vide si vous extrayez des articles par nom ou pour extraire couches de toutes les dates disponibles."
+    },
+    "data>loadFromStac.yml@155|temporal_res": {
+      "label": "Résolution temporelle",
+      "description": "Résolution temporelle à utiliser lors de la requête de items STAC par date, dans le format (\"P\", intervalle de temps et unité de temps, par exemple \"P1Y\" est annuel, \"P1M\" est montly et \"P1D\" est quotidien). Laisser vide si vous ne demandez pas par date ou si vous extraitz couches de toutes les dates disponibles. Si la résolution temporelle est plus grossière que la résolution temporelle des séries chronologiques, le couches sera agrégé avec la méthode d’agrégation choisie ci-dessous."
+    },
+    "data>loadFromStac.yml@155|spatial_res": {
+      "label": "Résolution spatiale",
+      "description": "Entier, résolution spatiale du rasters dans les mêmes unités que le système de coordonnées de référence (mètres pour les systèmes de référence projetés et degrés pour les systèmes de référence en lat long). Si c’est laissé vide, il tentera d’utiliser la résolution native de la rasters, mais les unités SCR d’entrée doivent correspondre aux unités de la résolution native. Si la résolution spatiale est plus grossière que la résolution native du rasters, le couches sera rééchantillonné avec la méthode de rééchantillonnage choisie ci-dessous."
+    },
+    "data>loadFromStac.yml@155|resampling": {
+      "label": "Méthode de rééchantillonnage",
+      "description": "Méthode de rééchantillonnage utilisée lors du rééchelonnement et/ou du réaménagement du raster couches. Sera ignoré si aucun rééchantillonnage ne se produit. Voir [gdalwarp](https://gdal.org/en/latest/programs/gdalwarp.html) pour la description."
+    },
+    "data>loadFromStac.yml@155|aggregation": {
+      "label": "Méthode d’agrégation",
+      "description": "Méthode utilisée pour agréger les éléments lorsque couches se combine avec le temps. Ne sera pas tenu compte si aucune agrégation n’est effectuée."
+    },
+    "data>loadFromStac.yml@155|study_area": {
+      "label": "Zone d'étude",
+      "description": "Polygone de zone d’étude utilisé pour masquer couches de sortie, au format GeoPackage."
+    },
+    "STAC>createCollection.yml@156|collection_name": {
+      "label": "Nom de la collection",
+      "description": "Nom du collection STAC à créer. Le nom de la collection devrait être unique, en utilisant des lettres minuscules et des tirets seulement. La valeur par défaut est \"biab-collection\"."
+    },
+    "STAC>createCollection.yml@156|collection_description": {
+      "label": "Description de la collection",
+      "description": "Description du collection STAC à créer."
+    },
+    "STAC>createCollection.yml@156|collection_license": {
+      "label": "Licence de la collection",
+      "description": "Licence pour la collection STAC à créer. La valeur par défaut est \"CC-BY\"."
+    }
+  },
+  "outputs": {
+    "STAC>createCollection.yml@156|stac_collection": {
+      "label": "collection STAC",
+      "description": "Fichier JSON représentant un collection STAC contenant le GeoTIFFs fourni Le type MIME officiel est application/json cependant, nous utilisons application/STAC+json pour indiquer qu’il s’agit d’un catalogue STAC et se différencier des autres fichiers json."
+    }
+  }
+}
