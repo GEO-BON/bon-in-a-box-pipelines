@@ -6,7 +6,7 @@ name: Translate pipelines
 
 on:
   pull_request:
-    branches: [edge]
+    branches: [edge, main]
     paths:
       - 'pipelines/**.json'
       - 'pipelines/**.md'
