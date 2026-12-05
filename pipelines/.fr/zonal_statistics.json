@@ -1,65 +1,41 @@
 {
   "metadata": {
-    "name": "Statistiques zonales pour items STAC dans une région",
-    "description": "Ce pipeline extrait des statistiques zonales pour des articles de catalogue STAC dans un pays ou une région infranationale d’intérêt."
+    "name": "Résumés régionaux à grande échelle",
+    "description": "## Présentation\nRésumez les actifs raster d’un catalogue STAC pour un pays ou une région infranationale. Le pipeline charge les polygones, récupère et prépare le rasters sélectionné et calcule les statistiques séparément pour chaque couche en utilisant exactextractr. Sorties est un résumé CSV et le traitement GeoTIFFs.\n## Utilisations\nCe pipeline permet aux utilisateurs de résumer à travers leur pays ou leur région afin de rendre compte facilement des indicateurs disponibles ou des statistiques sommaires dans la région donnée."
   },
   "inputs": {
     "data>load_polygons.yml@28|polygon_type": {
       "label": "Type de polygone",
-      "description": "Type de polygone à charger. Pays ou région polygones, base de données mondiale de aires protégées (WDPA), zones économiques exclusives (ZEE), ou un polygone personnalisé d’un emprise.",
+      "description": "Choisissez les frontières des pays ou des régions infranationales, la base de données mondiale des polygones aires protégées (WDPA) ou les zones économiques exclusives (ZEE) pour la zone sélectionnée. Le chargeur polygonal masque le raster sorties à ces limites.",
       "options": {
         "Country or region": "Pays ou région"
       }
     },
     "pipeline@27": {
       "label": "Emprise et SCR",
-      "description": "Sélectionnez un pays/région et un SCR pour obtenir le emprise associé."
+      "description": "Sélectionnez un pays ou une région et le système de coordonnées de référence (SCR) pour l’analyse. "
+    },
+    "data>loadStacAssets.yml@37|stac": {
+      "label": "Actifs STAC",
+      "description": "Choisissez la carte environnementale couches pour résumer les statistiques zonales.\n\nOuvrez le sélecteur et naviguez sur un catalogue (un répertoire de données en ligne). Sélectionnez une collection (un groupe de données connexes), un élément (une observation particulière ou une pièce géographique) et un actif (le fichier de carte à charger). Cliquez sur Ajouter à la sélection pour chaque calque que vous voulez. STAC est la norme que ces catalogues utilisent pour organiser les données géographiques.\n\nSi une couche est divisée en morceaux géographiques appelés tuiles, sélectionnez l’option mosaïque pour les joindre en une seule carte. Choisissez une date lorsque disponible. Marquez les classes contenant couches (p. ex. Couverture du sol contient des classes telles que la forêt, l’eau, etc.) comme couche catégorique; laissez cela non vérifié pour couches continu (p. ex. température, altitude). Cela permet au chargeur d’utiliser des paramètres séparés de rééchantillonnage et d’agrégation de tuiles pour chaque type de données.\n\nLe couches sélectionné sera recadré et préparé en utilisant le zone d’étude, le système de coordonnées et la résolution spatiale spécifiée dans ce pipeline."
+    },
+    "data>loadStacAssets.yml@37|spatial_res": {
+      "label": "Résolution spatiale",
+      "description": "Taille positive du pixel dans les unités cibles SCR (degrés pour les coordonnées géographiques, mètres pour un SCR mesuré en mètres). Laisser vide pour conserver la résolution native lors de la conservation de l’actif SCR; requis lors du changement de SCR. Le rééchantillonnage et la taille du pixel peuvent modifier les valeurs sommaires."
     },
     "zonal_statistics>zonal_stats.yml@4|summary_statistic": {
       "label": "Statistique sommaire",
-      "description": "Statistique sommaire pour couches"
-    },
-    "data>loadFromStac.yml@25|stac_url": {
-      "label": "URL STAC",
-      "description": "URL du catalogue STAC."
-    },
-    "data>loadFromStac.yml@25|collections_items": {
-      "label": "items de collection STAC",
-      "description": "Vecteur de chaînes de caractères. Pour tirer items de collection spécifique, entrez le nom de la collection suivi de ’|’ suivi d’un item id (par exemple \"chelsa-clim|bio1\"). Pour extraire une collection entière, tapez uniquement le nom de la collection (par exemple \"chelsa-clim\"). Pour tirer items de collection par date, écrivez le nom de la collection et fournissez une date de début, une date de fin et une résolution temporelle."
-    },
-    "data>loadFromStac.yml@25|t0": {
-      "label": "Date de début (facultatif)",
-      "description": "Date de début des séries chronologiques couches. Peut être dans le format AAAA ou YYYY-MM-DD. Laisser vide si l’extraction d’éléments par nom."
-    },
-    "data>loadFromStac.yml@25|t1": {
-      "label": "Date de fin (facultatif)",
-      "description": "Date de fin des séries chronologiques couches. Peut être dans le format AAAA ou YYYY-MM-DD. Laisser vide si l’extraction d’éléments par nom."
-    },
-    "data>loadFromStac.yml@25|temporal_res": {
-      "label": "Résolution temporelle (facultatif)",
-      "description": "Résolution temporelle à utiliser lors de la requête de items STAC par date, dans le format (\"P\", intervalle de temps et unité de temps, par exemple \"P1Y\" est annuel, \"P1M\" est montly et \"P1D\" est quotidien). Laisser vide si ce n’est pas par date. Si la résolution temporelle est plus grossière que la résolution temporelle des séries chronologiques, le couches sera agrégé avec la méthode d’agrégation choisie ci-dessous."
-    },
-    "data>loadFromStac.yml@25|spatial_res": {
-      "label": "Résolution spatiale (facultatif)",
-      "description": "Entier, résolution spatiale du rasters dans les mêmes unités que le système de coordonnées de référence (mètres pour les systèmes de référence projetés et degrés pour les systèmes de référence en lat long). \n\nSi c’est laissé vide il utilisera la résolution native du rasters. \n\nSi la résolution spatiale est plus grossière que la résolution native du rasters, le couches sera rééchantillonné avec la méthode de rééchantillonnage choisie ci-dessous."
-    },
-    "data>loadFromStac.yml@25|resampling": {
-      "label": "Méthode de rééchantillonnage",
-      "description": "Méthode de rééchantillonnage utilisée lors du rééchelonnement et/ou du réaménagement du raster couches. Voir [gdalwarp](https://gdal.org/en/latest/programs/gdalwarp.html) pour la description.\n\nSera ignoré si pas rééchantillonnage."
-    },
-    "data>loadFromStac.yml@25|aggregation": {
-      "label": "Méthode d’agrégation",
-      "description": "Méthode utilisée pour agréger les éléments lorsque couches se combine avec le temps.\n\nSeront ignorés si ne pas combiner au fil du temps."
+      "description": "Choisissez une ou plusieurs statistiques à calculer séparément pour chaque couche raster : moyenne, médiane, somme, minimum, maximum, écart type (stdev), variance ou mode. \n\nNote : Les poids des dénominateurs propres aux indicateurs ne sont pas inclus ici; la somme ne convertit pas un indice en superficie d’habitat ou en nombre d’espèces."
     }
   },
   "outputs": {
     "zonal_statistics>zonal_stats.yml@4|zonal_stats": {
       "label": "Statistique sommaire",
-      "description": "Statistique sommaire sur le polygone"
+      "description": "Télécharger zonal stats.csv : une ligne par couche de polygone et raster, avec polygone id (le numéro de ligne basé sur 1 dans le fichier polygone d’entrée), couche (le nom de fichier raster sans extension) et une colonne par statistique sélectionnée. Les identifiants de zone protégée (SITE ID, SITE PID, WDPAID, WDPA PID) et les noms (NAME, NAME ENG) sont inclus. Les valeurs utilisent les unités raster d’entrée et l’échelle. Les dates séparées restent séparées couches."
     },
-    "data>loadFromStac.yml@25|rasters": {
+    "data>loadStacAssets.yml@37|rasters": {
       "label": "Rasters",
-      "description": "Sortie des fichiers raster au format GeoTIFF."
+      "description": "Un GeoTIFF traité par actif sélectionné, avec des tuiles mosaïques sur demande, recadrées, reprojectées et masquées aux polygones chargés. Ces rasters sont utilisés pour le résumé; les inspecter pour vérifier la couverture spatiale et les valeurs manquantes."
     }
   }
 }

@@ -8,6 +8,10 @@
       "label": "Emprise et SCR",
       "description": "Sélectionnez un pays/région et un SCR pour obtenir le emprise associé.\n\nLe SCR ** doit être dans un système de coordonnées de référence projeté (en mètres) pour calculer les distances correctes entre aires protégées. "
     },
+    "pipeline@40": {
+      "label": "Clip vers le pays ou la région",
+      "description": "Pour WDPCA, clipser aires protégées dans le emprise au périmètre du pays ou de la région sélectionné. Veuillez noter qu’un pays ou une région doit être choisi pour cette option."
+    },
     "pipeline@31": {
       "label": "Polygone de zone d’étude (facultatif)",
       "description": "Polygone du zone d’étude, au format GeoPackage. Pour utiliser un zone d’étude personnalisé, entrez le chemin vers le fichier dans les données utilisateur (par exemple /userdata/study area polygon.gpkg) et il remplacera le polygone du pays à partir du script \"Get country polygon\". Laisser vide pour utiliser des polygones de pays ou de région tirés du script \"Get country polygon\". Aires protégées à l’extérieur du pays polygone sera cultivé."

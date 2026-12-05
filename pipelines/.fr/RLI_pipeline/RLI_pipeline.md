@@ -1,6 +1,8 @@
-_Auteurs: Maria Camila Diaz, Victor Julio Rincon, Laetitia Tremblay, Jory Griffith_
+# Indice de la Liste rouge (RLI)
 
-Statut de révision: En révision
+**Auteur(s):** Maria Camila Diaz, Victor Julio Rincon, Laetitia Tremblay, Jory Griffith
+
+**Statut de révision:** En révision
 
 ## Présentation
 
@@ -8,7 +10,7 @@ L’Indice de la Liste rouge (RLI) montre les tendances du risque global d’ext
 
 RLI a été largement intégré dans divers cadres politiques. Initialement utilisée pour évaluer les progrès accomplis dans la réalisation de l’objectif de 2010 de la Convention sur la diversité biologique (Rodrigues, 2006), elle a depuis été utilisée dans les évaluations régionales, thématiques et mondiales par des organismes tels que la Plateforme intergouvernementale scientifique et politique sur la biodiversité et les services écosystémiques (IPBES), l’Avenir de l’environnement mondial et d’autres (Global Biodiversity Outlook, 2010).
 
-### Utilisations
+## Utilisations
 
 Le RLI est un indicateur clé des objectifs de développement durable de l’ONU, en particulier l’objectif 15, et il est adopté par la Convention sur les espèces migratrices et ses accords. Il sert également d’indicateur principal pour les objectifs A et 4 de la CDB, Cadre mondial de la biodiversité de Kunming-Montréal (CDB, 2022). De plus, en suivant la proportion d’espèces menacées qui montrent une amélioration du statut, le RLI joue un rôle central dans l’évaluation des progrès réalisés vers le but A. Au-delà des tendances mondiales, le RLI peut être utilisé pour suivre les changements dans le risque d’extinction dans les domaines biogéographiques, les unités politiques, les écosystèmes, les habitats, les groupes taxonomiques, les types de menaces, l’utilisation ou les métiers, ainsi que ceux pertinents aux divers accords et traités internationaux (Butchart et al., 2004; Butchart et al., 2005). Le RLI appuie les progrès accomplis vers la réalisation de plusieurs autres buts et cibles dans le cadre, comme le but B, la cible 2 et la cible 5, soulignant les changements dans le risque d’extinction, y compris pour les espèces utilisées. En calculant le RLI dans des contextes plus spécifiques, comme pour les espèces touchées par la pollution (cible 7), les espèces touchées par les espèces exotiques envahissantes (cible 6b) ou celles utilisées pour l’alimentation et la médecine (cible 9b), l’indicateur fournit des renseignements ciblés qui éclairent directement les efforts déployés pour atteindre ces objectifs. Pour en savoir plus sur l’indicateur RLI dans le Cadre mondial de la biodiversité, consultez les métadonnées [ici](https://www.gbf-indicators.org/metadata/headline/A-3).
 
@@ -48,7 +50,7 @@ RLI pour les espèces menacées par la pêche (cible 9)**
 - Catégorie de menace : Pêche
 - Utilisation des espèces : Ne pas filtrer par l’utilisation ou le commerce des espèces
 
-### Limites du pipeline
+## Limites du pipeline
 
 - Dans les grands pays ou les pays riches en espèces, ainsi que dans les catégories de menace ou d’utilisation qui comptent un nombre important d’espèces, ce pipeline prend beaucoup de temps pour récupérer les données.
 
@@ -140,7 +142,7 @@ Cette étape calcule l’Indice de la Liste rouge pour l’espèce en utilisant 
 
 - **Citation de l’API de l’UICN : ** Citation pour les données acquises à l’aide de l’API Liste rouge de l’UICN.
 
-## Exemple
+## Exemples
 
 **Exemple d’exécution : ** Voir un exemple d’exécution RLI ici dans les [Interface d’exécution](https://pipelines-results.geobon.org/pipeline-form/_2025-10-16%3ERLI_pipeline%3EIUCN_RLI_pipeline/40d810fb1dd12ea71f08381383a0686a) et [Visualiseur](https://pipelines-results.geobon.org/viewer/_2025-10-16%3ERLI_pipeline%3EIUCN_RLI_pipeline%3E40d810fb1dd12ea71f08381383a0686a).
 

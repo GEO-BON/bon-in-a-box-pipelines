@@ -1,10 +1,10 @@
-_Auteur: Michael D. Catchen_
+**Auteur(s):** Michael D. Catchen
 
-Statut de révision: En développement
+**Statut de révision:** En développement
 
 Ce document décrit la méthodologie derrière le pipeline BON in a Box pour l’utilisation de arbres de régression boostés (BRT) pour la modélisation de la distribution des espèces.
 
-# Résumé
+## Présentation
 
 > [!WARNING]
 > Cela devrait vraiment changer pour AP étant dans un script séparé de BRT, mais que
@@ -14,7 +14,9 @@ Ce pipeline construit un modèle pour prédire la distribution d’une espèce (
 
 En particulier, ce pipeline utilise un modèle spécifique appelé arbre de régression boosté (BRT), un modèle d’apprentissage automatique qui a tendance à bien fonctionner avec les données spatiales. Les détails sur le fonctionnement d’un BRT sont dans la description du script clé dans le pipeline, [`fitBRT.jl`](../../scripts/SDM/BRT/fitBRT.md).
 
-## Entrées :
+## Exécution du pipeline
+
+### Entrées du pipeline
 
 - **Espèces** : Le nom du taxon construit un modèle de répartition des espèces pour
 - **Prédicteurs environnementaux** : Ensemble de prédicteurs environnementaux à utiliser
@@ -27,7 +29,7 @@ En particulier, ce pipeline utilise un modèle spécifique appelé arbre de rég
 - **Masque** : masque de régions à ignorer
 - **STAC URL** : l’URL du catalogue STAC où les prédicteurs environnementaux sont hébergés
 
-## Sorties
+### Sorties du pipeline
 
 - **Prédicté SDM** : carte du score occurrence prévu à chaque emplacement
 - **SDM Incertitude** : carte de l’incertitude relative du SDM à chaque emplacement
@@ -45,7 +47,7 @@ En particulier, ce pipeline utilise un modèle spécifique appelé arbre de rég
 - **Présences** : données occurrence nettoyées après nettoyage
 - **DOI du téléchargement GBIF**
 
-# Étapes du pipeline
+### Étapes du pipeline
 
 ```mermaid
 flowchart LR

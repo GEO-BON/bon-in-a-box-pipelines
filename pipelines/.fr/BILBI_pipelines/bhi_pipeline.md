@@ -1,6 +1,8 @@
-_Auteurs: Jory Griffith and Nina Obiar_
+# Indice d'habitat de la biodiversité (BHI)
 
-Statut de révision: En révision
+**Auteur(s):** Jory Griffith and Nina Obiar
+
+**Statut de révision:** En révision
 
 ## Présentation
 
@@ -20,7 +22,7 @@ Le BHI sert à surveiller et à signaler les tendances passées à aujourd’hui
 
 Le BHI peut également servir d’indicateur de référence pour l’évaluation de la contribution que les actions sectorielles proposées ou mises en œuvre devraient apporter au renforcement de la capacité actuelle des écosystèmes à conserver la diversité des espèces, ce qui permettra aux pays membres de fixer des priorités stratégiques plus solides.
 
-### Limites du pipeline
+## Limites du pipeline
 
 - BHI est une couche modélisée, il y a donc de plus grandes incertitudes dans les zones où les données sont moins nombreuses. Interpréter les résultats avec prudence.
 
@@ -75,7 +77,7 @@ Cette étape calcule la moyenne arithmétique pondérée pour le BHI couches pou
 
 - **Région : ** région d’intérêt, s’il est sélectionné.
 
-## Exemple
+## Exemples
 Exemple de sortie disponible bientôt.
 
 ## Dépannage

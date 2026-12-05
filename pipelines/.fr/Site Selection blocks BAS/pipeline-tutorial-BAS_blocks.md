@@ -1,4 +1,8 @@
-_Auteur(s): Francis van Oordt, Samara Manzin_
+# Échantillonnage d’acceptation équilibrée (SAB) avec blocs environnementaux
+
+**Auteur(s):** Francis van Oordt, Samara Manzin
+
+**Statut de révision:** En révision
 
 ## Présentation
 
@@ -60,13 +64,13 @@ Les chercheurs devraient tenir compte de leurs objectifs d’échantillonnage et
 
 ### Étapes du pipeline
 
-#### 1. Récupérer des données environnementales 
+#### 1. Récupérer des données environnementales**
 Chargez le rasters environnemental sélectionné et le polygone de la zone d’étude.
-#### 2. Créer des blocs environnementaux 
+#### **2. Créer des blocs environnementaux**
 Agrégats et masques rasters, effectuer ACP, et diviser les deux premiers composants principaux en la grille demandée.
-#### 3. Sélectionner des sites d’échantillonnage 
+#### **3. Sélectionner des sites d’échantillonnage**
 Appliquer le BAS égal ou la procédure d’échantillonnage inégal pondérée par blocs.
-#### 4. Examen et résultats d’exportation
+#### Examen et exportation**
 Inspectez les cartes et téléchargez les blocs environnementaux, le résumé ACP et les fichiers de sites sélectionnés.
 
 ### Sorties du pipeline

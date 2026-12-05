@@ -20,17 +20,17 @@
       "label": "Résolution spatiale",
       "description": "Résolution spatiale cible pour la carte thermique rasters et GBIF. **Les unités doivent correspondre au SCR** sélectionné, par exemple les compteurs pour SCR projeté ou les degrés pour la latitude-longitude SCR.\n\nLe choix d’une résolution plus grossière réduit le temps de calcul, mais au prix d’un calcul précis. Des variables comme couverture du sol et altitude peuvent perdre de leur pertinence à des échelles grossières, tandis que des variables plus larges comme le climat deviennent relativement plus informatives."
     },
-    "data>loadFromStac.yml@144|study_area": {
-      "label": "Zone d'étude (facultatif)",
-      "description": "Polygone du zone d’étude, au format GeoPackage. Pour utiliser un zone d’étude personnalisé, entrez le chemin vers le fichier dans les données utilisateur (par exemple /userdata/study area polygon.gpkg) et il va recouvrir la zone à la forme du polygone. Laisser vide pour utiliser emprise et SCR choisis ci-dessus."
+    "pipeline@151": {
+      "label": "Prédicteur environnemental couches",
+      "description": "Choisissez la carte environnementale couches à utiliser comme prédicteurs dans le modèle de répartition des espèces, comme les mesures du climat, altitude ou classes de couverture terrestre.\n\nOuvrez le sélecteur et naviguez sur un catalogue (un répertoire de données en ligne). Sélectionnez une collection (un groupe de données connexes), un élément (une observation particulière ou une pièce géographique) et un actif (le fichier de carte à charger). Cliquez sur Ajouter à la sélection pour chaque calque que vous voulez. STAC est la norme que ces catalogues utilisent pour organiser les données géographiques.\n\nSi une couche est divisée en morceaux géographiques appelés tuiles, sélectionnez l’option mosaïque pour les joindre en une seule carte. Choisissez une date lorsque disponible. Marquez les classes contenant couches (p. ex. Couverture du sol contient des classes telles que la forêt, l’eau, etc.) comme couche catégorique; laissez cela non vérifié pour couches continu (p. ex. température, altitude). Cela permet au chargeur d’utiliser des paramètres séparés de rééchantillonnage et d’agrégation de tuiles pour chaque type de données.\n\nIci, le couches continu est agrégé avec `mean` et le couches catégorique est agrégé avec `first`. Les variables catégoriques et continues sont rééchantillonnées avec `near`.\n\nLe couches sélectionné sera recadré et préparé en utilisant le zone d’étude, le système de coordonnées et la résolution spatiale spécifiée dans ce pipeline."
     },
-    "data>loadFromStac.yml@144|stac_url": {
-      "label": "URL STAC",
-      "description": "URL du catalogue STAC utilisé pour récupérer le prédicteur environnemental couches."
+    "filtering>cleanCoordinates.yml@34|custom_occurrences": {
+      "label": "Télécharger occurrences (facultatif)",
+      "description": "Fichier optionnel CSV ou TSV avec enregistrements d’occurrence d’espèces. \n\nLe fichier doit inclure les colonnes scientifique name, decimal longitude et decimal latitude. Une colonne id est facultative. \n\nLes dossiers sont joints à GBIF occurrences avant le nettoyage."
     },
-    "data>loadFromStac.yml@144|collections_items": {
-      "label": "items de collection STAC",
-      "description": "Pour tirer un élément de collecte spécifique, entrez le nom de la collection suivi de l’identifiant de l’élément (par exemple \"chelsa-clim|bio1\").\n\nPour extraire une collection entière, tapez uniquement le nom de la collection (par exemple \"chelsa-clim\").\n\nSi vous tirez un calque carrelé (par exemple https://stac.geobon.org/viewer/gfw-lossyear/_80N_180W), entrez le nom de la collection (par exemple GFW-lossyear) et un emprise, et le script assemble automatiquement les carreaux en un calque continu."
+    "filtering>cleanCoordinates.yml@34|custom_occurrences_crs": {
+      "label": "Personnalisé occurrence SCR (facultatif)",
+      "description": "Requis avec le téléchargement occurrences. SCR des coordonnées occurrence téléchargées. Si elle est omise, EPSG:4326 est supposé."
     },
     "pipeline@145": {
       "label": "Année minimale ou date de début",
@@ -39,10 +39,6 @@
     "pipeline@146": {
       "label": "Année maximale ou date de fin",
       "description": "Dernière année pour GBIF. Accepte YYY ou YYYY-MM-DD; si une date complète est fournie, seule l’année est utilisée."
-    },
-    "data>loadFromStac.yml@144|temporal_res": {
-      "label": "Résolution temporelle",
-      "description": "Résolution temporelle à utiliser lors de la requête de items STAC par date, dans le format (\"P\", intervalle de temps et unité de temps, par exemple \"P1Y\" est annuel, \"P1M\" est mensuel et \"P1D\" est quotidien). \n\nS’il n’y a pas d’option temporelle, tous les éléments seront extraits. Si la résolution temporelle est plus grossière que la résolution temporelle de la série temporelle, le couches sera agrégé à l’aide de la méthode ’first’."
     },
     "SDM>selectBackground.yml@40|n_background": {
       "label": "Nombre de points d’arrière-plan",
@@ -71,6 +67,10 @@
     "pipeline@147": {
       "label": "Nombre de plis",
       "description": "Nombre de plis pour la partition aléatoire k-fold MaxEnt lorsque type de partition = aléatoire k-fold. Peut être laissé vide quand une autre méthode est choisie."
+    },
+    "data>loadStacAssets.yml@150|study_area": {
+      "label": "Zone d'étude",
+      "description": "Polygone de zone d’étude en option au format GeoPackage utilisé pour masquer la sortie rasters."
     }
   },
   "outputs": {
@@ -80,7 +80,7 @@
     },
     "filtering>cleanCoordinates.yml@34|clean_presence": {
       "label": "Présences",
-      "description": "Nettoyer les enregistrements GBIF occurrence qui ont passé les tests de nettoyage des coordonnées sélectionnés. Ces enregistrements sont utilisés comme points de présence dans le workflow SDM."
+      "description": "GBIF et optionnelles téléchargées occurrence enregistrements qui ont passé le nettoyage des coordonnées. Ces enregistrements sont utilisés comme points de présence dans le workflow SDM."
     },
     "SDM>removeCollinearity.yml@97|rasters_selected": {
       "label": "Prédicteurs environnementaux",

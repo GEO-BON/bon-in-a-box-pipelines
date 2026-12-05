@@ -1,4 +1,8 @@
-_Auteurs: Francis van Oordt, Samara Manzin_
+# Optimisation progressive du site
+
+**Auteur(s):** Francis van Oordt, Samara Manzin
+
+**Statut de révision:** En révision
 
 ## Présentation
 
@@ -61,15 +65,15 @@ Les variables environnementales, la résolution raster et les points de demande 
 
 ### Étapes du pipeline
 
-#### 1. **Rechercher des données environnementales** 
+#### 1. Récupérer des données environnementales**
 Charger le polygone de la zone d’étude et le rasters environnemental sélectionné.
-#### 2. **Calculer les distances du site** 
+#### **2. Calculer les distances du site**
 Normaliser le rasters environnemental et calculer les distances euclidiennes entre les valeurs extraites sur les sites. Calculez séparément les distances géodésiques ellipsoïdales en mètres des coordonnées WGS84. Multipliez les entrées correspondantes pour créer la matrice de distance conjointe. La classification du site (vini) est utilisée par l’optimiseur, et non dans le calcul des distances.
 
 Avec cette multiplication, une distance zéro dans les deux composants donne une distance de joint zéro. Changer le raster SCR ou la résolution peut affecter les valeurs environnementales; il ne modifie pas la méthode de distance géographique.
-#### 3. **Choisir des sites supplémentaires** 
+#### **3. Sélectionner des sites supplémentaires**
 Échellez la matrice de distance par sa valeur maximale afin que toutes les entrées se situent entre 0 et 1, en préservant leurs différences relatives. Cela permet de prendre en compte le plafond de distance utilisé en interne par SURDES. Exécutez l’optimisation par étapes en utilisant les classifications du site actuel et le nombre d’itérations demandé. Si tous les points de demande sont demandés, le seul point restant est ajouté directement à la dernière étape afin d’éviter une limitation à un seul candidat dans SURDES.
-#### 4. **Inspecter les résultats** 
+#### **4. Vérifier les résultats**
 Examiner les valeurs de sélection, la carte et le reste de la courbe de variabilité découverte.
 
 ### Sorties du pipeline

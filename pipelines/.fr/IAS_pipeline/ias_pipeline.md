@@ -1,4 +1,9 @@
-_Auteur(s): Rachel Mason, Saxbee Affleck, Manuela Gómez-Suárez, Hanno Seebens, Samara Manzin, Melodie McGeoch_
+# Espèces exotiques envahissantes
+
+**Auteur(s):** Rachel Mason, Saxbee Affleck, Manuela Gómez-Suárez, Hanno Seebens, Samara Manzin, Melodie McGeoch
+
+**Statut de révision:** En développement
+
 
 ## Présentation
 Les espèces exotiques envahissantes constituent une menace majeure pour la biodiversité. La réduction des taux d’introduction et d’établissement des espèces envahissantes est un élément important de la cible 6 du Cadre mondial de la biodiversité de Kunming-Montréal (GBF). 
@@ -107,7 +112,7 @@ Cette étape choisit le modèle approprié pour calculer le taux d’introductio
 
 - **Interprétation qualitative du modèle : ** Interprétation choisie à partir de la combinaison IAS-observation et l’effort d’enquête. Une tendance est classée comme stable lorsque sa pente de temps adaptée n’est pas significative à alpha = 0,05. Preuves et certitude accrue en matière de prévention et de gestion réussies (observations de la SAMU : diminution; efforts d’enquête : augmentation)
 
-## Exemple
+## Exemples
 
 
 ## Dépannage
