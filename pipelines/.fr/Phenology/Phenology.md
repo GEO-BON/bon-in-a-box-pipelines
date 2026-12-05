@@ -1,6 +1,8 @@
-_Auteurs: Jory Griffith, Laetitia Tremblay_
+# Phénologie
 
-Statut de révision: En développement
+**Auteur(s):** Jory Griffith, Laetitia Tremblay
+
+**Statut de révision:** En développement
 
 ## Présentation
 La phénologie est l’un des caractères de l’espèce EBVs. Il décrit la présence, l’absence, l’abondance ou la durée des activités saisonnières des organismes. Ce pipeline utilise le paquet de python openEO pour extraire la phénologie couches de la couche de phénologie de l’écosystème de l’espace de données Copernicus. Le raster a des valeurs pour l’indice de phénologie végétale (IPP), qui est un indice de végétation qui aide à estimer la santé de la végétation et l’activité photosynthétique tout au long de la saison de croissance. Il est plus directement lié à la phénologie végétale que d’autres indices de végétation comme NDVI et ne sature pas dans des conditions de biomasse élevées. Elle est calculée avec une réflectance proche de l’infrarouge, qui est fortement reflétée par une végétation saine. Vous pouvez en savoir plus sur la phénologie couches [ici](https://land.copernicus.eu/en/dataset-catalog). Le script tire la phénologie annuelle couches en utilisant openEO et les rééchantillonne à la résolution spatiale de choix, calcule statistiques sommaires sur un pays ou une région d’intérêt, et soustrait la rasters pour regarder le changement au fil du temps.
@@ -59,7 +61,7 @@ Cette étape calcule la différence dans le couches de la phénologie raster cou
 
 - **Statistiques de zone : ** valeurs résumées sur le pays/région d’intérêt sur la base de l’entrée fonction d’agrégation par l’utilisateur, pour chaque année pour chaque tranche d’intérêt.
 
-## Exemple
+## Exemples
 **Exemple d’exécution : ** Voir un exemple Phénologie exécuté ici dans les [Interface d’exécution](https://pipelines-results.geobon.org/pipeline-form/_2025-10-16%3EPhenology%3Ephenology_EO/f08ed95a9538d87c7303027390889fba) et [Visualiseur](https://pipelines-results.geobon.org/viewer/_2025-10-16%3EPhenology%3Ephenology_EO%3Ef08ed95a9538d87c7303027390889fba).
 
 ## Dépannage

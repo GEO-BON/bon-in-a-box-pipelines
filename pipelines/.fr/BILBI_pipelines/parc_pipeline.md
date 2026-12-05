@@ -1,6 +1,8 @@
-_Auteurs: Jory Griffith and Nina Obiar_
+# Aire protégée Représentativité et connectivité (PARC)
 
-Statut de révision: En révision
+**Auteur(s):** Jory Griffith and Nina Obiar
+
+**Statut de révision:** En révision
 
 ## Présentation
 
@@ -18,7 +20,7 @@ Ce pipeline calcule une moyenne géométrique pondérée de l’indicateur PARC 
 
 Les indices PARC évaluent l’objectif A et la cible 3 du FBG, qu’ils soient générés séparément ou en tant que composites, afin de suivre et de signaler les tendances passées à aujourd’hui en matière de représentativité et de connectivité par des calculs répétés en utilisant la meilleure cartographie disponible de aires protégées et AMCE à plusieurs moments, par exemple pour différentes années. Ils peuvent également servir de base à l’évaluation de la contribution que les ajouts potentiels au système de aires protégées et de AMCE pourraient apporter à l’amélioration des scores actuels de PARC, ce qui permettrait de donner la priorité à ces actions.
 
-### Limites du pipeline
+## Limites du pipeline
 
 - PARC est une couche modélisée, il y a donc de plus grandes incertitudes dans les zones où les données sont moins nombreuses. Interpréter les résultats avec prudence.
 
@@ -72,7 +74,7 @@ Cette étape calcule la moyenne arithmétique pondérée pour le PARC couches po
 
 - **Région : ** région d’intérêt, s’il est sélectionné.
 
-## Exemple
+## Exemples
 
 Exemple de sortie disponible bientôt.
 

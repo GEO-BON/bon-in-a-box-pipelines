@@ -8,6 +8,10 @@
       "label": "Pays, région ou emprise",
       "description": "Définir l’étendue de l’étude et choisir le système de coordonnées de référence utilisé pour récupérer les données environnementales."
     },
+    "pipeline@74": {
+      "label": "Clip vers le pays ou la région",
+      "description": "Pour WDPCA, clipser aires protégées dans le emprise au périmètre du pays ou de la région sélectionné. Veuillez noter qu’un pays ou une région doit être choisi pour cette option."
+    },
     "pipeline@73": {
       "label": "Type de polygone",
       "description": "Type de polygone chargé. Si un pays ou une région est sélectionné dans le `Choisir l'emprise` ci-dessus, sélectionnez `Pays ou région`. Si un emprise est dessiné dans le `Choisir l'emprise` ci-dessus, sélectionnez `Polygone de l'emprise`",

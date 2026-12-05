@@ -1,11 +1,13 @@
 # Indice d'intégrité de la biodiversité
-### Auteur(s): Jory Griffith
-#### Révisé par: En développement
+
+**Auteur(s):** Jory Griffith
+
+**Statut de révision:** En développement
 
 ## Présentation
 L’Indice d’intégrité de la biodiversité (BII) est une métrique conçue pour évaluer le degré d’intégrité et de fonctionnement des écosystèmes par rapport à leur état naturel. Il mesure l’abondance et la diversité des espèces dans une région donnée par rapport à ce qui serait attendu dans un écosystème non perturbé. Le BII explique divers facteurs, notamment la perte, la fragmentation et la dégradation de l’habitat, offrant une vue d’ensemble de la santé de la biodiversité. Une valeur BII plus élevée indique un écosystème plus intact avec plus de diversité et d’abondance d’espèces, tandis qu’une valeur plus faible suggère une perturbation écologique importante. L’Indice d’intégrité de la biodiversité est un indicateur complémentaire de la GBF. Le BII a été créé par le Natural History Museum et utilise sa base de données PREDICTS, qui regroupe les données d’études comparant la biodiversité terrestre à des sites présentant des niveaux de pression humaine variables. La base de données sert à établir un état de référence en utilisant les profils de biodiversité dans les habitats à niveaux de perturbation minimes. Ensuite, il attribue des scores de sensibilité à chaque espèce en fonction de leur vulnérabilité à la pression humaine. L’intégrité est calculée en comparant l’abondance des espèces observées dans une zone donnée à ce qui est attendu dans des conditions de référence à faible impact humain. Il contient actuellement plus de 3 millions d’enregistrements provenant de plus de 26 000 sites répartis dans 94 pays, représentant un éventail diversifié de plus de 45 000 espèces de plantes, d’invertébrés et de vertébrés.
 
-## Cas d’utilisation/Contexte
+## Utilisations
 L’Indice d’intégrité de la biodiversité est un indicateur complémentaire du GBF. Ce pipeline peut être utilisé pour calculer statistiques sommaires et tracer une série chronologique de la couche de résolution BII de 10 km pour un pays ou une région donné. Le BII est exprimé en pourcentage, les pourcentages plus élevés étant plus intacts.
 
 ## Limites du pipeline
@@ -59,7 +61,7 @@ Cette étape génère un raster du changement de BII entre les deux points tempo
 
 - **Région : ** pays d’intérêt.
 
-## Exemple
+## Exemples
 **Exemple d’exécution : ** Voir un exemple d’exécution BII ici dans les [Interface d’exécution](https://pipelines-results.geobon.org/pipeline-form/_2025-10-16%3EBII%3EBII/d29bd8231a0ceefbd0fd14bc16e1e4cc) et [Visualiseur](https://pipelines-results.geobon.org/viewer/_2025-10-16%3EBII%3EBII%3Ed29bd8231a0ceefbd0fd14bc16e1e4cc).
 
 ## Dépannage

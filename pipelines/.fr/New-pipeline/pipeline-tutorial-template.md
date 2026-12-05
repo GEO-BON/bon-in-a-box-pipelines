@@ -1,4 +1,10 @@
-_Auteur(s): Author name(s)_
+# [Nom de la pipe]
+
+**Auteur(s):** 
+
+**Statut de révision:** 
+
+**Révisé par:**
 
 *C’est un modèle pour créer un tutoriel pour un pipeline, qui sera inclus dans la documentation en ligne. Ce sont les sections suggérées, mais le contributeur peut inclure des sections supplémentaires ou modifier les titres si désiré. Si vous avez besoin d’ajouter des images, veuillez les ajouter dans le dossier images du dépôt Bon-in-a-box-pipelines et les relier à ce fichier. *
 
@@ -46,7 +52,7 @@ Etc.
 
 - **Sortie 3 : ** *description de la sortie 3 et ce qu’elle signifie. *
 
-## Exemple
+## Exemples
 *Laisser vide, un lien vers un exemple d’exécution et son sorties sera ajouté ici*
 
 ## Dépannage

@@ -295,7 +295,7 @@
       "weight": 0
     },
     "pipeline@6": {
-      "label": "Country, region, bounding box, and output coordinate reference system (CRS)",
+      "label": "Study area and output coordinate reference system (CRS)",
       "description": "For any area type, select a **projected coordinate reference system (CRS) that uses metres**. If **Area type** is **Country or region**, select a country or region or draw a bounding box over the part of country you want to analyze.",
       "type": "bboxCRS",
       "example": null,

@@ -1,8 +1,8 @@
-# Indice d’habitat des espèces et Score d’habitat des espèces  
+# Indice d’habitat des espèces et Score d’habitat des espèces
 
-### Auteur(s): Maria Isabel Arce-Plata, Guillaume Larocque, Jaime Burbano-Girón, Maria Camila Díaz, Timothée Poisot, Jory Griffith, Jean-Michel Lord  
+**Auteur(s):** Maria Isabel Arce-Plata, Guillaume Larocque, Jaime Burbano-Girón, Maria Camila Díaz, Timothée Poisot, Jory Griffith, Jean-Michel Lord
 
-#### Révisé par: En révision
+**Statut de révision:** En révision
 
 ## Présentation
 Les [Indice d’habitat des espèces](https://geobon.org/ebvs/indicators/species-habitat-index-shi/) (SHI) est un indicateur de composante pour le Cadre mondial de la biodiversité (GBF). SHI suit les changements dans l’intégrité écologique en mesurant les changements dans la qualité et la connectivité des habitats des espèces. Il s’agit d’un ensemble de valeurs de l’habitat des espèces (SHS), qui mesurent la superficie appropriée pour une seule espèce d’intérêt, par rapport à sa taille totale.  
@@ -11,7 +11,7 @@ L’indice comporte deux composantes : 1) un score de surface et 2) un score de
 
 Les pipelines BON in a Box calculent SHS et SHI. Le pipeline utilise cartes de répartition des espèces, le plages d’altitude et les catégories d’habitat disponibles de l’Union internationale pour la conservation de la nature (UICN). Pour le cas particulier du Québec, il a cartes de répartition disponible auprès du ministère de l’Environnement. Zone d’habitat convenable et de connectivité mesurée à l’aide du Global Forest Watch couches, et bientôt d’autres couverture du sol couches seront ajoutés. Plus d’informations sur la méthodologie du pipeline peuvent être lues [ici](https://cdn.mol.org/static/files/indicators/habitat/WCMC-species_habitat_index-15Feb2022.pdf).
 
-## Cas d’utilisation/Contexte
+## Utilisations
 Le SHI est un indicateur important pour évaluer les progrès accomplis dans la réalisation de l’objectif A du FBG, qui appelle à une meilleure intégrité des écosystèmes naturels. En savoir plus sur la façon dont SHI peut être utilisé pour évaluer les progrès vers l’objectif A ici ([https://cdn.mol.org/static/files/indicators/habitat/WCMC-species_habitat_index-15Feb2022.pdf](https://cdn.mol.org/static/files/indicators/habitat/WCMC-species_habitat_index-15Feb2022.pdf)).
 
 ## Limites du pipeline
@@ -101,11 +101,11 @@ Ces étapes calculent l’Indice d’habitat des espèces (SHI) pour les espèce
 
 - **La série SHI de Steve : ** graphique de Steward’s SHI dans le temps. Steward’s SHI est pondéré par la proportion de l’aire de répartition de l’espèce qui se trouve dans le zone d’étude.
 
-## Exemple
+## Exemples
 **Exemple d’exécution : ** Voir un exemple d’exécution SHI ici dans les [Interface d’exécution](https://pipelines-results.geobon.org/pipeline-form/_2025-10-16%3ESpeciesHabitatIndex%3ESHI_pipeline/6cc8d65e413c341d251ea2550dadeacc) et [Visualiseur](https://pipelines-results.geobon.org/viewer/_2025-10-16%3ESpeciesHabitatIndex%3ESHI_pipeline%3E6cc8d65e413c341d251ea2550dadeacc).
 
 ## Dépannage
-### Erreurs courantes :
+### Erreurs courantes
 - `Error: Script "data > Get species range map": ========== No range map available from expert source database ========== ` : si vous rencontrez cette erreur, cela signifie qu’il n’y a pas d’expert disponible cartes de répartition de l’UICN, du Ministère de l’Environnement du Québec (QC).  
 
     Vérifiez que votre espèce est répertoriée dans la table de recherche de la source avant de courir :

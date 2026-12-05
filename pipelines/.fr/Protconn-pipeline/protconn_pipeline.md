@@ -1,11 +1,10 @@
-_Auteurs: Jory Griffith, Guillaume Larocque, Laetitia Tremblay, Jean-Michel Lord_
+# Protected Connected Index (ProtConn)
 
-Statut de révision : révision
+**Auteur(s):** Jory Griffith, Guillaume Larocque, Laetitia Tremblay, Jean-Michel Lord
 
-Révisé par: Santiago Saura, Oscar Godinez-Gomez, Camilo Andrés Correa-Ayram, Teresa Goicolea, Corey Ruha
+**Statut de révision : ** Révisé
 
-
-nom : Protected Connected Index (ProtConn)
+**Révisé par:** Santiago Saura, Oscar Godinez-Gomez, Camilo Andrés Correa-Ayram, Teresa Goicolea, Corey Ruha
 
 
 ## Présentation

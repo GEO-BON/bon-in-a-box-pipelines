@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "name": "Mesurer l’évolution des forêts",
+    "description": "\n## Présentation\nLe pipeline Mesurer le changement de forêt cartographie les pertes forestières, les gains forestiers et les zones sans changement détecté à l’aide des données [Global Forest Watch (GFW)](https://globalnaturewatch.org/). Il applique un seuil minimum de couvert arboricole à la totalité de la zone sélectionnée ou des seuils distincts aux sous-régions fournies, et ajuste le niveau de référence de 2000 en utilisant les pertes enregistrées au moyen du année initiale sélectionné.\n## Utilisations\nUtiliser le pipeline pour voir où le changement forestier a été détecté, comparer les pertes forestières entre les régions et résumer la superficie touchée en hectares. Ces résultats peuvent appuyer la surveillance des forêts, la planification de la conservation et la production de rapports.\n## Avant de commencer\nLaisser les limites de la sous-région vides pour analyser l’ensemble de la zone sélectionnée avec un seuil (15 % si blanc). Pour l’établissement des rapports dans la sous-région, fournir un GeoPackage avec une couche de polygone et spécifier le champ contenant les noms de la sous-région. Utiliser des sous-régions non chevauchantes. Les caractéristiques du même nom sont combinées. Coller l’en-tête `region, threshold` suivi d’une ligne par sous-région d’une valeur de 0 à 100. Séparer les lignes avec une barre oblique si le formulaire utilise un champ monoligne. Les noms doivent correspondre aux attributs polygonaux, y compris la capitalisation.\n\nChoisissez Pays ou région à télécharger par la zone sélectionnée ou emprise. Choisissez Polygon et téléchargez un fichier de zone pour le clip à une limite personnalisée, ou choisissez raster pour utiliser une étendue raster. L’analyse porte sur la zone sélectionnée dans le cadre de la couverture GFW. L’approvisionnement des sous-régions limite l’analyse à leurs polygones dans ce domaine. Sélectionnez un SCR projeté qui utilise des mètres.\n\n## Limites du pipeline\n* **Couverture géographique. ** Le pipeline utilise des limites fixes pour la Guinée dans quatre régions naturelles. Une zone d’analyse personnalisée limite quelles parties de ces régions sont incluses.\n* **Quelle mesure de perte de couverture d’arbres**. GFW détecte l’enlèvement du couvert. La couche de perte ne peut à elle seule distinguer la déforestation permanente de la récolte, du feu ou d’autres perturbations.\n* **Timing du gain forestier. ** Les années sélectionnées définissent l’analyse des pertes forestières. Le gain forestier provient de la couche de gain GFW (2000-2012).\n* **Données de la source. ** La résolution et l’exactitude de la classification des données sources limitent la possibilité de détecter de façon fiable des changements petits ou fragmentés.\n\nAffichez le [Catalogue GEO BON STAC](https://stac.geobon.org/) pour les collections sources."
+  },
+  "inputs": {
+    "pipeline@9": {
+      "label": "Type de zone",
+      "description": "Pour analyser un pays ou une région, choisissez **Pays ou région**, sélectionnez le pays et éventuellement une région dans le choix de zone, et laissez le fichier de zone vide. Pour une zone personnalisée, dessinez un emprise ou choisissez **Polygon** ou **raster** et fournissez un fichier de zone correspondant.",
+      "options": {
+        "Country or region": "Pays ou région",
+        "Polygon": "Polygone",
+        "Raster": "Raster"
+      }
+    },
+    "pipeline@6": {
+      "label": "Zone d’étude et sortie système de coordonnées de référence (SCR)",
+      "description": "Pour tout type de zone, sélectionnez un système de coordonnées de référence (SCR) projeté qui utilise des mètres**. Si**Type de zone**est**Pays ou région**, sélectionnez un pays ou une région ou dessinez un emprise sur la partie du pays que vous souhaitez analyser."
+    },
+    "pipeline@8": {
+      "label": "Fichier régional (obligatoire pour le type de zone Polygon ou raster)",
+      "description": "Laissez ce blanc pour **Pays ou région**. Pour **Polygon**, sélectionnez un fichier polygone pour couper l’analyse à sa limite. Pour **raster**, sélectionnez un fichier raster géoréférencé pour utiliser son étendue rectangulaire."
+    },
+    "pipeline@10": {
+      "label": "Taille des cellules de sortie (mètres)",
+      "description": "Définir la taille de chaque cellule carrée dans la carte de sortie. Par exemple, entrez **50** pour les cellules de 50 mètres de chaque côté."
+    },
+    "pipeline@4": {
+      "label": "Année initiale",
+      "description": "Indiquer l’année utilisée pour établir la forêt de référence. Utiliser **2000** ou plus tard."
+    },
+    "pipeline@5": {
+      "label": "Année finale",
+      "description": "Entrez une année entre le année initiale et 2020."
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|region_boundaries": {
+      "label": "Limites de la sous-région (facultatif)",
+      "description": "Option GeoPackage avec une couche de polygone définissant les sous-régions pour la zone sélectionnée. Laisser vide pour analyser la zone sélectionnée dans son ensemble. [Voir à quoi ressemblent les sous-régions dans l’exemple de la Guinée](https://github.com/user-attachments/assets/e6ccac41-c645-4de0-88a1-ef24a94a6c8a)."
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|region_field": {
+      "label": "Champ de nom de sous-région",
+      "description": "Requis avec les frontières de la sous-région. Saisissez le nom exact du champ d’attribut dans le GeoPackage. Les caractéristiques du même nom sont combinées."
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|region_thresholds": {
+      "label": "Seuils minimaux de couverture des arbres",
+      "description": "Requis avec les frontières de la sous-région. Coller l’en-tête `region, threshold` et un nom et un pourcentage (0 à 100) par ligne. "
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|whole_area_threshold": {
+      "label": "Superficie totale minimum couvert arboré (%) (facultatif)",
+      "description": "Utilisé lorsque les limites de la sous-région sont vides. Inscrivez un pourcentage de 0 à 100. Par défaut à 15 si vide.\n\nCette valeur est ignorée si les frontières sous-régionales sont utilisées."
+    }
+  },
+  "outputs": {
+    "Forest_loss>forest_loss_GFW.yml@1|habitat_change_map": {
+      "label": "Carte des changements forestiers (raster)",
+      "description": "Chaque cellule cartographiée est codée 1 = aucun changement détecté, 2 = perte de forêt, ou 3 = gain de forêt. La perte est mesurée pour les années sélectionnées. Le gain provient de la période source de gain Global Forest Watch."
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|forest_area_barplot": {
+      "label": "Zone de changement forestier (ha)",
+      "description": "Hectares sans changement, perte de forêt et gain forestier détectés pour chaque région et pour la zone d’analyse combinée."
+    },
+    "Forest_loss>forest_loss_GFW.yml@1|forest_change_barplot": {
+      "label": "Pertes forestières (% de la forêt de référence)",
+      "description": "Superficie forestière perdue divisée par la superficie forestière de référence, exprimée en pourcentage pour chaque région et pour la superficie d’analyse combinée. La forêt de référence comprend la forêt qui est restée et la forêt qui a été perdue."
+    },
+    "data>getGFW.yml@0|tree_cover": {
+      "label": "GFW couvert arboré en 2000",
+      "description": "Pourcentage de couverture des arbres raster pour 2000."
+    },
+    "data>getGFW.yml@0|forest_gain": {
+      "label": "GFW gain forestier",
+      "description": "Source raster montrant où Global Forest Watch a détecté le gain forestier pendant la période de données source."
+    },
+    "data>getGFW.yml@0|loss_period": {
+      "label": "GFW perte pendant la période d’analyse",
+      "description": "Global Forest Watch perte de forêt après l’année initiale jusqu’à la dernière année."
+    }
+  }
+}

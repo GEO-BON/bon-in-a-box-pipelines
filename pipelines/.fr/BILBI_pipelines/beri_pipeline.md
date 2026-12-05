@@ -1,6 +1,8 @@
-_Auteurs: Jory Griffith, Nina Obiar_
+# Indice de résilience des écosystèmes bioclimatiques (BERI)
 
-Statut de révision: En révision
+**Auteur(s):** Jory Griffith, Nina Obiar
+
+**Statut de révision:** En révision
 
 ## Présentation
 
@@ -11,12 +13,12 @@ BERI évalue dans quelle mesure la configuration de l’habitat naturel d’un p
 
 Ce pipeline calcule une moyenne géométrique pondérée de l’indicateur BERI sur une région d’intérêt. Le code pour calculer la moyenne pondérée a été adapté à partir du script "Moyens géométrique pondérés de CSIRO BILBI" sur le [Portail d’accès aux données du CSIRO](https://doi.org/10.25919/4vvz-4j96)
 
-### Utilisations
+## Utilisations
 BERI peut être utilisé pour évaluer la cible 8 du FBG. Cet indicateur peut être utilisé pour surveiller et signaler les tendances passées à ce jour de la résilience de l’état des écosystèmes et de la connectivité face aux changements climatiques en cours. L’indice recalcule à plusieurs reprises l’indicateur en utilisant la meilleure cartographie disponible de l’état ou de l’intégrité de l’écosystème observée à plusieurs moments. 
 
 Il peut également identifier les zones où la biodiversité peut être particulièrement vulnérable au changement climatique, quelles zones sont les mieux à protéger, et évaluer la manière dont les actions sectorielles proposées ou mises en œuvre sont censées conserver la diversité des espèces, fournissant ainsi une base plus solide pour la hiérarchisation stratégique de ces actions par les pays membres.
 
-### Limites du pipeline
+## Limites du pipeline
 
 - BERI est une couche modélisée, il y a donc de plus grandes incertitudes dans les zones où les données sont moins nombreuses. Interpréter les résultats avec prudence.
 
@@ -71,7 +73,7 @@ Cette étape calcule la moyenne arithmétique pondérée pour le BERI couches po
 
 - **Région : ** région d’intérêt, le cas échéant.
 
-## Exemple
+## Exemples
 
 Exemple de sortie disponible bientôt.
 

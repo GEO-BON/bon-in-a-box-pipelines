@@ -8,6 +8,10 @@
       "label": "Emprise et SCR",
       "description": "choisissez votre pays ou votre région d’intérêt, puis choisissez un système de coordonnées de référence (SCR) prévu approprié pour le zone d’étude en utilisant la liste déroulante."
     },
+    "pipeline@65": {
+      "label": "Clip vers le pays ou la région",
+      "description": "Pour WDPCA, clipser aires protégées dans le emprise au périmètre du pays ou de la région sélectionné. Veuillez noter qu’un pays ou une région doit être choisi pour cette option."
+    },
     "data>loadFromStac.yml@2|spatial_res": {
       "label": "Résolution spatiale",
       "description": "Entier, résolution spatiale du rasters dans les mêmes unités que le système de coordonnées de référence (mètres pour les systèmes de référence projetés et degrés pour les systèmes de référence en lat long). Cette entrée peut être vide lors de l’utilisation de ESPG:4326."

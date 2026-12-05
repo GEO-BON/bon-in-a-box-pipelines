@@ -6,7 +6,7 @@ name: Translate pipelines
 
 on:
   pull_request:
-    branches: [edge]
+    branches: [edge, main]
     paths:
       - 'pipelines/**.json'
       - 'pipelines/**.md'
@@ -30,8 +30,14 @@ jobs:
         if: github.event.pull_request.head.repo.full_name != github.repository
         run: echo "::notice::PR from a fork, translations not generated. A maintainer can run translate.py and push."
 
+      - name: Skip bot-triggered runs
+        if: github.actor == 'github-actions[bot]'
+        run: echo "::notice::Bot-triggered run, translations not generated."
+
   translate:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.actor != 'github-actions[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
