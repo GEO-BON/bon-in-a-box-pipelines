@@ -135,5 +135,5 @@ conda:
 
 compute:
   mem: 8Gi
-  mem-max: 32Gi
+  mem-max: 60Gi
   cpus-per-task: 2
