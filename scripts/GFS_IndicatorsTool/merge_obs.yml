@@ -1,0 +1,31 @@
+script: merge_obs.R
+name: Merge observations
+description: Adds custom point observations to GBIF observations. Every GBIF point is kept, and custom points that repeat an existing coordinate are dropped.
+author:
+  - name: Genes from Space team
+
+inputs:
+  gbif_obs:
+    label: GBIF observations
+    description: Path to the table of GBIF observations, as returned by the GBIF observations script.
+    type: text[]
+    example: ['/output/GFS_IndicatorsTool/GBIF_obs/abc/GBIF_obs.csv']
+  custom_obs:
+    label: Custom observations
+    description: Path to the table of custom point observations, with decimallongitude, decimallatitude and year columns after a leading id column.
+    type: text/tab-separated-values
+    example: '/userdata/interface_occurrences/example.tsv'
+
+outputs:
+  species_obs:
+    label: Combined observations
+    description: Path to the table of GBIF and custom point observations, with a source column (gbif or custom).
+    type: text/tab-separated-values
+
+conda:
+  channels:
+    - conda-forge
+    - r
+  dependencies:
+    - r-base
+    - r-rjson
