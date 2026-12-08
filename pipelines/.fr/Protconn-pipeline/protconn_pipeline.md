@@ -17,7 +17,7 @@ Le pipeline utilise le paquet « Makurhini » (Godinez-Gomez et al. 2026) pour
 
 ## Utilisations
 
-ProtConn peut être utilisé pour évaluer les progrès actuels vers les buts A et 3 du FBG. Le pipeline peut également être utilisé pour comparer la connectivité de différents aires protégées proposés, aidant à la planification et à la conception. Le pipeline peut être exécuté avec une combinaison de aires protégées actuel de WDPA et de polygones d’entrée utilisateur des sites aire protégée proposés, permettant aux utilisateurs d’évaluer différents plans pour l’expansion de aire protégée.
+ProtConn peut être utilisé pour évaluer les progrès actuels vers les buts A et 3 du FBG. Le pipeline peut également être utilisé pour comparer la connectivité de différents aires protégées proposés, aidant à la planification et à la conception. Le pipeline peut être exécuté avec une combinaison de aires protégées actuel de WDPCA et de polygones d’entrée utilisateur des sites aire protégée proposés, permettant aux utilisateurs d’évaluer différents plans pour l’expansion de aire protégée.
 
 ## Limites du pipeline
 
@@ -31,7 +31,7 @@ Aucune clé API n’est nécessaire pour exécuter ce pipeline.
 
 Si vous souhaitez lancer le pipeline avec un polygone personnalisé pour votre zone d’étude, entrez votre chemin de fichier à partir du dossier de données utilisateur dans la boîte d’entrée « polygone de zone d’étude ».
 
-Si vous souhaitez exécuter le pipeline avec une combinaison de polygones aire protégée personnalisés et de données WDPA, assurez-vous que vos données sont au format GeoPackage et entrez le chemin de fichier dans l’entrée « polygone de aires protégées ».
+Si vous souhaitez exécuter le pipeline avec une combinaison de polygones aire protégée personnalisés et de données WDPCA, assurez-vous que vos données sont au format GeoPackage et entrez le chemin de fichier dans l’entrée « polygone de aires protégées ».
 
 Si vous souhaitez lancer l’analyse uniquement avec des données aire protégée personnalisées, veuillez utiliser le pipeline `ProtConn Analyse avec AP personnalisé`.
 
@@ -46,11 +46,11 @@ BON in a Box contient un pipeline pour calculer ProtConn pour un pays ou une ré
 
 - **Polygon de zone d’étude : ** c’est une entrée optionnelle pour ajouter un fichier zone d’étude personnalisé, qui remplacera le polygone généré à partir de l’entrée emprise et SCR. Le fichier zone d’étude personnalisé doit être au format GeoPackage et ajouté au dossier de données utilisateur de votre dépôt local. Cette entrée doit être le chemin vers le fichier dans les données utilisateur (par exemple /userdata/study area polygon.gpkg).
 
-- **Polygon de aires protégées : ** c’est une entrée optionnelle et ne devrait être utilisé que si l’utilisateur veut utiliser des données aire protégée personnalisées, par exemple s’il veut calculer ProtConn pour aires protégées ou aires protégées qui ne sont pas encore dans WDPA. Si vous utilisez le pipeline `ProtConn Analyse avec WDPA`, cette entrée est facultative et tout fichier ajouté sera combiné avec les données WDPA du pays d’intérêt. Si vous utilisez le pipeline `ProtConn Analyse avec AP personnalisé`, cette entrée est obligatoire et le pipeline analysera uniquement les polygones aire protégée d’entrée utilisateur.
+- **Polygon de aires protégées : ** c’est une entrée optionnelle et ne devrait être utilisé que si l’utilisateur veut utiliser des données aire protégée personnalisées, par exemple s’il veut calculer ProtConn pour aires protégées ou aires protégées qui ne sont pas encore dans WDPCA. Si vous utilisez le pipeline `ProtConn Analyse avec WDPCA`, cette entrée est facultative et tout fichier ajouté sera combiné avec les données WDPCA du pays d’intérêt. Si vous utilisez le pipeline `ProtConn Analyse avec AP personnalisé`, cette entrée est obligatoire et le pipeline analysera uniquement les polygones aire protégée d’entrée utilisateur.
 
-- **Transfrontalier tampon : ** l’utilisateur doit sélectionner un tampon pour tirer le aires protégées transfrontière. Le tampon tirera aires protégées à cette distance de la frontière du pays ou emprise dans l’unité du système de coordonnées de référence. Si vous tirez des données WDPA avec un emprise personnalisé, le tampon ne sera pas appliqué. Il est recommandé que l’utilisateur choisisse une distance transfrontière 5 fois supérieure au seuil de distance le plus élevé, ce qui correspond à une probabilité de dispersion de ~0.03. La valeur par défaut est zéro.
+- **Transfrontalier tampon : ** l’utilisateur doit sélectionner un tampon pour tirer le aires protégées transfrontière. Le tampon tirera aires protégées à cette distance de la frontière du pays ou emprise dans l’unité du système de coordonnées de référence. Si vous tirez des données WDPCA avec un emprise personnalisé, le tampon ne sera pas appliqué. Il est recommandé que l’utilisateur choisisse une distance transfrontière 5 fois supérieure au seuil de distance le plus élevé, ce qui correspond à une probabilité de dispersion de ~0.03. La valeur par défaut est zéro.
 
-- **Date Nom de la colonne : ** c’est une entrée optionnelle à utiliser avec un fichier de données aire protégée personnalisé. L’utilisateur peut indiquer le nom de la colonne dans le fichier qui spécifie quand le aire protégée a été créé (laisser vide si seulement en utilisant des données WDPA).
+- **Date Nom de la colonne : ** c’est une entrée optionnelle à utiliser avec un fichier de données aire protégée personnalisé. L’utilisateur peut indiquer le nom de la colonne dans le fichier qui spécifie quand le aire protégée a été créé (laisser vide si seulement en utilisant des données WDPCA).
 
 - **Seuil d’analyse de la distance : ** l’utilisateur peut spécifier une ou plusieurs distances de dispersion en fonction des espèces qui les intéressent. Les distances de dispersion communes sont de 1 000 mètres (1km), 10 000 mètres (10km) et 100 000 mètres (100 km). La distance de dispersion est la médiane du noyau de dispersion exponentielle négative, ce qui signifie qu’à cette distance il y a une probabilité de dispersion de 0,5. Notez que les distances de dispersion plus grandes seront plus intensives en calcul.
 
@@ -66,28 +66,28 @@ BON in a Box contient un pipeline pour calculer ProtConn pour un pays ou une ré
 
 - **Seuil de taille AP : ** l’utilisateur doit saisir un seuil de taille pour AP, en mètres carrés. Aires protégées plus petit que cette zone sera enlevé. Un seuil de 1 000 m2 a été utilisé dans Saura et al. 2017 parce qu’à des échelles plus grandes, aires protégées de moins de 1 000 m2 n’a pas d’impact important sur les valeurs de ProtConn. L’élimination du petit aires protégées accélère significativement le calcul et est recommandée pour les grandes surfaces. Pour éviter de filtrer AP par seuil de taille, saisissez une valeur de 0.
 
-- **Les types de statut juridique AP à inclure : ** l’utilisateur peut choisir les types de statut juridique de données WDPA à inclure dans l’analyse. Cette entrée n’est pertinente que si l’on utilise des données WDPA. Le aires protégées peut avoir un statut juridique de `Effectif proposé`, `Inscrit`, `Adopté`, `Désignation` ou `Création`.
+- **Les types de statut juridique AP à inclure : ** l’utilisateur peut choisir les types de statut juridique de données WDPCA à inclure dans l’analyse. Cette entrée n’est pertinente que si l’on utilise des données WDPCA. Le aires protégées peut avoir un statut juridique de `Effectif proposé`, `Inscrit`, `Adopté`, `Désignation` ou `Création`.
   - `Effectif proposé` signifie que le site est en voie d’être reconnu par des moyens légaux ou autres efficaces. Il peut encore être géré comme un aire protégée pendant ce processus.
   - `Inscrit` signifie qu’il est inscrit sur une liste internationale (p. ex. Patrimoine mondial). Cela peut se chevaucher avec désigné.
   - `Adopté` signifie qu’il s’agit d’un aire protégée spécialement d’importance marine (SPAMI) créé dans le cadre de la Convention de Barcelone, axé sur la protection du milieu marin et des régions côtières de la Méditerranée.
   - `Désignation` signifie qu’il est officiellement établi en vertu du droit ou de la politique nationale ou internationale.
   - `Création` signifie qu’il est protégé et géré, mais peut-être manque de désignation juridique formelle.
 
-- **Inclure les réserves de biosphère de l’UNESCO : ** l’utilisateur peut spécifier s’il souhaite inclure l’homme de l’UNESCO et les réserves de biosphère dans l’analyse ou non. Ils servent de sites d’apprentissage pour le développement durable et combinent la conservation de la biodiversité avec l’utilisation durable des ressources naturelles et le développement durable. Elles peuvent ne pas être protégées par la loi et ne pas être entièrement conservées, car elles sont souvent utilisées pour le développement ou les établissements humains. À l’exclusion de celles-ci, l’ensemble de données se limitera à respecter des normes de conservation plus strictes. Cette entrée n’est pertinente que si les données WDPA sont utilisées.
+- **Inclure les réserves de biosphère de l’UNESCO : ** l’utilisateur peut spécifier s’il souhaite inclure l’homme de l’UNESCO et les réserves de biosphère dans l’analyse ou non. Ils servent de sites d’apprentissage pour le développement durable et combinent la conservation de la biodiversité avec l’utilisation durable des ressources naturelles et le développement durable. Elles peuvent ne pas être protégées par la loi et ne pas être entièrement conservées, car elles sont souvent utilisées pour le développement ou les établissements humains. À l’exclusion de celles-ci, l’ensemble de données se limitera à respecter des normes de conservation plus strictes. Cette entrée n’est pertinente que si les données WDPCA sont utilisées.
 
-- **Tampon points aire protégée : ** l’utilisateur peut spécifier s’il veut des points tampon aire protégée. Pour tout aires protégées représenté comme un seul point au lieu de polygones, cela créera un cercle autour du point qui est égal à la zone signalée. Si elle n’est pas cochée, tous les aires protégées représentés en points seront supprimés. Cette entrée n’est pertinente que si l’on utilise des données WDPA.
+- **Tampon points aire protégée : ** l’utilisateur peut spécifier s’il veut des points tampon aire protégée. Pour tout aires protégées représenté comme un seul point au lieu de polygones, cela créera un cercle autour du point qui est égal à la zone signalée. Si elle n’est pas cochée, tous les aires protégées représentés en points seront supprimés. Cette entrée n’est pertinente que si l’on utilise des données WDPCA.
 
-- **Inclure AMCE : ** l’utilisateur peut préciser s’il souhaite inclure d’autres mesures de conservation efficaces basées sur la zone (AMCE) dans l’analyse ou non. Ces zones ne sont pas officiellement désignées aires protégées mais continuent d’atteindre des résultats en matière de conservation. Cette entrée n’est pertinente que si l’on utilise des données WDPA.
+- **Inclure AMCE : ** l’utilisateur peut préciser s’il souhaite inclure d’autres mesures de conservation efficaces basées sur la zone (AMCE) dans l’analyse ou non. Ces zones ne sont pas officiellement désignées aires protégées mais continuent d’atteindre des résultats en matière de conservation. Cette entrée n’est pertinente que si l’on utilise des données WDPCA.
 
-- **Inclure le aires protégées marin et côtier : ** l’utilisateur peut spécifier s’il veut inclure le aires protégées marin dans l’analyse ou non. Notez que l’analyse est encore limitée aux limites du polygone zone d’étude. Cette entrée n’est pertinente que si l’on utilise des données WDPA.
+- **Inclure le aires protégées marin et côtier : ** l’utilisateur peut spécifier s’il veut inclure le aires protégées marin dans l’analyse ou non. Notez que l’analyse est encore limitée aux limites du polygone zone d’étude. Cette entrée n’est pertinente que si l’on utilise des données WDPCA.
 
 - **Inclure les valeurs manquantes pour la date : ** l’utilisateur peut spécifier comment les valeurs manquantes pour la date doivent être traitées dans l’analyse des séries chronologiques. Si la case est cochée, aires protégées avec des valeurs manquantes pour la date d’établissement sera inclus dans l’analyse des séries chronologiques et assigné à la valeur choisie pour année initiale. Si elles ne sont pas cochées, ces aires protégées seront omis de l’analyse des séries chronologiques (à noter qu’elles seront toujours incluses dans l’analyse principale).
 
 ### Étapes du pipeline
 
-#### **1. Obtenir aires protégées de la base de données mondiale sur aires protégées (WDPA)**
+#### **1. Obtenir aires protégées de la base de données mondiale sur aires protégées (WDPCA)**
 
-Cette étape récupère aires protégées dans le pays/région d’intérêt de la base de données WDPA à l’aide de l’API WDPA. (Cette étape est ignorée si vous utilisez uniquement des données AP personnalisées.)
+Cette étape récupère aires protégées dans le pays/région d’intérêt de la base de données WDPCA à l’aide de l’API WDPCA. (Cette étape est ignorée si vous utilisez uniquement des données AP personnalisées.)
 
 #### **2. Obtenir le polygone de la zone d’intérêt**
 
@@ -95,7 +95,7 @@ Cette étape renvoie le polygone pour le pays, la région ou la zone d’intér�
 
 #### **3. Nettoyage des données aires protégées**
 
-Cette étape nettoie les données récupérées du WDPA en corrigeant les problèmes de géométrie et en filtrant les entrées souhaitées. Cette étape produit également le aires protégées par le zone d’étude (cette étape est ignorée si vous utilisez uniquement des données AP personnalisées).
+Cette étape nettoie les données récupérées du WDPCA en corrigeant les problèmes de géométrie et en filtrant les entrées souhaitées. Cette étape produit également le aires protégées par le zone d’étude (cette étape est ignorée si vous utilisez uniquement des données AP personnalisées).
 
 #### **4. Effectuer l’analyse ProtConn**
 
@@ -123,19 +123,19 @@ Cette étape effectue l’analyse ProtConn sur le aires protégées d’intérê
 
 ## Exemples
 
-Exemple d’un exécution du pipeline avec des données WDPA : [Visualiseur de résultats](http://pipelines-results.geobon.org/viewer/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline%3ErgKj9pkfr2WYcX2U3L6seYkqqPXJ) et [détails de l’exécution](https://pipelines-results.geobon.org/pipeline-form/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline/rgKj9pkfr2WYcX2U3L6seYkqqPXJ)
+Exemple d’un exécution du pipeline avec des données WDPCA : [Visualiseur de résultats](http://pipelines-results.geobon.org/viewer/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline%3ErgKj9pkfr2WYcX2U3L6seYkqqPXJ) et [détails de l’exécution](https://pipelines-results.geobon.org/pipeline-form/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline/rgKj9pkfr2WYcX2U3L6seYkqqPXJ)
 
 Exemple d’un exécution du pipeline avec des données utilisateur : [Visualiseur de résultats](https://pipelines-results.geobon.org/viewer/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline_userdata%3ECuX6Sktt9wSZcPb885-LCHZQ9ODI) et [détails de l’exécution](https://pipelines-results.geobon.org/pipeline-form/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline_userdata/CuX6Sktt9wSZcPb885-LCHZQ9ODI)
-  
+
 </a>
 
-Exemple de exécution du pipeline avec données utilisateur combinées et données WDPA : [Visualiseur de résultats](https://pipelines-results.geobon.org/viewer/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline%3EF7Kx9xgMeuerWHxh-p-tBG_PxM4z) et [détails de l’exécution](https://pipelines-results.geobon.org/pipeline-form/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline/F7Kx9xgMeuerWHxh-p-tBG_PxM4z)
+Exemple de exécution du pipeline avec données utilisateur combinées et données WDPCA : [Visualiseur de résultats](https://pipelines-results.geobon.org/viewer/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline%3EF7Kx9xgMeuerWHxh-p-tBG_PxM4z) et [détails de l’exécution](https://pipelines-results.geobon.org/pipeline-form/_2026-05-06%3EProtconn-pipeline%3EProtConn_pipeline/F7Kx9xgMeuerWHxh-p-tBG_PxM4z)
 
 ## Dépannage
 
 **Erreurs communes : **
 
-- `Error: Could not retrieve protected areas from WDPA` : si vous rencontrez cette erreur, cela signifie que l’API WDPA n’est pas en mesure de récupérer les données pour le pays/région d’intérêt. Cela arrive parfois avec de très grands ensembles de données et est un problème avec l’API elle-même, pas le pipeline.
+- `Error: Could not retrieve protected areas from WDPCA` : si vous rencontrez cette erreur, cela signifie que l’API WDPCA n’est pas en mesure de récupérer les données pour le pays/région d’intérêt. Cela arrive parfois avec de très grands ensembles de données et est un problème avec l’API elle-même, pas le pipeline.
 
 - `Error: Script produced no results. Check log for errors and make sure that the script calls biab_output.` : si vous rencontrez cette erreur et que vous exécutez ProtConn pour une grande zone avec beaucoup de aires protégées, il est probable que Docker a terminé le processus parce que vous avez épuisé la RAM de l’ordinateur. Vous pouvez avoir besoin de lancer l’analyse avec des zones plus petites ou sur un ordinateur avec plus de RAM.
 
@@ -151,7 +151,7 @@ Saura, Santiago, Bastian Bertzky, Lucy Bastin, Luca Battistella, Andrea Mandrici
 
 Saura, Santiago, Bastian Bertzky, Lucy Bastin, Luca Battistella, Andrea Mandrici, and Grégoire Dubois. 2019. “Global Trends in Protected Area Connectivity from 2010 to 2018.” Biological Conservation 238:108183. doi:10.1016/j.biocon.2019.07.028.
 
-UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected Areas (WDPA), Cambridge, UK: UNEP-WCMC and IUCN.
+UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected Areas (WDPCA), Cambridge, UK: UNEP-WCMC and IUCN.
 
 
 

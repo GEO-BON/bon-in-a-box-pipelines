@@ -57,7 +57,7 @@
         "y": 81.16666666666667
       },
       "data": {
-        "descriptionFile": "data>cleanWDPA.yml"
+        "descriptionFile": "data>cleanWDPCA.yml"
       }
     },
     {
@@ -115,10 +115,10 @@
       "dragHandle": ".dragHandle",
       "data": {
         "type": "options",
-        "value": "WDPA",
+        "value": "WDPCA",
         "options": [
           "Country or region",
-          "WDPA",
+          "WDPCA",
           "EEZ"
         ]
       }
@@ -136,7 +136,7 @@
         "value": "Country or region",
         "options": [
           "Country or region",
-          "WDPA",
+          "WDPCA",
           "EEZ"
         ]
       }
@@ -393,20 +393,20 @@
     },
     "pipeline@29": {
       "label": "Polygon of protected areas (optional)",
-      "description": "The protected areas (PAs) of interest. To combine WDPA data and custom data, add the path to the custom geopackage here \"e.g. /userdata/my_protected_areas.gpkg). They will be combined within the script. If you want to use only custom polygons, please use the \"ProtConn analysis with custom PAs\" pipeline. Leave blank to use only WDPA data.",
+      "description": "The protected areas (PAs) of interest. To combine WDPCA data and custom data, add the path to the custom geopackage here \"e.g. /userdata/my_protected_areas.gpkg). They will be combined within the script. If you want to use only custom polygons, please use the \"ProtConn analysis with custom PAs\" pipeline. Leave blank to use only WDPCA data.",
       "type": "application/geopackage+sqlite3[]",
       "example": [],
       "weight": 3
     },
     "pipeline@69": {
       "label": "Transboundary buffer",
-      "description": "Buffer for pulling transboundary protected areas (WDPA data only). The buffer will pull protected areas within that distance of the country border or bounding box in the unit of the coordinate reference system (meters or degrees). If pulling WDPA data with a custom bounding box, the buffer will not be applied.\n\nIt is recommended that the user chooses a transboundary distance 5 times greater than the largest distance threshold, which corresponds to a dispersal probability of ~0.03.",
+      "description": "Buffer for pulling transboundary protected areas (WDPCA data only). The buffer will pull protected areas within that distance of the country border or bounding box in the unit of the coordinate reference system (meters or degrees). If pulling WDPCA data with a custom bounding box, the buffer will not be applied.\n\nIt is recommended that the user chooses a transboundary distance 5 times greater than the largest distance threshold, which corresponds to a dispersal probability of ~0.03.",
       "type": "float",
       "example": 0,
       "weight": 4
     },
     "protconn_analysis>protconn_analysis.yml@42|date_column_name": {
-      "description": "Name of the column in the user provided protected area file that specifies when the PA was created. Leave blank if only using WDPA data.",
+      "description": "Name of the column in the user provided protected area file that specifies when the PA was created. Leave blank if only using WDPCA data.",
       "label": "Date column name (optional)",
       "type": "text",
       "example": null,
@@ -477,28 +477,28 @@
       ],
       "weight": 12
     },
-    "data>cleanWDPA.yml@48|include_unesco": {
+    "data>cleanWDPCA.yml@48|include_unesco": {
       "description": "Check to include UNESCO Biosphere reserves.  These serve as learning sites for sustainable development \nand combine biodiversity conservation with the sustainable use of natural resources and sustainable development. \nThey may not be legally protected and may not be fully conserved, because they are often used for development or\nhuman settlement. Excluding these will limit the dataset to meeting stricter conservation standards.\n",
       "label": "Include UNESCO Biosphere reserves",
       "type": "boolean",
       "example": true,
       "weight": 13
     },
-    "data>cleanWDPA.yml@48|buffer_points": {
+    "data>cleanWDPCA.yml@48|buffer_points": {
       "description": "Toggle on to buffer protected area points by reported area. Some protected areas are reported as single points rather than polygons.\nIf checked, this will create a circular protected area around the reported point that is equal to the reported area.\nIf there is no reported area, it will remove the point. If left unchecked, all protected areas represented as points will be removed.\n",
       "label": "Buffer protected area points",
       "type": "boolean",
       "example": true,
       "weight": 14
     },
-    "data>cleanWDPA.yml@48|include_oecm": {
+    "data>cleanWDPCA.yml@48|include_oecm": {
       "description": "Toggle on to include areas with other effective area-based conservation measures (OECMs). These are not officially designated protected areas but are still achieving conservation outcomes.\n",
       "label": "Include OECMs",
       "type": "boolean",
       "example": true,
       "weight": 15
     },
-    "data>cleanWDPA.yml@48|include_marine": {
+    "data>cleanWDPCA.yml@48|include_marine": {
       "description": "Toggle on to include marine and coastal protected areas. Note that the analysis is still limited to the bounds of the study \narea polygon.\n",
       "label": "Include marine and coastal protected areas",
       "type": "boolean",
@@ -552,8 +552,8 @@
     }
   },
   "metadata": {
-    "name": "ProtConn Analysis with WDPA",
-    "description": "\n## Introduction\nThe Protected Connected Index (ProtConn) is a key indicator within the Kunming-Montreal Global Biodiversity Framework (GBF) to assess progress toward Goal A and Target 3, which aims to  protect 30% of the planet through well-connected networks by 2030. ProtConn quantifies the percentage of a country or region where protected areas are effectively connected, allowing  for species movement and ecological flow. \n\nProtConn measures how well a region is protected and connected (Saura et al. 2017, 2018). ProtConn is calculated by evaluating the spatial arrangement of protected areas to determine how easily species can move between them across  a landscape. It treats protected areas as \"nodes\" and potential movement between them as \"links\",  measuring the probability that a species with a given dispersal distance will be able to travel between protected areas. This probability is calculated between the nearest edge of adjacent protected areas with a negative exponential dispersal kernel with the input dispersal distance as the median, or where dispersal probability is 0.5. The final  ProtConn value is expressed as a percentage of the total study area, partitioned into percentages that account for connectivity within PAs, between different PAs, and across international borders. To learn more about the ProtConn method, see Saura et al. 2017, 2018, 2019. \n\nThe pipeline uses the ‘Makurhini’ package (Godinez-Gomez et al. 2026) to calculate ProtConn  metrics. The pipeline can be run with data from the World Database of Protected Areas  (UNEP-WCMC and IUCN 2026) pulled for a specific country or region within the pipeline,  custom shapefiles of protected areas that are uploaded by the user, or a combination of  both. This allows users to evaluate ProtConn currently and with the addition of proposed  future protected areas. ProtConn can be calculated at the country or region level. \n## Uses\nProtConn can be used to assess current progress towards Goal A and Target 3 of the the GBF. The pipeline can also be used to compare the connectedness of different proposed protected areas, assisting with planning and design. The pipeline can be run with a combination of current protected areas from WDPA and user-input polygons of  proposed protected area sites, allowing users to evaluate different plans for protected area expansion.\n## Pipeline limitations \n* On larger datasets, the pipeline is slow and uses a lot of memory, especially with larger input dispersal distances. \n* Currently, the pipeline does not take into account landscape resistance (ie. whether land between protected areas is easily traversed by species) \n## Before you start \nNo API keys are needed to run this pipeline.\nIf you would like to run the pipeline with a custom polygon for your study area, input your file path starting from the user data folder into the \"polygon of study area\" input box  (ex: /userdata/study_area_polygon.gpkg).\n\nIf you would like to run the pipeline with a combination of custom protected area polygons and WDPA data,  ensure your data is in GeoPackage format and input the file path into the \"polygon of protected areas\" input (ex: /userdata/my_PA_polygons.gpkg).\n\nIf you want to run the analysis with custom protected area data only, please use  the `ProtConn Analysis with custom PAs` pipeline.\n\nClick [here](https://boninabox.geobon.org/indicator?i=ProtConn) for more information about  parameterizing and running the pipeline.\n## Citation guidelines\nPlease refer to the citation guidelines on the Zenodo archive: \n\n> Griffith, J., Larocque, G., Tremblay, L., Lord, J.-M., Godinez-Gomez, O., Correa-Ayram, C. A., Goicolea, T., & Saura, S. (2026). BON in a Box pipeline for the Protected Connected Index (ProtConn) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.20328903](https://doi.org/10.5281/zenodo.20328903)",
+    "name": "ProtConn Analysis with WDPCA",
+    "description": "\n## Introduction\nThe Protected Connected Index (ProtConn) is a key indicator within the Kunming-Montreal Global Biodiversity Framework (GBF) to assess progress toward Goal A and Target 3, which aims to  protect 30% of the planet through well-connected networks by 2030. ProtConn quantifies the percentage of a country or region where protected areas are effectively connected, allowing  for species movement and ecological flow. \n\nProtConn measures how well a region is protected and connected (Saura et al. 2017, 2018). ProtConn is calculated by evaluating the spatial arrangement of protected areas to determine how easily species can move between them across  a landscape. It treats protected areas as \"nodes\" and potential movement between them as \"links\",  measuring the probability that a species with a given dispersal distance will be able to travel between protected areas. This probability is calculated between the nearest edge of adjacent protected areas with a negative exponential dispersal kernel with the input dispersal distance as the median, or where dispersal probability is 0.5. The final  ProtConn value is expressed as a percentage of the total study area, partitioned into percentages that account for connectivity within PAs, between different PAs, and across international borders. To learn more about the ProtConn method, see Saura et al. 2017, 2018, 2019. \n\nThe pipeline uses the ‘Makurhini’ package (Godinez-Gomez et al. 2026) to calculate ProtConn  metrics. The pipeline can be run with data from the World Database of Protected Areas  (UNEP-WCMC and IUCN 2026) pulled for a specific country or region within the pipeline,  custom shapefiles of protected areas that are uploaded by the user, or a combination of  both. This allows users to evaluate ProtConn currently and with the addition of proposed  future protected areas. ProtConn can be calculated at the country or region level. \n## Uses\nProtConn can be used to assess current progress towards Goal A and Target 3 of the the GBF. The pipeline can also be used to compare the connectedness of different proposed protected areas, assisting with planning and design. The pipeline can be run with a combination of current protected areas from WDPCA and user-input polygons of  proposed protected area sites, allowing users to evaluate different plans for protected area expansion.\n## Pipeline limitations \n* On larger datasets, the pipeline is slow and uses a lot of memory, especially with larger input dispersal distances. \n* Currently, the pipeline does not take into account landscape resistance (ie. whether land between protected areas is easily traversed by species) \n## Before you start \nNo API keys are needed to run this pipeline.\nIf you would like to run the pipeline with a custom polygon for your study area, input your file path starting from the user data folder into the \"polygon of study area\" input box  (ex: /userdata/study_area_polygon.gpkg).\n\nIf you would like to run the pipeline with a combination of custom protected area polygons and WDPCA data,  ensure your data is in GeoPackage format and input the file path into the \"polygon of protected areas\" input (ex: /userdata/my_PA_polygons.gpkg).\n\nIf you want to run the analysis with custom protected area data only, please use  the `ProtConn Analysis with custom PAs` pipeline.\n\nClick [here](https://boninabox.geobon.org/indicator?i=ProtConn) for more information about  parameterizing and running the pipeline.\n## Citation guidelines\nPlease refer to the citation guidelines on the Zenodo archive: \n\n> Griffith, J., Larocque, G., Tremblay, L., Lord, J.-M., Godinez-Gomez, O., Correa-Ayram, C. A., Goicolea, T., & Saura, S. (2026). BON in a Box pipeline for the Protected Connected Index (ProtConn) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.20328903](https://doi.org/10.5281/zenodo.20328903)",
     "author": [
       {
         "name": "Jory Griffith",
@@ -623,7 +623,7 @@
         "link": "https://doi.org/doi:10.1016/j.biocon.2019.07.028"
       },
       {
-        "text": "UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected Areas (WDPA), Cambridge, UK: UNEP-WCMC and IUCN.",
+        "text": "UNEP-WCMC and IUCN (2026), Protected Planet: The World Database on Protected Areas (WDPCA), Cambridge, UK: UNEP-WCMC and IUCN.",
         "link": "https://doi.org/10.34892/6fwd-af11"
       },
       {

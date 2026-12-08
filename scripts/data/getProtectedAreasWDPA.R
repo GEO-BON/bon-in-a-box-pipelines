@@ -20,8 +20,8 @@ source(paste(Sys.getenv("SCRIPT_LOCATION"), "data/metersToDegreesFun.R", sep = "
 # Read in polygon of study area
 study_area <- input$study_area_polygon
 
-# if input is a geojson, make sure it is in EPSG:4326, otherwise if it is a geopackage, just read in the file 
-  study_area <- sf::st_read(study_area) 
+# if input is a geojson, make sure it is in EPSG:4326, otherwise if it is a geopackage, just read in the file
+  study_area <- sf::st_read(study_area)
 
 
 if(nrow(study_area)==0){
@@ -33,12 +33,12 @@ print("Study area downloaded")
 # Convert the input distance into degrees to create buffer for pulling protected areas
 ## Get centroid of the study area
 if(input$transboundary_distance>0){
-distance <- m_to_deg(distance_meters=input$transboundary_distance, study_area=study_area) 
+distance <- m_to_deg(distance_meters=input$transboundary_distance, study_area=study_area)
  } else {distance <- 0}
 print(paste("distance is", distance, "degrees"))
 
-# Load protected area from WDPA if the option is WDPA or both
-if(input$pa_input_type == "WDPA" | input$pa_input_type =="Both"){
+# Load protected area from WDPCA if the option is WDPCA or both
+if(input$pa_input_type == "WDPCA" | input$pa_input_type =="Both"){
   # Load API URL
     if(is.null(input$region)){ # if there is only a country input (no state) # nolint
       input$country <- gsub(" ", "+", input$country) # Change spaces to + signs to work in the URL
@@ -47,8 +47,8 @@ if(input$pa_input_type == "WDPA" | input$pa_input_type =="Both"){
       input$country <- gsub(" ", "+", input$country)
       input$region <- gsub(" ", "+", input$region)
       protected_areas_wdpa <- paste0("https://geoio.biodiversite-quebec.ca/wdpa_state_geojson/?country_name=", input$country, "&state_name=", input$region,"&distance=", distance)
-    } 
-  # read in WDPA data and reproject
+    }
+  # read in WDPCA data and reproject
   protected_areas_wdpa <- sf::st_read(protected_areas_wdpa)
   print(st_crs(protected_areas_wdpa))
   #st_crs(protected_areas_wdpa) <- "ESPG:4326"

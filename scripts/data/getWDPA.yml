@@ -1,6 +1,6 @@
-script: getWDPA.py
-name: Get protected areas from World Database on Protected Areas (WDPA)
-description: This script finds and saves the polygons of protected areas of a given country from the world database of protected areas (WDPA).
+script: getWDPCA.py
+name: Get protected areas from World Database on Protected Areas (WDPCA)
+description: This script finds and saves the polygons of protected areas of a given country from the world database of protected areas (WDPCA).
 author:
   - name: Guillaume Larocque
     email: guillaume.larocque@mcgill.ca
@@ -26,7 +26,7 @@ outputs:
     type: application/geopackage+sqlite3
 references:
 - text:
-    UNEP-WCMC and IUCN (2024), Protected Planet. The World Database on Protected Areas (WDPA)[On-line],
+    UNEP-WCMC and IUCN (2024), Protected Planet. The World Database on Protected Areas (WDPCA)[On-line],
     [October 2024], Cambridge, UK. UNEP-WCMC and IUCN. Available at
   link: https://doi.org/10.34892/6fwd-af11
 conda:

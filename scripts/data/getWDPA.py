@@ -9,9 +9,9 @@ from requests.adapters import HTTPAdapter
 inputs = biab_inputs()
 
 try:
-    token = os.environ['WDPA_API_KEY']
+    token = os.environ['WDPCA_API_KEY']
 except:
-    biab_error_stop('API Key not found. Make sure WDPA_API_KEY is properly defined in runner.env')
+    biab_error_stop('API Key not found. Make sure WDPCA_API_KEY is properly defined in runner.env')
 
 if token == '' or token is None or len(token) == 0:
     biab_error_stop('API Key is null')
@@ -33,8 +33,8 @@ try:
     httpResults = session.get("%s/countries/%s" % (request_url, country_iso), params=params)
     results = httpResults.json()
 except:
-    print('WDPA API /countries returned error code %s' % httpResults)
-    biab_error_stop('Error: Could not retrieve country bounding box from WDPA.')
+    print('WDPCA API /countries returned error code %s' % httpResults)
+    biab_error_stop('Error: Could not retrieve country bounding box from WDPCA.')
 
 if 'error' in results:
     biab_error_stop('ISO Code not found: %s' % country_iso)
@@ -58,8 +58,8 @@ while valid_results:
         httpResults = session.get("%s/protected_areas/search" % request_url, params=params)
         results = httpResults.json()
     except:
-        print('WDPA API /protected_areas returned error code %s' % httpResults)
-        biab_error_stop('Error: Could not retrieve protected areas from WDPA.')
+        print('WDPCA API /protected_areas returned error code %s' % httpResults)
+        biab_error_stop('Error: Could not retrieve protected areas from WDPCA.')
 
     if 'protected_areas' in results and len(results['protected_areas']) > 0:
         pas = results['protected_areas']
@@ -82,7 +82,7 @@ print(len(all_results))
 print(all_results)
 
 if len(all_results) == 0:
-    biab_error_stop("WDPA returned no protected areas.")
+    biab_error_stop("WDPCA returned no protected areas.")
 
 outfile = ("%s/wdpa.gpkg") % (output_folder)
 all_results.to_file(outfile, driver='GPKG', layer='protected_areas')
