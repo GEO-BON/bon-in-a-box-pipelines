@@ -10,7 +10,7 @@
     },
     "pipeline@65": {
       "label": "Clip vers le pays ou la région",
-      "description": "Pour WDPCA, clipser aires protégées dans le emprise au périmètre du pays ou de la région sélectionné. Veuillez noter qu’un pays ou une région doit être choisi pour cette option."
+      "description": "Pour WDPCA, clip aires protégées à l’intérieur du emprise vers le périmètre du pays ou de la région sélectionné. Veuillez noter qu’un pays ou une région doit être choisi pour cette option."
     },
     "data>loadFromStac.yml@2|spatial_res": {
       "label": "Résolution spatiale",

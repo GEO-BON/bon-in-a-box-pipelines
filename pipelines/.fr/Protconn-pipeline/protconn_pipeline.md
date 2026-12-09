@@ -77,7 +77,7 @@ BON in a Box contient un pipeline pour calculer ProtConn pour un pays ou une ré
 
 - **Tampon points aire protégée : ** l’utilisateur peut spécifier s’il veut des points tampon aire protégée. Pour tout aires protégées représenté comme un seul point au lieu de polygones, cela créera un cercle autour du point qui est égal à la zone signalée. Si elle n’est pas cochée, tous les aires protégées représentés en points seront supprimés. Cette entrée n’est pertinente que si l’on utilise des données WDPCA.
 
-- **Inclure AMCE : ** l’utilisateur peut préciser s’il souhaite inclure d’autres mesures de conservation efficaces basées sur la zone (AMCE) dans l’analyse ou non. Ces zones ne sont pas officiellement désignées aires protégées mais continuent d’atteindre des résultats en matière de conservation. Cette entrée n’est pertinente que si l’on utilise des données WDPCA.
+- **Inclure AMCE : ** l’utilisateur peut spécifier s’il veut inclure d’autres mesures de conservation efficaces basées sur la zone (AMCE) dans l’analyse ou non. Ces zones ne sont pas officiellement désignées aires protégées mais continuent d’atteindre des résultats en matière de conservation. Cette entrée n’est pertinente que si l’on utilise des données WDPCA.
 
 - **Inclure le aires protégées marin et côtier : ** l’utilisateur peut spécifier s’il veut inclure le aires protégées marin dans l’analyse ou non. Notez que l’analyse est encore limitée aux limites du polygone zone d’étude. Cette entrée n’est pertinente que si l’on utilise des données WDPCA.
 

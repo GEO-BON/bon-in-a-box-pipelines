@@ -10,7 +10,7 @@
     },
     "data>load_polygons.yml@61|clip_to_location": {
       "label": "Clip vers le pays ou la région",
-      "description": "Pour WDPCA, clipser aires protégées dans le emprise au périmètre du pays ou de la région sélectionné. Veuillez noter qu’un pays ou une région doit être choisi pour cette option."
+      "description": "Pour WDPCA, clip aires protégées à l’intérieur du emprise vers le périmètre du pays ou de la région sélectionné. Veuillez noter qu’un pays ou une région doit être choisi pour cette option."
     },
     "pipeline@41": {
       "label": "Polygone de zone d’étude (facultatif)",
