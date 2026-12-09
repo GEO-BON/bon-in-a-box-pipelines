@@ -49,7 +49,7 @@ zonal_df <- pivot_wider(zonal_df, names_from = "statistic", values_from = "value
 # Include available protected-area identifiers and names for readable reports.
 if (inherits(study_area, "sf")) {
   polygon_info <- st_drop_geometry(study_area) %>%
-    select(any_of(c("SITE_ID", "SITE_PID", "WDPAID", "WDPA_PID", "NAME", "NAME_ENG")))
+    select(any_of(c("SITE_ID", "SITE_PID", "WDPCAID", "WDPCA_PID", "NAME", "NAME_ENG")))
   polygon_info$polygon_id <- seq_len(nrow(study_area))
   zonal_df <- left_join(zonal_df, polygon_info, by = "polygon_id")
 }

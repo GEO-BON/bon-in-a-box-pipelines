@@ -359,7 +359,7 @@
       "weight": 3
     },
     "data>load_polygons.yml@69|polygon": {
-      "description": "Polygons of the country, WDPA, EEZs for the country or region of interest",
+      "description": "Polygons of the country, WDPCA, EEZs for the country or region of interest",
       "label": "Polygon",
       "type": "application/geopackage+sqlite3",
       "weight": 4

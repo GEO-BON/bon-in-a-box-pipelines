@@ -132,3 +132,8 @@ conda:
     - r-lubridate
     - r-RCurl
     - r-codetools
+
+compute:
+  mem: 8Gi
+  mem-max: 60Gi
+  cpus-per-task: 2

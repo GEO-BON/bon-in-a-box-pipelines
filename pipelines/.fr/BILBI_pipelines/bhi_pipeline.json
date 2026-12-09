@@ -56,7 +56,7 @@
     },
     "data>load_polygons.yml@24|polygon": {
       "label": "Polygone",
-      "description": "Polygones du pays, WDPA, ZEE pour le pays ou la région d’intérêt"
+      "description": "Polygones du pays, WDPCA, ZEE pour le pays ou la région d’intérêt"
     }
   }
 }

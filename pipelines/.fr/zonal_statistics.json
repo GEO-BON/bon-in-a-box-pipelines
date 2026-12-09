@@ -6,7 +6,7 @@
   "inputs": {
     "data>load_polygons.yml@28|polygon_type": {
       "label": "Type de polygone",
-      "description": "Choisissez les frontières des pays ou des régions infranationales, la base de données mondiale des polygones aires protégées (WDPA) ou les zones économiques exclusives (ZEE) pour la zone sélectionnée. Le chargeur polygonal masque le raster sorties à ces limites.",
+      "description": "Choisissez les frontières des pays ou des régions infranationales, la base de données mondiale des polygones aires protégées (WDPCA) ou les zones économiques exclusives (ZEE) pour la zone sélectionnée. Le chargeur polygonal masque le raster sorties à ces limites.",
       "options": {
         "Country or region": "Pays ou région"
       }
@@ -31,7 +31,7 @@
   "outputs": {
     "zonal_statistics>zonal_stats.yml@4|zonal_stats": {
       "label": "Statistique sommaire",
-      "description": "Télécharger zonal stats.csv : une ligne par couche de polygone et raster, avec polygone id (le numéro de ligne basé sur 1 dans le fichier polygone d’entrée), couche (le nom de fichier raster sans extension) et une colonne par statistique sélectionnée. Les identifiants de zone protégée (SITE ID, SITE PID, WDPAID, WDPA PID) et les noms (NAME, NAME ENG) sont inclus. Les valeurs utilisent les unités raster d’entrée et l’échelle. Les dates séparées restent séparées couches."
+      "description": "Télécharger zonal stats.csv : une ligne par couche de polygone et raster, avec polygone id (le numéro de ligne basé sur 1 dans le fichier polygone d’entrée), couche (le nom de fichier raster sans extension) et une colonne par statistique sélectionnée. Les identificateurs de zones protégées disponibles (SITE ID, SITE PID, WDPCAID, WDPCA PID) et les noms (NAME, NAME ENG) sont inclus. Les valeurs utilisent les unités raster d’entrée et l’échelle. Les dates séparées restent séparées couches."
     },
     "data>loadStacAssets.yml@37|rasters": {
       "label": "Rasters",

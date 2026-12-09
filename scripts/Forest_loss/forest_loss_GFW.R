@@ -60,7 +60,7 @@ t_n <- input$t_n # should be larger than t_0
 
 # Load the GFW rasters produced by the separate download step
 r_GFW_TC <- terra::rast(input$tree_cover)
-r_loss_before_t0 <- terra::rast(input$loss_before_t0)
+r_loss_before_t0 <- if (t_0 != 2000) terra::rast(input$loss_before_t0) else NULL
 r_year_loss <- terra::rast(input$loss_period)
 r_GFW_gain_aoi <- terra::rast(input$forest_gain)
 
@@ -108,6 +108,8 @@ if (identical(input$area_type, "Polygon")) {
     sf::st_geometry() |>
     sf::st_transform(sf_srs)
   analysis_coverage <- sf::st_intersection(analysis_coverage, raster_footprint)
+  rm(area_raster, raster_footprint)
+  invisible(gc())
 } else if (!use_subregions && identical(input$area_type, "Country or region") &&
            length(input$crs$bbox) == 4L) {
   bbox_values <- setNames(input$crs$bbox, c("xmin", "ymin", "xmax", "ymax"))
@@ -253,8 +255,13 @@ for (region_index in seq_len(nrow(regions))) {
   # 3.2 Mask loss and TC layers to this region's shape
   #-------------------------------------------------------------------------------------------------------------------
   r_GFW_TC_threshold_mask <- terra::mask(r_GFW_TC_threshold, shape)
+  rm(r_GFW_TC_threshold)
+  invisible(gc())
+
   r_year_loss_masked <- terra::mask(r_year_loss, r_GFW_TC_threshold_mask, maskvalues = 1, inverse = TRUE)
   r_year_loss_mask <- terra::classify(r_year_loss_masked, rcl = cbind(0, NA))
+  rm(r_year_loss_masked)
+  invisible(gc())
 
   # Clip gain layer to this region's shape
   r_GFW_gain_shape <- terra::crop(r_GFW_gain_aoi, shape, mask = TRUE)
@@ -269,6 +276,9 @@ for (region_index in seq_len(nrow(regions))) {
   # Merge loss, no-change, and gain into one raster and clip to shape
   v1 <- merge(r_year_loss_mask, r_GFW_TC_threshold_mask)
   v2 <- merge(r_GFW_gain_shape, v1)
+  rm(r_year_loss_mask, r_GFW_TC_threshold_mask, r_GFW_gain_shape, v1)
+  invisible(gc())
+
   v3_clip <- terra::crop(
     terra::classify(v2, rcl = cbind(0, NA)),
     shape,
@@ -277,9 +287,15 @@ for (region_index in seq_len(nrow(regions))) {
 
   # Store in list
   habitat_change_map[[region_index]] <- v3_clip
+  rm(shape, v2, v3_clip)
+  invisible(gc())
 
   print("========== Layer of forest loss generated ==========")
 }
+
+# Release source rasters once all regions have been processed.
+rm(r_GFW_TC, r_loss_before_t0, r_year_loss, r_GFW_gain_aoi)
+invisible(gc())
 
 print("========== Outputting results ==========")
 
@@ -332,6 +348,10 @@ change_counts <- purrr::map_dfr(seq_along(plot_rasters), function(i) {
     count = c(0, freq_tab$count)[code_indices + 1L]
   )
 })
+
+# The per-region and merged rasters are no longer needed after frequency counts.
+rm(plot_rasters, habitat_change_map, habitat_change_map_merge)
+invisible(gc())
 
 # Forest loss % = loss / baseline forest, where baseline forest = no change + loss (gain excluded)
 loss_pct_df <- change_counts |>

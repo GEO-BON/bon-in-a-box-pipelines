@@ -167,7 +167,7 @@ if (input$polygon_type == "WDPCA") {
         location_filter <- "AND ST_Intersects(w.geom, l.geom)"
     }
 
-    # Pre-filter on WDPA bbox column (parquet stats pushdown), then exact intersection
+    # Pre-filter on WDPCA bbox column (parquet stats pushdown), then exact intersection
     write_polygons(
         sprintf("
             SELECT w.*
@@ -176,7 +176,7 @@ if (input$polygon_type == "WDPCA") {
               AND ST_Intersects(w.geom, a.geom) %s",
             wdpa_url, location_join, ext$xmin, ext$xmax, ext$ymin, ext$ymax, location_filter
         ),
-        "There is no WDPA data for this country or bounding box"
+        "There is no WDPCA data for this country or bounding box"
     )
 }
 

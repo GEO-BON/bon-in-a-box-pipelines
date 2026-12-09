@@ -1,7 +1,7 @@
-script: cleanWDPA.R
-name: Clean protected areas from WDPA API
+script: cleanWDPCA.R
+name: Clean protected areas from WDPCA API
 description: |
-  This script cleans geometry issues in WDPA data and allows the user to filter based on the following criteria:
+  This script cleans geometry issues in WDPCA data and allows the user to filter based on the following criteria:
   - protected area legal status types (designated, inscribed, established)
   - inclusion of UNESCO Biosphere reserves
   - inclusion of marine protected areas
@@ -25,7 +25,7 @@ inputs:
     label: Protected areas file
     description: >
       Optional, additionnal user-provided protected areas in GeoPackage format.
-      When left blank, the script will only use the protected areas from WDPA.
+      When left blank, the script will only use the protected areas from WDPCA.
     type: application/geopackage+sqlite3
     example: null
   crs:

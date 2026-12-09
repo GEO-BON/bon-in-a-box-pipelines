@@ -2,14 +2,14 @@
 biab_ensure_package(
     "samc", # required by Makurhini
     installer = function() {
-        install.packages(c("samc"), dependencies=FALSE); 
+        install.packages(c("samc"), dependencies=FALSE);
     }
 )
 
 biab_ensure_package(
     "graph4lg", # required by Makurhini
     installer = function() {
-        install.packages(c("graph4lg"), dependencies=FALSE); 
+        install.packages(c("graph4lg"), dependencies=FALSE);
     }
 )
 
@@ -108,32 +108,32 @@ if (is.null(resistance_layer)) {
 print("Resistance layer:")
 print(resistance_layer)
 
-# check if there is WDPA data
+# check if there is WDPCA data
 protected_areas <- input$protected_area_polygon[grepl("protected_areas_clean", input$protected_area_polygon)]
 
 # check if there is user data
 protected_areas_user <- input$protected_area_polygon[grepl("/userdata", input$protected_area_polygon)]
 
 if (length(protected_areas_user) > 0 && length(protected_areas) > 0) {
-  print("Protected area source: WDPA and user input")
+  print("Protected area source: WDPCA and user input")
   pa_input_type <- "Both"
 } else if (length(protected_areas_user) > 0) {
   print("Protected area source: user input only")
   pa_input_type <- "User input"
 } else if (length(protected_areas) > 0) {
-  print("Protected area source: WDPA only")
-  pa_input_type <- "WDPA"
+  print("Protected area source: WDPCA only")
+  pa_input_type <- "WDPCA"
 } else {
   biab_error_stop("No files found: Please input or choose protected areas")
 }
 
 ### Load protected area shapefile
-if (pa_input_type == "WDPA" || pa_input_type == "Both") { # if using WDPA data, load that
+if (pa_input_type == "WDPCA" || pa_input_type == "Both") { # if using WDPCA data, load that
 
   protected_areas <- st_read(protected_areas)
   protected_areas <- st_transform(protected_areas, st_crs(crs_input))
 
-  print(paste("Loaded", nrow(protected_areas), "WDPA protected areas"))
+  print(paste("Loaded", nrow(protected_areas), "WDPCA protected areas"))
 
   if (input$time_series == TRUE) {
     # label which rows are missing dates to remove later
@@ -193,7 +193,7 @@ if (pa_input_type == "Both") {
   # Geometry column name depends on the format (GeoPackage: "geom", shapefile: "geometry")
   st_geometry(protected_areas) <- "geom"
   st_geometry(protected_areas_user) <- "geom"
-  print("Step: combining user-defined protected areas with WDPA data")
+  print("Step: combining user-defined protected areas with WDPCA data")
   if (input$time_series == TRUE) {
     protected_areas <- protected_areas[, c("STATUS_YR", "geom")]
     protected_areas_user <- protected_areas_user[, c("STATUS_YR", "geom")]
