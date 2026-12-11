@@ -48,7 +48,19 @@ outputs:
   observation_data:
     label: Observation data
     description: GBIF observation data
-    type: text[] 
+    type: text[]
+  gbif_download_key:
+    label: GBIF download key
+    description: key of the GBIF occurrence download
+    type: text
+  gbif_doi:
+    label: GBIF DOI
+    description: DOI of the GBIF occurrence download
+    type: text
+  gbif_citation:
+    label: GBIF citation
+    description: citation of the GBIF occurrence download (DOI and download date)
+    type: text 
 
 
 

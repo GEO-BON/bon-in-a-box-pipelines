@@ -89,8 +89,13 @@ gbif_data<-gbif_download %>%
   # cc_sea() %>% # remove from ocean 
   distinct(decimallongitude,decimallatitude,specieskey,datasetkey, .keep_all = TRUE) # look at results of pipeline
 
-#Add Dataset metadata
+# Add Dataset metadata
 download_key <- as.character(gbif_download)
+# GBIF citation (DOI + download date)
+download_meta <- occ_download_meta(download_key)
+gbif_doi <- download_meta$doi
+gbif_date <- as.character(as.Date(download_meta$created))
+gbif_citation <- paste0("GBIF.org (", gbif_date, ") GBIF Occurrence Download https://doi.org/", gbif_doi)
 
 # Option 1: Get dataset metadata as a dataframe
 dataset_meta <- occ_download_datasets(download_key)$results
@@ -107,7 +112,10 @@ write.table(gbif_data, path, append = FALSE, , sep = "\t", quote=FALSE)
 
 
 ### Make the output accesible to Bon in a Box
-output <- list("observation_data" = path)
+output <- list("observation_data" = path,
+               "gbif_download_key" = download_key,
+               "gbif_doi" = gbif_doi,
+               "gbif_citation" = gbif_citation)
 
 ### return output
 jsonData <- toJSON(output, indent=2)
