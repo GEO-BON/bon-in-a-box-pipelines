@@ -55,6 +55,18 @@
     "data>loadFromStac.yml@161|temporal_res": {
       "label": "Résolution temporelle",
       "description": "Résolution temporelle à utiliser lors de la requête de items STAC par date, dans le format (\"P\", intervalle de temps et unité de temps, par exemple \"P1Y\" est annuel, \"P1M\" est montly et \"P1D\" est quotidien). Laisser vide si ce n’est pas par date. Si la résolution temporelle est plus grossière que la résolution temporelle des séries chronologiques, le couches sera agrégé avec la méthode d’agrégation choisie ci-dessous."
+    },
+    "filtering>cleanCoordinates.yml@34|custom_occurrences": {
+      "label": "Personnalisé en option occurrences",
+      "description": "Fichier optionnel CSV ou TSV avec nom scientifique, decimal longitude et colonnes decimal latitude. Une colonne id est facultative. Les enregistrements téléchargés sont annexés aux enregistrements GBIF avant le nettoyage."
+    },
+    "filtering>cleanCoordinates.yml@34|custom_occurrences_crs": {
+      "label": "Personnalisé occurrence SCR",
+      "description": "Système de coordonnées de référence des colonnes de longitude et de latitude téléchargées. Si elle est omise, EPSG:4326 est supposé."
+    },
+    "pipeline@146": {
+      "label": "URL STAC",
+      "description": "URL de l’API STAC ou fichier JSON local du catalogue statique STAC. Pour les catalogues locaux, les collections, les objets et les actifs liés doivent rester accessibles au coureur."
     }
   },
   "outputs": {
