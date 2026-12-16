@@ -14,8 +14,8 @@ inputs:
     example:
   stac_url:
     label: STAC URL
-    description: URL of the STAC catalog.
-    type: text
+    description: STAC API URL or local static STAC catalog JSON file. For local catalogs, linked collections, items, and assets must remain accessible to the runner.
+    type: application/stac+json
     example: https://stac.geobon.org/
   collections_items:
     label: STAC collection items
