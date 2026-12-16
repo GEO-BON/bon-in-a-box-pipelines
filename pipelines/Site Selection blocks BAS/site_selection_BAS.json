@@ -164,14 +164,14 @@
     },
     {
       "id": "58",
-      "type": "constant",
+      "type": "userInput",
       "position": {
         "x": 981,
         "y": 55.5
       },
       "dragHandle": ".dragHandle",
       "data": {
-        "type": "text",
+        "type": "application/stac+json",
         "value": "https://stac.geobon.org/"
       }
     },
@@ -496,6 +496,13 @@
       "type": "int",
       "example": 10,
       "weight": 8
+    },
+    "pipeline@58": {
+      "label": "STAC URL",
+      "description": "STAC API URL or local static STAC catalog JSON file. For local catalogs, linked collections, items, and assets must remain accessible to the runner.",
+      "type": "application/stac+json",
+      "example": "https://stac.geobon.org/",
+      "weight": 9
     }
   },
   "outputs": {
