@@ -123,15 +123,51 @@ if ("taxa" %in% names(input)) { # EXTRACT GBIF HEATMAPS
 
 if (!("stac_url" %in% names(input))) {
   input$stac_url <- "https://stac.geobon.org"
+} 
+if (input$stac_url != "" && startsWith(input$stac_url, "/")) {
+  input$stac_url <- paste0("file://", input$stac_url)
 }
 
-# Connect to STAC
-print("url output")
-print(RCurl::url.exists(input$stac_url))
+is_static_catalog <- startsWith(input$stac_url, "file://")
+if (is_static_catalog) {
+  catalog <- rstac::read_stac(input$stac_url)
+} else {
+  print("url output")
+  print(RCurl::url.exists(input$stac_url))
+  s <- rstac::stac(input$stac_url)
+}
 
-s <- rstac::stac(input$stac_url)
-
-# initialize list for items
+read_static_items <- function(collection_id) {
+  collections <- lapply(rstac::links(catalog, rel == "child"), rstac::link_open)
+  matches <- Filter(function(collection) identical(collection$id, collection_id), collections)
+  if (length(matches) != 1L) {
+    biab_error_stop(paste0("Could not find a unique STAC collection: ", collection_id))
+  }
+  items <- rstac::read_items(matches[[1]], limit = NULL, progress = FALSE)
+  if (is.null(items) || length(items$features) == 0L) {
+    biab_error_stop(paste0("STAC collection ", collection_id, " has no items."))
+  }
+  items$features <- lapply(items$features, function(item) {
+    self_links <- Filter(function(link) {
+      !is.null(link$href) && startsWith(link$href, "file://")
+    }, rstac::links(item, rel == "self"))
+    if (length(self_links) != 1L) {
+      biab_error_stop(paste0("STAC item ", item$id, " has no unique local self link."))
+    }
+    item_dir <- dirname(utils::URLdecode(sub("^file://", "", self_links[[1]]$href)))
+    for (name in names(item$assets)) {
+      href <- item$assets[[name]]$href
+      if (startsWith(href, "file://")) {
+        href <- utils::URLdecode(sub("^file://", "", href))
+      } else if (!grepl("^[A-Za-z][A-Za-z0-9+.-]*:|^/", href)) {
+        href <- file.path(item_dir, utils::URLdecode(href))
+      }
+      item$assets[[name]]$href <- if (grepl("^[A-Za-z][A-Za-z0-9+.-]*:", href)) href else normalizePath(href, mustWork = TRUE)
+    }
+    item
+  })
+  items
+}
 
 raster_paths <- c()
 
@@ -141,8 +177,15 @@ for (coll_it in collections_items) { # Loop through input array
   if (grepl("\\|", coll_it)) {
     ci <- strsplit(coll_it, split = "|", fixed = TRUE)[[1]]
 
-    ### STAC query
-    tryCatch(
+    if (is_static_catalog) {
+      items <- read_static_items(ci[1])
+      matches <- Filter(function(item) identical(item$id, ci[2]), items$features)
+      if (length(matches) != 1L) {
+        biab_error_stop(paste0("Could not find a unique STAC item: ", coll_it))
+      }
+      it_obj <- matches[[1]]
+    } else {
+      tryCatch(
       {
         it_obj <- s |>
           rstac::collections(ci[1]) |>
@@ -158,13 +201,15 @@ for (coll_it in collections_items) { # Loop through input array
       finally = {
         message("Exiting.")
       }
-    )
+      )
+    }
 
     ## Extract download link
     urls <- vapply(it_obj$assets, function(asset) asset$href, character(1))
 
     # Connect with terra
-    r <- rast(paste0("/vsicurl/", urls[1]))
+    raster_url <- if (is_static_catalog && !grepl("^https?://", urls[1])) urls[1] else paste0("/vsicurl/", urls[1])
+    r <- rast(raster_url)
 
     if (is.null(CRS)) {
       srs.cube <- paste0("EPSG:", st_crs(r)$epsg)
@@ -228,7 +273,10 @@ for (coll_it in collections_items) { # Loop through input array
 
     #### Case 2: Pull all items in a collection ####
   } else { # if there are not collection items specified
-    tryCatch(
+    if (is_static_catalog) {
+      it_obj <- read_static_items(coll_it)
+    } else {
+      tryCatch(
       {
         it_obj <- s |>
           rstac::collections(coll_it) |>
@@ -245,9 +293,18 @@ for (coll_it in collections_items) { # Loop through input array
       finally = {
         message("Exiting.")
       }
-    )
+      )
+    }
     # Use GDALCubes in case the layers are tiled
     feats <- it_obj$features
+      if (is_static_catalog) {
+        # gdalcubes interprets item bbox in the source projection, unlike STAC.
+        feats <- lapply(feats, function(item) {
+          source <- terra::rast(item$assets[[1]]$href)
+          item$bbox <- as.vector(terra::ext(source))[c(1, 3, 2, 4)]
+          item
+        })
+      }
     # Use the first asset from each item. This preserves the one-to-one
     # relationship between items, assets, and dates instead of flattening all
     # asset names into a single vector.

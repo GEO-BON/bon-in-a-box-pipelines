@@ -191,14 +191,14 @@
     },
     {
       "id": "146",
-      "type": "constant",
+      "type": "userInput",
       "position": {
         "x": 139,
         "y": 526.6666666666667
       },
       "dragHandle": ".dragHandle",
       "data": {
-        "type": "text",
+        "type": "application/stac+json",
         "value": "https://stac.geobon.org/"
       }
     },
@@ -427,7 +427,8 @@
       },
       "dragHandle": ".dragHandle",
       "data": {
-        "type": "text"
+        "type": "text",
+        "value": null
       }
     },
     {
@@ -836,6 +837,27 @@
       "type": "text",
       "example": null,
       "weight": 12
+    },
+    "filtering>cleanCoordinates.yml@34|custom_occurrences": {
+      "description": "Optional CSV or TSV file with scientific_name, decimal_longitude, and decimal_latitude columns. An id column is optional. Uploaded records are appended to GBIF records before cleaning.",
+      "label": "Optional custom occurrences",
+      "type": "text/csv",
+      "weight": 13,
+      "example": null
+    },
+    "filtering>cleanCoordinates.yml@34|custom_occurrences_crs": {
+      "description": "Coordinate reference system of the uploaded longitude and latitude columns. If omitted, EPSG:4326 is assumed.",
+      "label": "Custom occurrence CRS",
+      "type": "CRS",
+      "weight": 14,
+      "example": null
+    },
+    "pipeline@146": {
+      "label": "STAC URL",
+      "description": "STAC API URL or local static STAC catalog JSON file. For local catalogs, linked collections, items, and assets must remain accessible to the runner.",
+      "type": "application/stac+json",
+      "example": "https://stac.geobon.org/",
+      "weight": 15
     }
   },
   "outputs": {

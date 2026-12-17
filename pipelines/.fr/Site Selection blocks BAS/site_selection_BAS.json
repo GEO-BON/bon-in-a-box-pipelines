@@ -43,6 +43,10 @@
     "site_selection_BAS>Block_creation.yml@0|n_rows": {
       "label": "Nombre de lignes",
       "description": "Nombre de lignes pour le réseau spatial environnemental (avec les colonnes définiront le nombre final de blocs environnementaux). \n\nLes blocs sont basés sur une ACP des variables environnementales sélectionnées et représentent une approximation des écozones dans les régions où l’information est insuffisante. \n\nUne recommandation générale est de commencer avec moins de blocs parce qu’elle simplifierait le calcul et la compréhension de la région d’étude, 5-10 blocs, et par la suite augmenterait si nécessaire."
+    },
+    "pipeline@58": {
+      "label": "URL STAC",
+      "description": "URL de l’API STAC ou fichier JSON local du catalogue statique STAC. Pour les catalogues locaux, les collections, les objets et les actifs liés doivent rester accessibles au coureur."
     }
   },
   "outputs": {

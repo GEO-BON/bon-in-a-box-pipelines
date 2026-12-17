@@ -45,19 +45,6 @@
       }
     },
     {
-      "id": "57",
-      "type": "constant",
-      "position": {
-        "x": 1001,
-        "y": 126.16666666666669
-      },
-      "dragHandle": ".dragHandle",
-      "data": {
-        "type": "text",
-        "value": "https://stac.geobon.org/"
-      }
-    },
-    {
       "id": "58",
       "type": "constant",
       "position": {
@@ -227,6 +214,19 @@
       "data": {
         "type": "boolean"
       }
+    },
+    {
+      "id": "74",
+      "type": "constant",
+      "position": {
+        "x": 770.0100516502657,
+        "y": 133.6015753429742
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "application/stac+json",
+        "value": "https://stac.geobon.org/"
+      }
     }
   ],
   "edges": [
@@ -243,13 +243,6 @@
       "target": "15",
       "targetHandle": null,
       "id": "reactflow__edge-25zonal_stats-15"
-    },
-    {
-      "source": "57",
-      "sourceHandle": null,
-      "target": "56",
-      "targetHandle": "stac_url",
-      "id": "reactflow__edge-57-56stac_url"
     },
     {
       "source": "58",
@@ -382,6 +375,12 @@
       "target": "68",
       "targetHandle": "clip_to_location",
       "id": "xy-edge__72-68clip_to_location"
+    },
+    {
+      "source": "74",
+      "target": "56",
+      "targetHandle": "stac_url",
+      "id": "xy-edge__74-56stac_url"
     }
   ],
   "inputs": {

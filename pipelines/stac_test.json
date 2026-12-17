@@ -1,0 +1,222 @@
+{
+  "nodes": [
+    {
+      "id": "0",
+      "type": "io",
+      "position": {
+        "x": 599,
+        "y": 39.5
+      },
+      "data": {
+        "descriptionFile": "STAC>createCollection.yml"
+      }
+    },
+    {
+      "id": "1",
+      "type": "io",
+      "position": {
+        "x": 1086.9666109780323,
+        "y": 105.77504176647584
+      },
+      "data": {
+        "descriptionFile": "STAC>createSTAC.yml"
+      }
+    },
+    {
+      "id": "2",
+      "type": "userInput",
+      "position": {
+        "x": 12,
+        "y": 12
+      },
+      "dragHandle": ".dragHandle",
+      "data": {
+        "type": "image/tiff;application=geotiff[]"
+      }
+    },
+    {
+      "id": "3",
+      "type": "io",
+      "position": {
+        "x": 1592.24326758191,
+        "y": 65.9639873814359
+      },
+      "data": {
+        "descriptionFile": "data>loadFromStac.yml"
+      }
+    },
+    {
+      "id": "4",
+      "type": "output",
+      "position": {
+        "x": 2008.204452541889,
+        "y": 67.21899573473107
+      },
+      "data": {
+        "label": "Output"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "0",
+      "sourceHandle": "stac_collection",
+      "target": "1",
+      "targetHandle": "stac_collections",
+      "id": "xy-edge__0stac_collection-1stac_collections"
+    },
+    {
+      "source": "2",
+      "target": "0",
+      "targetHandle": "tiff_files",
+      "id": "xy-edge__2-0tiff_files"
+    },
+    {
+      "source": "1",
+      "sourceHandle": "stac_catalog",
+      "target": "3",
+      "targetHandle": "stac_url",
+      "id": "xy-edge__1stac_catalog-3stac_url"
+    },
+    {
+      "source": "3",
+      "sourceHandle": "rasters",
+      "target": "4",
+      "id": "xy-edge__3rasters-4"
+    }
+  ],
+  "inputs": {
+    "STAC>createCollection.yml@0|collection_name": {
+      "description": "Name of the STAC collection to be created. The collection name should be unique, using lowercase letters and hyphens only. Default is \"biab-collection\".",
+      "label": "Collection Name",
+      "type": "text",
+      "example": "biab-collection",
+      "weight": 0
+    },
+    "STAC>createCollection.yml@0|collection_description": {
+      "description": "Description of the STAC collection to be created.",
+      "label": "Collection Description",
+      "type": "text",
+      "example": "A STAC collection created from GeoTIFF files.",
+      "weight": 1
+    },
+    "STAC>createCollection.yml@0|collection_license": {
+      "description": "License for the STAC collection to be created. Default is \"CC-BY\".",
+      "label": "Collection License",
+      "type": "text",
+      "example": "CC-BY",
+      "weight": 2
+    },
+    "STAC>createSTAC.yml@1|stac_name": {
+      "description": "Name of the STAC catalog to be created, using lowercase letters and hyphens only. Default is \"biab-stac\".",
+      "label": "STAC Name",
+      "type": "text",
+      "example": "biab-stac",
+      "weight": 3
+    },
+    "pipeline@2": {
+      "label": "GeoTIFF files",
+      "description": "GeoTIFFs to be added to the collection",
+      "type": "image/tiff;application=geotiff[]",
+      "example": null,
+      "weight": 4
+    },
+    "data>loadFromStac.yml@3|bbox_crs": {
+      "description": "Object containing the chosen bounding box and CRS.",
+      "label": "Bounding box and CRS",
+      "type": "crsBBox",
+      "weight": 5,
+      "example": null
+    },
+    "data>loadFromStac.yml@3|collections_items": {
+      "description": "Vector of strings. To pull specific collection items, input the collection name followed by '|' followed by item id (e.g. \"chelsa-clim|bio1\"). To extract a whole collection, type the collection name only (e.g. \"chelsa-clim\"). To pull collection items by date, write the collection name and provide a start date, end date, and temporal resolution. If pulling a layer that is tiled (e.g. https://stac.geobon.org/viewer/gfw-lossyear/_80N_180W), enter the collection name (e.g. gfw-lossyear), bounding box and time range if the layer is a time series, and the script will assemble the tiles into a continuous layer automatically.)",
+      "label": "STAC collection items",
+      "type": "text[]",
+      "example": [
+        "chelsa-clim|bio1",
+        "chelsa-clim|bio2"
+      ],
+      "weight": 6
+    },
+    "data>loadFromStac.yml@3|t0": {
+      "description": "Start date for time series layers. Can be in the format YYYY or YYYY-MM-DD. Leave blank if extracting items by name or to extract layers from all available dates.",
+      "label": "Start date",
+      "type": "text",
+      "weight": 7,
+      "example": null
+    },
+    "data>loadFromStac.yml@3|t1": {
+      "description": "End date for time series layers. Can be in the format YYYY or YYYY-MM-DD. Leave blank if extracting items by name or to extract layers from all available dates.",
+      "label": "End date",
+      "type": "text",
+      "weight": 8,
+      "example": null
+    },
+    "data>loadFromStac.yml@3|temporal_res": {
+      "description": "Temporal resolution to use when querying STAC items by date, in the format (\"P\", time interval, and time unit, e.g. \"P1Y\" is yearly, \"P1M\" is montly, and \"P1D\" is daily). Leave blank if not querying by date or if extracting layers from all available dates. If the temporal resolution is coarser than the temporal resolution of the time series, the layers will be aggregated with the aggregation method chosen below.",
+      "label": "Temporal resolution",
+      "type": "text",
+      "weight": 9,
+      "example": null
+    },
+    "data>loadFromStac.yml@3|spatial_res": {
+      "description": "Integer, spatial resolution of the rasters in the same units as the coordinate reference system (meters for projected reference systems and degrees for reference systems in lat long). If this is left blank it will attempt to use the native resolution of the rasters, however the input CRS units must match the units of the native resolution. If the spatial resolution is coarser than the native resolution of the rasters, the layers will be resampled with the resampling method chosen below.",
+      "label": "Spatial resolution",
+      "type": "float",
+      "example": 0.00833,
+      "weight": 10
+    },
+    "data>loadFromStac.yml@3|resampling": {
+      "description": "Resampling method used when rescaling and/or reprojecting the raster layers. Will be ignored if no resampling occurs. See [gdalwarp](https://gdal.org/en/latest/programs/gdalwarp.html) for description.",
+      "label": "Resampling method",
+      "type": "options",
+      "options": [
+        "near",
+        "bilinear",
+        "average",
+        "mode",
+        "cubic",
+        "cubicspline",
+        "lanczos",
+        "rms",
+        "min",
+        "max",
+        "sum",
+        "med",
+        "q1",
+        "q3"
+      ],
+      "example": "near",
+      "weight": 11
+    },
+    "data>loadFromStac.yml@3|aggregation": {
+      "description": "Method used to aggregate items when layers combining over time. Will be ignored if no aggregation occurs.",
+      "label": "Aggregation method",
+      "type": "options",
+      "options": [
+        "first",
+        "min",
+        "max",
+        "mean",
+        "median"
+      ],
+      "example": "first",
+      "weight": 12
+    },
+    "data>loadFromStac.yml@3|study_area": {
+      "description": "Polygon of study area used to mask output layers, in geopackage format.",
+      "label": "Study area",
+      "type": "application/geopackage+sqlite3",
+      "weight": 13,
+      "example": null
+    }
+  },
+  "outputs": {
+    "data>loadFromStac.yml@3|rasters": {
+      "description": "Output raster files in geotiff format.",
+      "label": "Rasters",
+      "type": "image/tiff;application=geotiff[]",
+      "weight": 0
+    }
+  }
+}

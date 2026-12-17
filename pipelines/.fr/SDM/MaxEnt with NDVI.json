@@ -24,10 +24,6 @@
       "label": "Résolution spatiale",
       "description": "Résolution spatiale cible pour la carte thermique rasters et GBIF. Les unités doivent correspondre au SCR, par exemple les compteurs pour SCR projeté ou les degrés pour la latitude-longitude SCR.\n\nLe choix d’une résolution plus grossière réduit le temps de calcul, mais au prix d’un calcul précis. Des variables comme couverture du sol et altitude peuvent perdre de leur pertinence à des échelles grossières, tandis que des variables plus larges comme le climat deviennent relativement plus informatives."
     },
-    "data>loadFromStac.yml@144|stac_url": {
-      "label": "URL STAC",
-      "description": "URL du catalogue STAC utilisé pour récupérer le prédicteur environnemental couches."
-    },
     "data>loadFromStac.yml@144|collections_items": {
       "label": "items de collection STAC",
       "description": "Pour tirer un élément de collecte spécifique, entrez le nom de la collection suivi de l’identifiant de l’élément (par exemple \"chelsa-clim|bio1\").\n\nPour extraire une collection entière, tapez uniquement le nom de la collection (par exemple \"chelsa-clim\").\n\nSi vous tirez un calque carrelé (par exemple https://stac.geobon.org/viewer/gfw-lossyear/_80N_180W), entrez le nom de la collection (par exemple GFW-lossyear) et un emprise, et le script assemble automatiquement les carreaux en un calque continu."
@@ -79,6 +75,18 @@
     "pipeline@147": {
       "label": "Nombre de plis",
       "description": "Nombre de plis pour la partition aléatoire k-fold MaxEnt lorsque type de partition = aléatoire k-fold. Peut être laissé vide quand une autre méthode est choisie."
+    },
+    "filtering>cleanCoordinates.yml@34|custom_occurrences": {
+      "label": "Personnalisé en option occurrences",
+      "description": "Fichier optionnel CSV ou TSV avec nom scientifique, decimal longitude et colonnes decimal latitude. Une colonne id est facultative. Les enregistrements téléchargés sont annexés aux enregistrements GBIF avant le nettoyage."
+    },
+    "filtering>cleanCoordinates.yml@34|custom_occurrences_crs": {
+      "label": "Personnalisé occurrence SCR",
+      "description": "Système de coordonnées de référence des colonnes de longitude et de latitude téléchargées. Si elle est omise, EPSG:4326 est supposé."
+    },
+    "pipeline@175": {
+      "label": "URL STAC",
+      "description": "URL de l’API STAC ou fichier JSON local du catalogue statique STAC. Pour les catalogues locaux, les collections, les objets et les actifs liés doivent rester accessibles au coureur."
     }
   },
   "outputs": {
